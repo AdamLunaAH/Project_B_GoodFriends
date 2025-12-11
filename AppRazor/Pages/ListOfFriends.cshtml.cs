@@ -16,7 +16,7 @@ namespace AppRazor.Pages
 
         public List<IFriend> Friends { get; set; }
 
-        public int NrOfGroups { get; set; }
+        public int NrOfFriends { get; set; }
 
         //Pagination
         public int NrOfPages { get; set; }
@@ -45,7 +45,7 @@ namespace AppRazor.Pages
             //Use the Service
             var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
             Friends = resp.PageItems;
-            NrOfGroups = resp.DbItemsCount;
+            NrOfFriends = resp.DbItemsCount;
 
             //Pagination
             UpdatePagination(resp.DbItemsCount);
@@ -67,7 +67,7 @@ namespace AppRazor.Pages
             //Use the Service
             var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
             Friends = resp.PageItems;
-            NrOfGroups = resp.DbItemsCount;
+            NrOfFriends = resp.DbItemsCount;
 
             //Pagination
             UpdatePagination(resp.DbItemsCount);
@@ -76,14 +76,14 @@ namespace AppRazor.Pages
             return Page();
         }
 
-        public async Task<IActionResult> OnPostDeleteGroup(Guid groupId)
+        public async Task<IActionResult> OnPostDeleteFriend(Guid friendId)
         {
-            await _service.DeleteFriendAsync(groupId);
+            await _service.DeleteFriendAsync(friendId);
 
             //Use the Service
             var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
             Friends = resp.PageItems;
-            NrOfGroups = resp.DbItemsCount;
+            NrOfFriends = resp.DbItemsCount;
 
             //Pagination
             UpdatePagination(resp.DbItemsCount);

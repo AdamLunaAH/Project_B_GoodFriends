@@ -12,8 +12,8 @@ namespace AppRazor.Pages
         readonly IAdminService _admin_service = null;
         readonly ILogger<SeedModel> _logger = null;
 
-        public int NrOfGroups => nrOfGroups().Result;
-        private async Task<int> nrOfGroups()
+        public int NrOfFriends => nrOfFriends().Result;
+        private async Task<int> nrOfFriends()
         {
             var info = await _admin_service.GuestInfoAsync();
             return info.Item.Db.NrSeededFriends + info.Item.Db.NrUnseededFriends;
@@ -41,7 +41,7 @@ namespace AppRazor.Pages
                 }
                 await _admin_service.SeedAsync(NrOfItemsToSeed);
 
-                return Redirect($"~/ListOfGroups");
+                return Redirect($"~/ListOfFriends");
             }
             return Page();
         }

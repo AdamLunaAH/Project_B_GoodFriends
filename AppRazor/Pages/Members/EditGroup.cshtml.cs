@@ -38,24 +38,24 @@ namespace AppRazor.Pages
         #region HTTP Requests
         public async Task<IActionResult> OnGet()
         {
-            if (Guid.TryParse(Request.Query["id"], out Guid _groupId))
+            if (Guid.TryParse(Request.Query["id"], out Guid _friendId))
             {
-                //Read a music group from
-                var mg = await _mg_service.ReadFriendAsync(_groupId, false);
+                //Read a friend from
+                var mg = await _mg_service.ReadFriendAsync(_friendId, false);
 
-                //Populate the InputModel from the music group
+                //Populate the InputModel from the friend
                 FriendInput = new FriendIM(mg.Item);
-                PageHeader = "Edit details of a music group";
+                PageHeader = "Edit details of a friend";
 
             }
             else
             {
-                //Create an empty music group
+                //Create an empty friend
                 FriendInput = new FriendIM();
                 FriendInput.StatusIM = StatusIM.Inserted;
                 FriendInput.Genre = null;
 
-                PageHeader = "Create a new a music group";
+                PageHeader = "Create a new a friend";
             }
 
             return Page();
@@ -186,7 +186,7 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnPostUndo()
         {
-            //Reload Music group from Database
+            //Reload Friend from Database
             var mg = await _mg_service.ReadFriendAsync(FriendInput.FriendId, false);
 
             //Repopulate the InputModel
@@ -207,7 +207,7 @@ namespace AppRazor.Pages
             }
 
             //This is where the music plays
-            //First, are we creating a new Music group or editing another
+            //First, are we creating a new Friend or editing another
             if (FriendInput.StatusIM == StatusIM.Inserted)
             {
                 var newMg = await _mg_service.CreateFriendAsync(FriendInput.CreateCUdto());
@@ -227,7 +227,7 @@ namespace AppRazor.Pages
 
             if (FriendInput.StatusIM == StatusIM.Inserted)
             {
-                return Redirect($"~/ListOfGroups");
+                return Redirect($"~/ListOfFriends");
             }
 
             return Redirect($"~/ViewFriend?id={FriendInput.FriendId}");
@@ -273,7 +273,7 @@ namespace AppRazor.Pages
                 model = item.UpdateModel(model);
 
                 //Updatet the model in the database
-                model.Friend = mg.Item;      //ensure that FriendId can be set, Album must belong to a music group
+                model.Friend = mg.Item;      //ensure that FriendId can be set, Album must belong to a friend
                 await _alb_service.UpdateAlbumAsync(new AlbumCUdto(model));
             }
 
@@ -460,13 +460,13 @@ namespace AppRazor.Pages
 
             public Guid FriendId { get; set; }
 
-            [Required(ErrorMessage = "You must provide a group name")]
+            [Required(ErrorMessage = "You must provide a first name")]
             public string Name { get; set; }
 
             [Range (1900, 2024, ErrorMessage = "You must provide a year between 1900 and 2024")]
             public int EstablishedYear { get; set; }
 
-            //Made nullable and required to force user to make an active selection when creating new group
+            //Made nullable and required to force user to make an active selection when creating new friend
             [Required(ErrorMessage = "You must select a music genre")]
             public MusicGenre? Genre { get; set; }
 
@@ -495,7 +495,7 @@ namespace AppRazor.Pages
                 return model;
             }
 
-            //to create new music group in the database
+            //to create new friend in the database
             public FriendCUdto CreateCUdto () => new (){
 
                 FriendId = null,

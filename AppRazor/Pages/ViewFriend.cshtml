@@ -1,13 +1,13 @@
 ﻿@page
 @model AppRazor.Pages.ViewFriendModel
 @{
-    ViewData["Title"] = "View group";
+    ViewData["Title"] = "View friend";
 }
 
-<!-- Page view-group -->
-<div class="container px-4 py-4" id="view-group">
+<!-- Page view-friend -->
+<div class="container px-4 py-4" id="view-friend">
     <h2 class="pb-2 border-bottom">
-    View details of a music group
+    View details of a friend
         <a href="~/Members/EditGroup?id=@Model.Friend.FriendId">
             <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#edit" /></svg>
         </a>
@@ -18,8 +18,8 @@
 
                 <div class="row g-3">
                     <div class="col-sm-6">
-                        <label for="groupName" class="form-label">GroupName</label>
-                        <input type="text" class="form-control" id="groupName" value="@Model.Friend.Name" readonly>
+                        <label for="firstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="firstName" value="@Model.Friend.FirstName" readonly>
                     </div>
 
                     <div class="col-sm-6">

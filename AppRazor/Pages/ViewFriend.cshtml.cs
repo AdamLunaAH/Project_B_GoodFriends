@@ -16,8 +16,8 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnGet()
         {
-            Guid _groupId = Guid.Parse(Request.Query["id"]);
-            Friend = (await _service.ReadFriendAsync(_groupId, false)).Item;
+            Guid _friendId = Guid.Parse(Request.Query["id"]);
+            Friend = (await _service.ReadFriendAsync(_friendId, false)).Item;
 
             return Page();
         }
