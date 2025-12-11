@@ -50,3 +50,10 @@ public interface ILoginService
 {
     public Task<ResponseItemDto<LoginUserSessionDto>> LoginUserAsync(LoginCredentialsDto usrCreds);
 }
+
+
+public enum FriendsDataSource { SQLDatabase, WebApi }
+public interface IFriendsServiceActive
+{
+    public FriendsDataSource ActiveDataSource { get; set; }
+}
