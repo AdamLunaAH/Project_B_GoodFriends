@@ -10,13 +10,13 @@ using Models.Interfaces;
 
 namespace AppRazor.Pages
 {
-    public class EditGroupModel : PageModel
+    public class EditFriendModel : PageModel
     {
         //Just like for WebApi
         readonly IFriendsService _mg_service = null;
         readonly IAlbumsService _alb_service = null;
         readonly IArtistsService _art_service = null;
-        readonly ILogger<EditGroupModel> _logger = null;
+        readonly ILogger<EditFriendModel> _logger = null;
 
         //InputModel (IM) is locally declared classes that contains ONLY the properties of the Model
         //that are bound to the <form> tag
@@ -327,8 +327,8 @@ namespace AppRazor.Pages
 
         #region Constructors
         //Inject services just like in WebApi
-        public EditGroupModel(IFriendsService mg_service, IAlbumsService alb_service,
-                              IArtistsService art_service, ILogger<EditGroupModel> logger)
+        public EditFriendModel(IFriendsService mg_service, IAlbumsService alb_service,
+                              IArtistsService art_service, ILogger<EditFriendModel> logger)
         {
             _mg_service = mg_service;
             _alb_service = alb_service;

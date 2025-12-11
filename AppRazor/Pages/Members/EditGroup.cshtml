@@ -1,5 +1,5 @@
 ﻿@page
-@model AppRazor.Pages.EditGroupModel
+@model AppRazor.Pages.EditFriendModel
 @{
     ViewData["Title"] = "Edit friend";
 }
@@ -102,7 +102,7 @@
 
                     @for (int k = 0; k < Model.FriendInput.Artists.Count; k++)
                     {
-                        <div class="row mb-2 text-center @(Model.FriendInput.Artists[k].StatusIM == AppRazor.Pages.EditGroupModel.StatusIM.Deleted? "d-none" : null)">
+                        <div class="row mb-2 text-center @(Model.FriendInput.Artists[k].StatusIM == AppRazor.Pages.EditFriendModel.StatusIM.Deleted? "d-none" : null)">
 
                             <!-- Hidden fields so they are preserved by the Modelbinder -->
                             <input asp-for="FriendInput.Artists[k].StatusIM" value="@Model.FriendInput.Artists[k].StatusIM" class="form-control" type="hidden" />
@@ -188,7 +188,7 @@
 
                     @for (int k = 0; k < Model.FriendInput.Albums.Count; k++)
                     {
-                        <div class="row mb-2 text-center @(Model.FriendInput.Albums[k].StatusIM == AppRazor.Pages.EditGroupModel.StatusIM.Deleted? "d-none" : null)">
+                        <div class="row mb-2 text-center @(Model.FriendInput.Albums[k].StatusIM == AppRazor.Pages.EditFriendModel.StatusIM.Deleted? "d-none" : null)">
 
                             <!-- Hidden fields so they are preserved by the Modelbinder -->
                             <input asp-for="FriendInput.Albums[k].StatusIM" value="@Model.FriendInput.Albums[k].StatusIM" class="form-control" type="hidden" />
