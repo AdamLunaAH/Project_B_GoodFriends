@@ -46,7 +46,7 @@
                             {
                                 <div class="col-md-10 themed-grid-col">
                                     <a href="~/ViewFriend?id=@item.FriendId">
-                                        @item.Name
+                                        @item.FirstName
                                     </a>
                                 </div>
                                     <div class="col-md-2 themed-grid-col">
@@ -54,7 +54,7 @@
 
                                         <!-- Button to trigger modal confirmation with modal in the form tag -->
                                         <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal" data-bs-target="#delModal"
-                                                data-seido-modal-body="@item.Name is about to be deleted."
+                                                data-seido-modal-body="@item.FirstName is about to be deleted."
                                                 data-seido-selected-item-id="@item.FriendId">
                                             Del
                                         </button>

@@ -1,5 +1,10 @@
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
+using Models.Interfaces;
+using Models.DTO;
+using DbRepos;
+using Services.Interfaces;
 namespace Services;
 
 public class FriendsServiceActive : IFriendsServiceActive
