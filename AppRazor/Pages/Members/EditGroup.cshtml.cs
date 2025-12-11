@@ -230,7 +230,7 @@ namespace AppRazor.Pages
                 return Redirect($"~/ListOfGroups");
             }
 
-            return Redirect($"~/ViewGroup?id={FriendInput.FriendId}");
+            return Redirect($"~/ViewFriend?id={FriendInput.FriendId}");
         }
         #endregion
 

@@ -6,11 +6,11 @@ using Services;
 
 namespace AppRazor.Pages
 {
-	public class ViewGroupModel : PageModel
+	public class ViewFriendModel : PageModel
     {
         //Just like for WebApi
         readonly IFriendsService _service = null;
-        readonly ILogger<ViewGroupModel> _logger = null;
+        readonly ILogger<ViewFriendModel> _logger = null;
 
         public IFriend Friend  { get; set; }
 
@@ -23,7 +23,7 @@ namespace AppRazor.Pages
         }
 
         //Inject services just like in WebApi
-        public ViewGroupModel(IFriendsService service, ILogger<ViewGroupModel> logger)
+        public ViewFriendModel(IFriendsService service, ILogger<ViewFriendModel> logger)
         {
             _service = service;
             _logger = logger;
