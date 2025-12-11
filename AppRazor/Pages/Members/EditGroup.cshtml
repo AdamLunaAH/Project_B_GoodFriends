@@ -40,30 +40,30 @@
                 <div class="row g-3">
 
                     <!-- Hidden fields used to bind input model -->
-                    <input asp-for="MusicGroupInput.MusicGroupId" type="hidden" />
-                    <input asp-for="MusicGroupInput.StatusIM" type="hidden" />
+                    <input asp-for="FriendInput.FriendId" type="hidden" />
+                    <input asp-for="FriendInput.StatusIM" type="hidden" />
 
                     <div class="col-sm-6">
                         <label for="groupName" class="form-label">Group name</label>
-                        <input type="text" class="form-control" id="groupName" asp-for="MusicGroupInput.Name">
-                        <span asp-validation-for="MusicGroupInput.Name" class="invalid-feedback"></span>
+                        <input type="text" class="form-control" id="groupName" asp-for="FriendInput.Name">
+                        <span asp-validation-for="FriendInput.Name" class="invalid-feedback"></span>
                     </div>
 
                     <div class="col-sm-6">
                         <label for="genre" class="form-label">Genre</label>
 
-                        <select asp-for="MusicGroupInput.Genre" asp-items="@Model.GenreItems" class="form-control" id="genre">
+                        <select asp-for="FriendInput.Genre" asp-items="@Model.GenreItems" class="form-control" id="genre">
                             <option value="">Pick one</option>
                         </select>
-                        <span asp-validation-for="MusicGroupInput.Genre" class="invalid-feedback"></span>
+                        <span asp-validation-for="FriendInput.Genre" class="invalid-feedback"></span>
                     </div>
 
                     <div class="col-sm-6">
                     </div>
                     <div class="col-sm-6">
                         <label for="established" class="form-label">Established Year</label>
-                        <input type="text" class="form-control" id="established" asp-for="MusicGroupInput.EstablishedYear">
-                        <span asp-validation-for="MusicGroupInput.EstablishedYear" class="invalid-feedback"></span>
+                        <input type="text" class="form-control" id="established" asp-for="FriendInput.EstablishedYear">
+                        <span asp-validation-for="FriendInput.EstablishedYear" class="invalid-feedback"></span>
                     </div>
                 </div>
 
@@ -84,13 +84,13 @@
                     </div>
                     <div class="collapse row mb-2 text-center" id="collapseAddArtist">
                         <div class="form-floating col-md-5 themed-grid-col">
-                            <input type="text" asp-for="MusicGroupInput.NewArtist.FirstName" class="form-control" id="firstName" value="" />
-                            <span asp-validation-for="MusicGroupInput.NewArtist.FirstName" class="invalid-feedback"></span>
+                            <input type="text" asp-for="FriendInput.NewArtist.FirstName" class="form-control" id="firstName" value="" />
+                            <span asp-validation-for="FriendInput.NewArtist.FirstName" class="invalid-feedback"></span>
                             <label for="firstName">first name</label>
                         </div>
                         <div class="form-floating col-md-5 themed-grid-col">
-                            <input type="text" asp-for="MusicGroupInput.NewArtist.LastName" class="form-control" id="lastName" value="" />
-                            <span asp-validation-for="MusicGroupInput.NewArtist.LastName" class="invalid-feedback"></span>
+                            <input type="text" asp-for="FriendInput.NewArtist.LastName" class="form-control" id="lastName" value="" />
+                            <span asp-validation-for="FriendInput.NewArtist.LastName" class="invalid-feedback"></span>
                             <label for="lastName">last name</label>
                         </div>
                         <div class="col-md-2 themed-grid-col">
@@ -100,48 +100,48 @@
                         </div>
                     </div>
 
-                    @for (int k = 0; k < Model.MusicGroupInput.Artists.Count; k++)
+                    @for (int k = 0; k < Model.FriendInput.Artists.Count; k++)
                     {
-                        <div class="row mb-2 text-center @(Model.MusicGroupInput.Artists[k].StatusIM == AppRazor.Pages.EditGroupModel.StatusIM.Deleted? "d-none" : null)">
+                        <div class="row mb-2 text-center @(Model.FriendInput.Artists[k].StatusIM == AppRazor.Pages.EditGroupModel.StatusIM.Deleted? "d-none" : null)">
 
                             <!-- Hidden fields so they are preserved by the Modelbinder -->
-                            <input asp-for="MusicGroupInput.Artists[k].StatusIM" value="@Model.MusicGroupInput.Artists[k].StatusIM" class="form-control" type="hidden" />
-                            <input asp-for="MusicGroupInput.Artists[k].ArtistId" value="@Model.MusicGroupInput.Artists[k].ArtistId" class="form-control" type="hidden" />
-                            <input asp-for="MusicGroupInput.Artists[k].FirstName" value="@Model.MusicGroupInput.Artists[k].FirstName" class="form-control" type="hidden" />
-                            <input asp-for="MusicGroupInput.Artists[k].LastName" value="@Model.MusicGroupInput.Artists[k].LastName" class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Artists[k].StatusIM" value="@Model.FriendInput.Artists[k].StatusIM" class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Artists[k].ArtistId" value="@Model.FriendInput.Artists[k].ArtistId" class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Artists[k].FirstName" value="@Model.FriendInput.Artists[k].FirstName" class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Artists[k].LastName" value="@Model.FriendInput.Artists[k].LastName" class="form-control" type="hidden" />
 
-                            <div class="col-md-10 themed-grid-col">@Model.MusicGroupInput.Artists[k].FirstName @Model.MusicGroupInput.Artists[k].LastName</div>
+                            <div class="col-md-10 themed-grid-col">@Model.FriendInput.Artists[k].FirstName @Model.FriendInput.Artists[k].LastName</div>
                             <div class="col-md-2 themed-grid-col">
                                 <button class="btn btn-secondary btn-sm m-1" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#collapseEditArtist_@Model.MusicGroupInput.Artists[k].ArtistId"
-                                        data-seido-selected-item-id="@Model.MusicGroupInput.Artists[k].ArtistId">
+                                        data-bs-toggle="collapse" data-bs-target="#collapseEditArtist_@Model.FriendInput.Artists[k].ArtistId"
+                                        data-seido-selected-item-id="@Model.FriendInput.Artists[k].ArtistId">
                                     Edit
                                 </button>
 
                                 <!-- Button trigger post DeleteArtist -->
                                 <button type="submit" asp-page-handler="DeleteArtist" class="btn btn-danger btn-sm m-1"
-                                        data-seido-selected-item-id="@Model.MusicGroupInput.Artists[k].ArtistId">
+                                        data-seido-selected-item-id="@Model.FriendInput.Artists[k].ArtistId">
                                     Del
                                 </button>
                             </div>
                         </div>
 
-                        <div class="collapse row mb-2 text-center" id="collapseEditArtist_@Model.MusicGroupInput.Artists[k].ArtistId">
+                        <div class="collapse row mb-2 text-center" id="collapseEditArtist_@Model.FriendInput.Artists[k].ArtistId">
 
                             <div class="form-floating col-md-5 themed-grid-col">
 
                                 <!--Fields to edit -->
-                                <input asp-for="MusicGroupInput.Artists[k].editFirstName" class="form-control" value="@Model.MusicGroupInput.Artists[k].editFirstName" />
-                                <span asp-validation-for="MusicGroupInput.Artists[k].editFirstName" class="invalid-feedback"></span>
-                                <label for="MusicGroupInput.Artists[@k].editFirstName">first name</label>
+                                <input asp-for="FriendInput.Artists[k].editFirstName" class="form-control" value="@Model.FriendInput.Artists[k].editFirstName" />
+                                <span asp-validation-for="FriendInput.Artists[k].editFirstName" class="invalid-feedback"></span>
+                                <label for="FriendInput.Artists[@k].editFirstName">first name</label>
 
                             </div>
                             <div class="form-floating col-md-5 themed-grid-col">
 
                                 <!--Fields to edit -->
-                                <input asp-for="MusicGroupInput.Artists[k].editLastName" class="form-control" value="@Model.MusicGroupInput.Artists[k].editLastName" />
-                                <span asp-validation-for="MusicGroupInput.Artists[k].editLastName" class="invalid-feedback"></span>
-                                <label for="MusicGroupInput.Artists[@k].editLastName">last name</label>
+                                <input asp-for="FriendInput.Artists[k].editLastName" class="form-control" value="@Model.FriendInput.Artists[k].editLastName" />
+                                <span asp-validation-for="FriendInput.Artists[k].editLastName" class="invalid-feedback"></span>
+                                <label for="FriendInput.Artists[@k].editLastName">last name</label>
 
                             </div>
                             <div class="col-md-2 themed-grid-col">
@@ -171,12 +171,12 @@
 
                     <div class="collapse row mb-2 text-center" id="collapseAddAlbum">
                         <div class="col-md-8 themed-grid-col">
-                            <input asp-for="MusicGroupInput.NewAlbum.AlbumName" class="form-control" value="" />
-                            <span asp-validation-for="MusicGroupInput.NewAlbum.AlbumName" class="invalid-feedback"></span>
+                            <input asp-for="FriendInput.NewAlbum.AlbumName" class="form-control" value="" />
+                            <span asp-validation-for="FriendInput.NewAlbum.AlbumName" class="invalid-feedback"></span>
                         </div>
                         <div class="col-md-2 themed-grid-col">
-                            <input asp-for="MusicGroupInput.NewAlbum.ReleaseYear" class="form-control" value="" />
-                            <span asp-validation-for="MusicGroupInput.NewAlbum.ReleaseYear" class="invalid-feedback"></span>
+                            <input asp-for="FriendInput.NewAlbum.ReleaseYear" class="form-control" value="" />
+                            <span asp-validation-for="FriendInput.NewAlbum.ReleaseYear" class="invalid-feedback"></span>
                         </div>
 
                         <div class="col-md-2 themed-grid-col">
@@ -186,40 +186,40 @@
                         </div>
                     </div>
 
-                    @for (int k = 0; k < Model.MusicGroupInput.Albums.Count; k++)
+                    @for (int k = 0; k < Model.FriendInput.Albums.Count; k++)
                     {
-                        <div class="row mb-2 text-center @(Model.MusicGroupInput.Albums[k].StatusIM == AppRazor.Pages.EditGroupModel.StatusIM.Deleted? "d-none" : null)">
+                        <div class="row mb-2 text-center @(Model.FriendInput.Albums[k].StatusIM == AppRazor.Pages.EditGroupModel.StatusIM.Deleted? "d-none" : null)">
 
                             <!-- Hidden fields so they are preserved by the Modelbinder -->
-                            <input asp-for="MusicGroupInput.Albums[k].StatusIM" value="@Model.MusicGroupInput.Albums[k].StatusIM" class="form-control" type="hidden" />
-                            <input asp-for="MusicGroupInput.Albums[k].AlbumId" value="@Model.MusicGroupInput.Albums[k].AlbumId" class="form-control" type="hidden" />
-                            <input asp-for="MusicGroupInput.Albums[k].AlbumName" value="@Model.MusicGroupInput.Albums[k].AlbumName" class="form-control" type="hidden" />
-                            <input asp-for="MusicGroupInput.Albums[k].ReleaseYear" value="@Model.MusicGroupInput.Albums[k].ReleaseYear" class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Albums[k].StatusIM" value="@Model.FriendInput.Albums[k].StatusIM" class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Albums[k].AlbumId" value="@Model.FriendInput.Albums[k].AlbumId" class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Albums[k].AlbumName" value="@Model.FriendInput.Albums[k].AlbumName" class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Albums[k].ReleaseYear" value="@Model.FriendInput.Albums[k].ReleaseYear" class="form-control" type="hidden" />
 
-                            <div class="col-md-8 themed-grid-col">@Model.MusicGroupInput.Albums[k].AlbumName</div>
-                            <div class="col-md-2 themed-grid-col">@Model.MusicGroupInput.Albums[k].ReleaseYear</div>
+                            <div class="col-md-8 themed-grid-col">@Model.FriendInput.Albums[k].AlbumName</div>
+                            <div class="col-md-2 themed-grid-col">@Model.FriendInput.Albums[k].ReleaseYear</div>
                             <div class="col-md-2 themed-grid-col">
                                 <button class="btn btn-secondary btn-sm m-1" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#collapseEditAlbum_@Model.MusicGroupInput.Albums[k].AlbumId"
-                                        data-seido-selected-item-id="@Model.MusicGroupInput.Albums[k].AlbumId">
+                                        data-bs-toggle="collapse" data-bs-target="#collapseEditAlbum_@Model.FriendInput.Albums[k].AlbumId"
+                                        data-seido-selected-item-id="@Model.FriendInput.Albums[k].AlbumId">
                                     Edit
                                 </button>
                                 <!-- Button trigger post DeleteAlbum -->
                                 <button type="submit" asp-page-handler="DeleteAlbum" class="btn btn-danger btn-sm m-1"
-                                        data-seido-selected-item-id="@Model.MusicGroupInput.Albums[k].AlbumId">
+                                        data-seido-selected-item-id="@Model.FriendInput.Albums[k].AlbumId">
                                     Del
                                 </button>
                             </div>
                         </div>
 
-                        <div class="collapse row mb-2 text-center" id="collapseEditAlbum_@Model.MusicGroupInput.Albums[k].AlbumId">
+                        <div class="collapse row mb-2 text-center" id="collapseEditAlbum_@Model.FriendInput.Albums[k].AlbumId">
                             <div class="col-md-8 themed-grid-col">
-                                <input asp-for="MusicGroupInput.Albums[k].editAlbumName" class="form-control" value="@Model.MusicGroupInput.Albums[k].editAlbumName" />
-                                <span asp-validation-for="MusicGroupInput.Albums[k].editAlbumName" class="invalid-feedback"></span>
+                                <input asp-for="FriendInput.Albums[k].editAlbumName" class="form-control" value="@Model.FriendInput.Albums[k].editAlbumName" />
+                                <span asp-validation-for="FriendInput.Albums[k].editAlbumName" class="invalid-feedback"></span>
                             </div>
                             <div class="col-md-2 themed-grid-col">
-                                <input asp-for="MusicGroupInput.Albums[k].editReleaseYear" class="form-control" value="@Model.MusicGroupInput.Albums[k].editReleaseYear" />
-                                <span asp-validation-for="MusicGroupInput.Albums[k].editReleaseYear" class="invalid-feedback"></span>
+                                <input asp-for="FriendInput.Albums[k].editReleaseYear" class="form-control" value="@Model.FriendInput.Albums[k].editReleaseYear" />
+                                <span asp-validation-for="FriendInput.Albums[k].editReleaseYear" class="invalid-feedback"></span>
                             </div>
                             <div class="col-md-2 themed-grid-col">
                                 <button type="submit" asp-page-handler="EditAlbum" class="btn btn-success btn-sm m-1">

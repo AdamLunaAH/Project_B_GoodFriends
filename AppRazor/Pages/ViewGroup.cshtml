@@ -8,7 +8,7 @@
 <div class="container px-4 py-4" id="view-group">
     <h2 class="pb-2 border-bottom">
     View details of a music group
-        <a href="~/Members/EditGroup?id=@Model.MusicGroup.MusicGroupId">
+        <a href="~/Members/EditGroup?id=@Model.Friend.FriendId">
             <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#edit" /></svg>
         </a>
     </h2>
@@ -19,19 +19,19 @@
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <label for="groupName" class="form-label">GroupName</label>
-                        <input type="text" class="form-control" id="groupName" value="@Model.MusicGroup.Name" readonly>
+                        <input type="text" class="form-control" id="groupName" value="@Model.Friend.Name" readonly>
                     </div>
 
                     <div class="col-sm-6">
                         <label for="genre" class="form-label">Genre</label>
-                        <input type="text" class="form-control" id="genre" value="@Model.MusicGroup.Genre" readonly>
+                        <input type="text" class="form-control" id="genre" value="@Model.Friend.Genre" readonly>
                     </div>
 
                     <div class="col-sm-6">
                     </div>
                     <div class="col-sm-6">
                         <label for="established" class="form-label">Established Year</label>
-                        <input type="text" class="form-control" id="established" value="@Model.MusicGroup.EstablishedYear" readonly>
+                        <input type="text" class="form-control" id="established" value="@Model.Friend.EstablishedYear" readonly>
                     </div>
                 </div>
                 <div class="row g-1">
@@ -40,7 +40,7 @@
                     <div class="row mb-2 text-center">
                         <div class="col-md-12 themed-grid-head-col">Name</div>
                     </div>
-                    @foreach (var item in Model.MusicGroup.Artists)
+                    @foreach (var item in Model.Friend.Artists)
                     {
                         <div class="row mb-2 text-center">
                             <div class="col-md-12 themed-grid-col">@item.FirstName @item.LastName</div>
@@ -55,7 +55,7 @@
                         <div class="col-md-10 themed-grid-head-col">Name</div>
                         <div class="col-md-2 themed-grid-head-col">Release Year</div>
                     </div>
-                    @foreach (var item in Model.MusicGroup.Albums)
+                    @foreach (var item in Model.Friend.Albums)
                     {
                         <div class="row mb-2 text-center">
                             <div class="col-md-10 themed-grid-col">@item.Name</div>

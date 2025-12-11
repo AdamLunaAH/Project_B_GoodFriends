@@ -6,15 +6,15 @@ using Services;
 
 namespace AppRazor.Pages
 {
-    public class ListOfGroupsModel : PageModel
+    public class ListOfFriendsModel : PageModel
     {
         readonly IFriendsService _service = null;
-        readonly ILogger<ListOfGroupsModel> _logger = null;
+        readonly ILogger<ListOfFriendsModel> _logger = null;
 
         [BindProperty]
         public bool UseSeeds { get; set; } = true;
 
-        public List<IMusicGroup> MusicGroups { get; set; }
+        public List<IFriend> Friends { get; set; }
 
         public int NrOfGroups { get; set; }
 
@@ -43,8 +43,8 @@ namespace AppRazor.Pages
             SearchFilter = Request.Query["search"];
 
             //Use the Service
-            var resp = await _service.ReadMusicGroupsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-            MusicGroups = resp.PageItems;
+            var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
+            Friends = resp.PageItems;
             NrOfGroups = resp.DbItemsCount;
 
             //Pagination
@@ -65,8 +65,8 @@ namespace AppRazor.Pages
         public async Task<IActionResult> OnPostSearch()
         {
             //Use the Service
-            var resp = await _service.ReadMusicGroupsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-            MusicGroups = resp.PageItems;
+            var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
+            Friends = resp.PageItems;
             NrOfGroups = resp.DbItemsCount;
 
             //Pagination
@@ -78,11 +78,11 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnPostDeleteGroup(Guid groupId)
         {
-            await _service.DeleteMusicGroupAsync(groupId);
+            await _service.DeleteFriendAsync(groupId);
 
             //Use the Service
-            var resp = await _service.ReadMusicGroupsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-            MusicGroups = resp.PageItems;
+            var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
+            Friends = resp.PageItems;
             NrOfGroups = resp.DbItemsCount;
 
             //Pagination
@@ -92,7 +92,7 @@ namespace AppRazor.Pages
         }
 
         //Inject services just like in WebApi
-        public ListOfGroupsModel(IFriendsService service, ILogger<ListOfGroupsModel> logger)
+        public ListOfFriendsModel(IFriendsService service, ILogger<ListOfFriendsModel> logger)
         {
             _service = service;
             _logger = logger;

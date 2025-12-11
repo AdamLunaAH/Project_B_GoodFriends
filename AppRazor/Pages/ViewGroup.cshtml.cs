@@ -12,12 +12,12 @@ namespace AppRazor.Pages
         readonly IFriendsService _service = null;
         readonly ILogger<ViewGroupModel> _logger = null;
 
-        public IMusicGroup MusicGroup  { get; set; }
+        public IFriend Friend  { get; set; }
 
         public async Task<IActionResult> OnGet()
         {
             Guid _groupId = Guid.Parse(Request.Query["id"]);
-            MusicGroup = (await _service.ReadMusicGroupAsync(_groupId, false)).Item;
+            Friend = (await _service.ReadFriendAsync(_groupId, false)).Item;
 
             return Page();
         }

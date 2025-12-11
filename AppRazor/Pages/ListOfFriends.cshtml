@@ -1,5 +1,5 @@
 ﻿@page
-@model AppRazor.Pages.ListOfGroupsModel
+@model AppRazor.Pages.ListOfFriendsModel
 @{
     ViewData["Title"] = "List groups";
 }
@@ -40,22 +40,22 @@
 
                 <div class="row mb-2 text-center">
 
-                        @if (Model.MusicGroups is not null)
+                        @if (Model.Friends is not null)
                         {
-                            @foreach (var item in Model.MusicGroups)
+                            @foreach (var item in Model.Friends)
                             {
                                 <div class="col-md-10 themed-grid-col">
-                                    <a href="~/ViewGroup?id=@item.MusicGroupId">
+                                    <a href="~/ViewGroup?id=@item.FriendId">
                                         @item.Name
                                     </a>
                                 </div>
                                     <div class="col-md-2 themed-grid-col">
-                                        <a href="~/Members/EditGroup?id=@item.MusicGroupId" class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
+                                        <a href="~/Members/EditGroup?id=@item.FriendId" class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
 
                                         <!-- Button to trigger modal confirmation with modal in the form tag -->
                                         <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal" data-bs-target="#delModal"
                                                 data-seido-modal-body="@item.Name is about to be deleted."
-                                                data-seido-selected-item-id="@item.MusicGroupId">
+                                                data-seido-selected-item-id="@item.FriendId">
                                             Del
                                         </button>
                                     </div>

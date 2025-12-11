@@ -137,7 +137,7 @@ namespace Seido.Utilities.SeedGenerator
         #endregion
 
         #region Music
-        public string MusicGroupName => "The " + _seeds.Music.GroupNames[this.Next(0, _seeds.Music.GroupNames.Count)]
+        public string FriendName => "The " + _seeds.Music.GroupNames[this.Next(0, _seeds.Music.GroupNames.Count)]
             + " " + _seeds.Music.GroupNames[this.Next(0, _seeds.Music.GroupNames.Count)];
 
         public string MusicAlbumName => _seeds.Music.AlbumPrefix[this.Next(0, _seeds.Music.AlbumPrefix.Count)]
@@ -329,7 +329,7 @@ namespace Seido.Utilities.SeedGenerator
             return retList;
         }
         #endregion
- 
+
         #region initialize master content
         SeedJsonContent CreateMasterSeedFile()
         {
@@ -889,7 +889,7 @@ namespace Seido.Utilities.SeedGenerator
                     //no path in FileName use default directory
                    return File.Exists(fname(FileName));
                 }
-    
+
                 return File.Exists(FileName);
             }
         }

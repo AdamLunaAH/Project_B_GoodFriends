@@ -8,7 +8,7 @@ namespace AppRazor.Pages
     public class SelectDataSourceModel : PageModel
     {
         readonly IFriendsServiceActive _service = null;
-        readonly ILogger<ListOfGroupsModel> _logger = null;
+        readonly ILogger<ListOfFriendsModel> _logger = null;
 
         //ModelBinding for Selections
         [BindProperty]
@@ -25,7 +25,7 @@ namespace AppRazor.Pages
             return Page();
         }
 
-        public SelectDataSourceModel(IFriendsServiceActive service, ILogger<ListOfGroupsModel> logger)
+        public SelectDataSourceModel(IFriendsServiceActive service, ILogger<ListOfFriendsModel> logger)
         {
             _service = service;
             _logger = logger;

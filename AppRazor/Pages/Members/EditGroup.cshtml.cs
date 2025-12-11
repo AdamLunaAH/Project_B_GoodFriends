@@ -22,7 +22,7 @@ namespace AppRazor.Pages
         //that are bound to the <form> tag
         //EVERY property must be bound to an <input> tag in the <form>
         [BindProperty]
-        public MusicGroupIM MusicGroupInput { get; set; }
+        public FriendIM FriendInput { get; set; }
 
         //I also use BindProperty to keep between several posts, bound to hidden <input> field
         [BindProperty]
@@ -41,19 +41,19 @@ namespace AppRazor.Pages
             if (Guid.TryParse(Request.Query["id"], out Guid _groupId))
             {
                 //Read a music group from
-                var mg = await _mg_service.ReadMusicGroupAsync(_groupId, false);
+                var mg = await _mg_service.ReadFriendAsync(_groupId, false);
 
                 //Populate the InputModel from the music group
-                MusicGroupInput = new MusicGroupIM(mg.Item);
+                FriendInput = new FriendIM(mg.Item);
                 PageHeader = "Edit details of a music group";
 
             }
             else
             {
                 //Create an empty music group
-                MusicGroupInput = new MusicGroupIM();
-                MusicGroupInput.StatusIM = StatusIM.Inserted;
-                MusicGroupInput.Genre = null;
+                FriendInput = new FriendIM();
+                FriendInput.StatusIM = StatusIM.Inserted;
+                FriendInput.Genre = null;
 
                 PageHeader = "Create a new a music group";
             }
@@ -64,15 +64,15 @@ namespace AppRazor.Pages
         public IActionResult OnPostDeleteArtist(Guid artistId)
         {
             //Set the Artist as deleted, it will not be rendered
-            MusicGroupInput.Artists.First(a => a.ArtistId == artistId).StatusIM = StatusIM.Deleted;
+            FriendInput.Artists.First(a => a.ArtistId == artistId).StatusIM = StatusIM.Deleted;
 
             return Page();
         }
 
         public IActionResult OnPostAddArtist()
         {
-            string[] keys = { "MusicGroupInput.NewArtist.FirstName",
-                              "MusicGroupInput.NewArtist.LastName"};
+            string[] keys = { "FriendInput.NewArtist.FirstName",
+                              "FriendInput.NewArtist.LastName"};
 
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
@@ -81,26 +81,26 @@ namespace AppRazor.Pages
             }
 
             //Set the Artist as Inserted, it will later be inserted in the database
-            MusicGroupInput.NewArtist.StatusIM = StatusIM.Inserted;
+            FriendInput.NewArtist.StatusIM = StatusIM.Inserted;
 
             //Need to add a temp Guid so it can be deleted and editited in the form
             //A correct Guid will be created by the DTO when Inserted into the database
-            MusicGroupInput.NewArtist.ArtistId = Guid.NewGuid();
+            FriendInput.NewArtist.ArtistId = Guid.NewGuid();
 
             //Add it to the Input Models artists
-            MusicGroupInput.Artists.Add(new ArtistIM(MusicGroupInput.NewArtist));
+            FriendInput.Artists.Add(new ArtistIM(FriendInput.NewArtist));
 
             //Clear the NewArtist so another album can be added
-            MusicGroupInput.NewArtist = new ArtistIM();
+            FriendInput.NewArtist = new ArtistIM();
 
             return Page();
         }
 
         public IActionResult OnPostEditArtist(Guid artistId)
         {
-            int idx = MusicGroupInput.Artists.FindIndex(a => a.ArtistId == artistId);
-            string[] keys = { $"MusicGroupInput.Artists[{idx}].editFirstName",
-                            $"MusicGroupInput.Artists[{idx}].editLastName"};
+            int idx = FriendInput.Artists.FindIndex(a => a.ArtistId == artistId);
+            string[] keys = { $"FriendInput.Artists[{idx}].editFirstName",
+                            $"FriendInput.Artists[{idx}].editLastName"};
 
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
@@ -109,7 +109,7 @@ namespace AppRazor.Pages
             }
 
             //Set the Album as Modified, it will later be updated in the database
-            var a = MusicGroupInput.Artists.First(a => a.ArtistId == artistId);
+            var a = FriendInput.Artists.First(a => a.ArtistId == artistId);
             if (a.StatusIM != StatusIM.Inserted)
             {
                 a.StatusIM = StatusIM.Modified;
@@ -126,15 +126,15 @@ namespace AppRazor.Pages
         public IActionResult OnPostDeleteAlbum(Guid albumId)
         {
             //Set the Album as deleted, it will not be rendered
-            MusicGroupInput.Albums.First(a => a.AlbumId == albumId).StatusIM = StatusIM.Deleted;
+            FriendInput.Albums.First(a => a.AlbumId == albumId).StatusIM = StatusIM.Deleted;
 
             return Page();
         }
 
         public IActionResult OnPostAddAlbum()
         {
-            string[] keys = { "MusicGroupInput.NewAlbum.ReleaseYear",
-                              "MusicGroupInput.NewAlbum.AlbumName"};
+            string[] keys = { "FriendInput.NewAlbum.ReleaseYear",
+                              "FriendInput.NewAlbum.AlbumName"};
 
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
@@ -143,26 +143,26 @@ namespace AppRazor.Pages
             }
 
             //Set the Album as Inserted, it will later be inserted in the database
-            MusicGroupInput.NewAlbum.StatusIM = StatusIM.Inserted;
+            FriendInput.NewAlbum.StatusIM = StatusIM.Inserted;
 
             //Need to add a temp Guid so it can be deleted and editited in the form
             //A correct Guid will be created by the DTO when Inserted into the database
-            MusicGroupInput.NewAlbum.AlbumId = Guid.NewGuid();
+            FriendInput.NewAlbum.AlbumId = Guid.NewGuid();
 
             //Add it to the Input Models albums
-            MusicGroupInput.Albums.Add(new AlbumIM(MusicGroupInput.NewAlbum));
+            FriendInput.Albums.Add(new AlbumIM(FriendInput.NewAlbum));
 
             //Clear the NewAlbum so another album can be added
-            MusicGroupInput.NewAlbum = new AlbumIM();
+            FriendInput.NewAlbum = new AlbumIM();
 
             return Page();
         }
 
         public IActionResult OnPostEditAlbum(Guid albumId)
         {
-            int idx = MusicGroupInput.Albums.FindIndex(a => a.AlbumId == albumId);
-            string[] keys = { $"MusicGroupInput.Albums[{idx}].editAlbumName",
-                            $"MusicGroupInput.Albums[{idx}].editReleaseYear"};
+            int idx = FriendInput.Albums.FindIndex(a => a.AlbumId == albumId);
+            string[] keys = { $"FriendInput.Albums[{idx}].editAlbumName",
+                            $"FriendInput.Albums[{idx}].editReleaseYear"};
 
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
@@ -171,7 +171,7 @@ namespace AppRazor.Pages
             }
 
             //Set the Album as Modified, it will later be updated in the database
-            var a = MusicGroupInput.Albums.First(a => a.AlbumId == albumId);
+            var a = FriendInput.Albums.First(a => a.AlbumId == albumId);
             if (a.StatusIM != StatusIM.Inserted)
             {
                 a.StatusIM = StatusIM.Modified;
@@ -187,18 +187,18 @@ namespace AppRazor.Pages
         public async Task<IActionResult> OnPostUndo()
         {
             //Reload Music group from Database
-            var mg = await _mg_service.ReadMusicGroupAsync(MusicGroupInput.MusicGroupId, false);
+            var mg = await _mg_service.ReadFriendAsync(FriendInput.FriendId, false);
 
             //Repopulate the InputModel
-            MusicGroupInput = new MusicGroupIM(mg.Item);
+            FriendInput = new FriendIM(mg.Item);
             return Page();
         }
 
         public async Task<IActionResult> OnPostSave()
         {
-            string[] keys = { "MusicGroupInput.Name",
-                              "MusicGroupInput.EstablishedYear",
-                              "MusicGroupInput.Genre"};
+            string[] keys = { "FriendInput.Name",
+                              "FriendInput.EstablishedYear",
+                              "FriendInput.Genre"};
 
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
@@ -208,11 +208,11 @@ namespace AppRazor.Pages
 
             //This is where the music plays
             //First, are we creating a new Music group or editing another
-            if (MusicGroupInput.StatusIM == StatusIM.Inserted)
+            if (FriendInput.StatusIM == StatusIM.Inserted)
             {
-                var newMg = await _mg_service.CreateMusicGroupAsync(MusicGroupInput.CreateCUdto());
-                //get the newly created MusicGroupId
-                MusicGroupInput.MusicGroupId = newMg.Item.MusicGroupId;
+                var newMg = await _mg_service.CreateFriendAsync(FriendInput.CreateCUdto());
+                //get the newly created FriendId
+                FriendInput.FriendId = newMg.Item.FriendId;
             }
 
             //Do all updates for Albums
@@ -221,24 +221,24 @@ namespace AppRazor.Pages
             // Do all updates for Artists
             var mg = await SaveArtists();
 
-            //Finally, update the MusicGroup itself
-            mg = MusicGroupInput.UpdateModel(mg);
-            await _mg_service.UpdateMusicGroupAsync(new MusicGroupCUdto(mg));
+            //Finally, update the Friend itself
+            mg = FriendInput.UpdateModel(mg);
+            await _mg_service.UpdateFriendAsync(new FriendCUdto(mg));
 
-            if (MusicGroupInput.StatusIM == StatusIM.Inserted)
+            if (FriendInput.StatusIM == StatusIM.Inserted)
             {
                 return Redirect($"~/ListOfGroups");
             }
 
-            return Redirect($"~/ViewGroup?id={MusicGroupInput.MusicGroupId}");
+            return Redirect($"~/ViewGroup?id={FriendInput.FriendId}");
         }
         #endregion
 
         #region InputModel Albums and Artists saved to database
-        private async Task<IMusicGroup> SaveAlbums()
+        private async Task<IFriend> SaveAlbums()
         {
             //Check if there are deleted albums, if so simply remove them
-            var deletedAlbums = MusicGroupInput.Albums.FindAll(a => (a.StatusIM == StatusIM.Deleted));
+            var deletedAlbums = FriendInput.Albums.FindAll(a => (a.StatusIM == StatusIM.Deleted));
             foreach (var item in deletedAlbums)
             {
                 //Remove from the database
@@ -246,25 +246,25 @@ namespace AppRazor.Pages
             }
 
             //Note that now the deleted albums will be removed and I can focus on Album creation
-            await _mg_service.ReadMusicGroupAsync(MusicGroupInput.MusicGroupId, false);
+            await _mg_service.ReadFriendAsync(FriendInput.FriendId, false);
 
             //Check if there are any new albums added, if so create them in the database
-            var newAlbums = MusicGroupInput.Albums.FindAll(a => (a.StatusIM == StatusIM.Inserted));
+            var newAlbums = FriendInput.Albums.FindAll(a => (a.StatusIM == StatusIM.Inserted));
             foreach (var item in newAlbums)
             {
                 //Create the corresposning model and CUdto objects
                 var cuDto = item.CreateCUdto();
 
                 //Set the relationships of a newly created item and write to database
-                cuDto.MusicGroupId = MusicGroupInput.MusicGroupId;
+                cuDto.FriendId = FriendInput.FriendId;
                 await _alb_service.CreateAlbumAsync(cuDto);
             }
 
             //Note that now the deleted albums will be removed and created albums added. I can focus on Album update
-            var mg = await _mg_service.ReadMusicGroupAsync(MusicGroupInput.MusicGroupId, false);
+            var mg = await _mg_service.ReadFriendAsync(FriendInput.FriendId, false);
 
             //Check if there are any modified albums , if so update them in the database
-            var modifiedAlbums = MusicGroupInput.Albums.FindAll(a => (a.StatusIM == StatusIM.Modified));
+            var modifiedAlbums = FriendInput.Albums.FindAll(a => (a.StatusIM == StatusIM.Modified));
             foreach (var item in modifiedAlbums)
             {
                 var model = mg.Item.Albums.First(a => a.AlbumId == item.AlbumId);
@@ -273,16 +273,16 @@ namespace AppRazor.Pages
                 model = item.UpdateModel(model);
 
                 //Updatet the model in the database
-                model.MusicGroup = mg.Item;      //ensure that MusicGroupId can be set, Album must belong to a music group
+                model.Friend = mg.Item;      //ensure that FriendId can be set, Album must belong to a music group
                 await _alb_service.UpdateAlbumAsync(new AlbumCUdto(model));
             }
 
             return mg.Item;
         }
-        private async Task<IMusicGroup> SaveArtists()
+        private async Task<IFriend> SaveArtists()
         {
             //Check if there are deleted artists, if so simply remove them
-            var deletedArtists = MusicGroupInput.Artists.FindAll(a => (a.StatusIM == StatusIM.Deleted));
+            var deletedArtists = FriendInput.Artists.FindAll(a => (a.StatusIM == StatusIM.Deleted));
             foreach (var item in deletedArtists)
             {
                 //Remove from the database
@@ -290,14 +290,14 @@ namespace AppRazor.Pages
             }
 
             //Check if there are any new artist added, if so create them in the database
-            var newArtists = MusicGroupInput.Artists.FindAll(a => (a.StatusIM == StatusIM.Inserted));
+            var newArtists = FriendInput.Artists.FindAll(a => (a.StatusIM == StatusIM.Inserted));
             foreach (var item in newArtists)
             {
                 //Create the corresposning model and CUdto objects
                 var cuDto = item.CreateCUdto();
 
                 //Set the relationships of a newly created item and write to database
-                cuDto.MusicGroupsId = [MusicGroupInput.MusicGroupId];
+                cuDto.FriendsId = [FriendInput.FriendId];
 
                 //Create if does not exists.
                 await _art_service.CreateArtistAsync(cuDto);
@@ -305,11 +305,11 @@ namespace AppRazor.Pages
 
             //To update modified and deleted Artists, lets first read the original
             //Note that now the deleted artists will be removed and created artists will be nicely included
-            var mg = await _mg_service.ReadMusicGroupAsync(MusicGroupInput.MusicGroupId, false);
+            var mg = await _mg_service.ReadFriendAsync(FriendInput.FriendId, false);
 
 
             //Check if there are any modified artists , if so update them in the database
-            var modifiedArtists = MusicGroupInput.Artists.FindAll(a => (a.StatusIM == StatusIM.Modified));
+            var modifiedArtists = FriendInput.Artists.FindAll(a => (a.StatusIM == StatusIM.Modified));
             foreach (var item in modifiedArtists)
             {
                 var model = mg.Item.Artists.First(a => a.ArtistId == item.ArtistId);
@@ -454,11 +454,11 @@ namespace AppRazor.Pages
                 ReleaseYear = this.ReleaseYear
             };
         }
-        public class MusicGroupIM
+        public class FriendIM
         {
             public StatusIM StatusIM { get; set; }
 
-            public Guid MusicGroupId { get; set; }
+            public Guid FriendId { get; set; }
 
             [Required(ErrorMessage = "You must provide a group name")]
             public string Name { get; set; }
@@ -473,11 +473,11 @@ namespace AppRazor.Pages
             public List<AlbumIM> Albums { get; set; } = new List<AlbumIM>();
             public List<ArtistIM> Artists { get; set; } = new List<ArtistIM>();
 
-            public MusicGroupIM() {}
-            public MusicGroupIM(IMusicGroup model)
+            public FriendIM() {}
+            public FriendIM(IFriend model)
             {
                 StatusIM = StatusIM.Unchanged;
-                MusicGroupId = model.MusicGroupId;
+                FriendId = model.FriendId;
                 Name = model.Name;
                 EstablishedYear = model.EstablishedYear;
                 Genre = model.Genre;
@@ -487,7 +487,7 @@ namespace AppRazor.Pages
             }
 
             //to update the model in database
-            public IMusicGroup UpdateModel(IMusicGroup model)
+            public IFriend UpdateModel(IFriend model)
             {
                 model.Name = this.Name;
                 model.EstablishedYear = this.EstablishedYear;
@@ -496,9 +496,9 @@ namespace AppRazor.Pages
             }
 
             //to create new music group in the database
-            public MusicGroupCUdto CreateCUdto () => new (){
+            public FriendCUdto CreateCUdto () => new (){
 
-                MusicGroupId = null,
+                FriendId = null,
                 Name = this.Name,
                 EstablishedYear = this.EstablishedYear,
                 Genre = this.Genre.Value
