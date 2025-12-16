@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 using Services;
+using Services.Interfaces;
 
 namespace AppRazor.Pages
 {

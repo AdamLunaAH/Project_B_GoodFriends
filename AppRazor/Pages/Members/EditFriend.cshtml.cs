@@ -2,20 +2,24 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using AppRazor.SeidoHelpers;
 using Newtonsoft.Json;
 using Services;
 using Models.DTO;
 using Models.Interfaces;
+using Services.Interfaces;
+using WebAppStudies.SeidoHelpers;
+
 
 namespace AppRazor.Pages
 {
     public class EditFriendModel : PageModel
     {
         //Just like for WebApi
-        readonly IFriendsService _mg_service = null;
-        readonly IAlbumsService _alb_service = null;
-        readonly IArtistsService _art_service = null;
+        readonly IFriendsService _fr_service = null;
+        readonly IAddressesService _add_service = null;
+        readonly IPetsService _pet_service = null;
+        readonly IQuotesService _qu_service = null;
+
         readonly ILogger<EditFriendModel> _logger = null;
 
         //InputModel (IM) is locally declared classes that contains ONLY the properties of the Model
