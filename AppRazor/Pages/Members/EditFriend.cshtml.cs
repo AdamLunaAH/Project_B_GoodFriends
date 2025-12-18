@@ -201,7 +201,10 @@ namespace AppRazor.Pages
         public IActionResult OnPostDeleteAddress(Guid addressId)
         {
             //Set the Address as deleted, it will not be rendered
-            FriendInput.Address.First(a => a.AddressId == addressId).StatusIM = StatusIM.Deleted;
+            if (FriendInput.Address != null && FriendInput.Address.AddressId == addressId)
+            {
+                FriendInput.Address.StatusIM = StatusIM.Deleted;
+            }
 
             return Page();
         }
@@ -224,11 +227,11 @@ namespace AppRazor.Pages
             //Set the Address as Inserted, it will later be inserted in the database
             FriendInput.NewAddress.StatusIM = StatusIM.Inserted;
 
-            //Need to add a temp Guid so it can be deleted and editited in the form
+            //Need to add a temp Guid so it can be deleted and edited in the form
             //A correct Guid will be created by the DTO when Inserted into the database
             FriendInput.NewAddress.AddressId = Guid.NewGuid();
-            //Add it to the Input Models Address
-            FriendInput.Address.Add(new AddressIM(FriendInput.NewAddress));
+            //Set it as the InputModel Address (replacing any existing address)
+            FriendInput.Address = new AddressIM(FriendInput.NewAddress);
 
             //Clear the NewAddress so another address can be added
             FriendInput.NewAddress = new AddressIM();
@@ -237,11 +240,15 @@ namespace AppRazor.Pages
 
         public IActionResult OnPostEditAddress(Guid addressId)
         {
-            int idx = FriendInput.Address.FindIndex(a => a.AddressId == addressId);
-            string[] keys = { $"FriendInput.Address[{idx}].editAddressStreetAddress",
-                            $"FriendInput.Address[{idx}].editAddressCity",
-                            $"FriendInput.Address[{idx}].editAddressZipCode",
-                            $"FriendInput.Address[{idx}].editAddressCountry"};
+            if (FriendInput.Address == null || FriendInput.Address.AddressId != addressId)
+            {
+                return Page();
+            }
+
+            string[] keys = { "FriendInput.Address.editStreetAddress",
+                            "FriendInput.Address.editCity",
+                            "FriendInput.Address.editZipCode",
+                            "FriendInput.Address.editCountry"};
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
                 ValidationResult = validationResult;
@@ -249,17 +256,16 @@ namespace AppRazor.Pages
             }
 
             //Set the Address as Modified, it will later be updated in the database
-            var a = FriendInput.Address.First(a => a.AddressId == addressId);
-            if (a.StatusIM != StatusIM.Inserted)
+            if (FriendInput.Address.StatusIM != StatusIM.Inserted)
             {
-                a.StatusIM = StatusIM.Modified;
+                FriendInput.Address.StatusIM = StatusIM.Modified;
             }
 
             //Implement the changes
-            a.StreetAddress = a.editStreetAddress;
-            a.City = a.editCity;
-            a.ZipCode = a.editZipCode;
-            a.Country = a.editCountry;
+            FriendInput.Address.StreetAddress = FriendInput.Address.editStreetAddress;
+            FriendInput.Address.City = FriendInput.Address.editCity;
+            FriendInput.Address.ZipCode = FriendInput.Address.editZipCode;
+            FriendInput.Address.Country = FriendInput.Address.editCountry;
 
             return Page();
         }
@@ -367,20 +373,18 @@ namespace AppRazor.Pages
 
         private async Task<IFriend> SaveAddress()
         {
-            //Check if there are deleted pets, if so simply remove them
-            var deletedAddresses = FriendInput.Address.FindAll(a => (a.StatusIM == StatusIM.Deleted));
-            foreach (var item in deletedAddresses)
+            //Check if address was deleted, if so remove it from database
+            if (FriendInput.Address != null && FriendInput.Address.StatusIM == StatusIM.Deleted)
             {
                 //Remove from the database
-                await _add_service.DeleteAddressAsync(item.AddressId);
+                await _add_service.DeleteAddressAsync(FriendInput.Address.AddressId);
             }
 
-            //Check if there are any new quote added, if so create them in the database
-            var newAddresses = FriendInput.Address.FindAll(a => (a.StatusIM == StatusIM.Inserted));
-            foreach (var item in newAddresses)
+            //Check if a new address was added, if so create it in the database
+            if (FriendInput.Address != null && FriendInput.Address.StatusIM == StatusIM.Inserted)
             {
-                //Create the corresposning model and CUdto objects
-                var cuDto = item.CreateCUdto();
+                //Create the corresponding model and CUdto objects
+                var cuDto = FriendInput.Address.CreateCUdto();
 
                 //Set the relationships of a newly created item and write to database
                 cuDto.FriendsId = [FriendInput.FriendId];
@@ -389,24 +393,24 @@ namespace AppRazor.Pages
                 await _add_service.CreateAddressAsync(cuDto);
             }
 
-
-            //To update modified and deleted Quotes, lets first read the original
-            //Note that now the deleted quotes will be removed and created quotes will be nicely included
+            //To update modified addresses, let's first read the original
             var fr = await _fr_service.ReadFriendAsync(FriendInput.FriendId, false);
 
-            //Check if there are any modified quotes , if so update them in the database
-            var modifiedAddresses = FriendInput.Address.FindAll(a => (a.StatusIM == StatusIM.Modified));
-            foreach (var item in modifiedAddresses)
+            //Check if there are any modified addresses, if so update them in the database
+            if (FriendInput.Address != null && FriendInput.Address.StatusIM == StatusIM.Modified)
             {
-                var model = fr.Item.Address.First(a => a.AddressId == item.AddressId);
-
-                //var model = fr.Item.Address.First(a => a.AddressId == item.AddressId);
+                var item = FriendInput.Address;
+                var model = fr.Item.Address;
 
                 //Update the model from the InputModel
                 model = item.UpdateModel(model);
 
-                //Updatet the model in the database
-                model.Friend = fr.Item;      //ensure that FriendId can be set, Pet must belong to a friend
+                //Update the model in the database
+                //Ensure the friend is in the address's Friends list
+                if (!model.Friends.Any(f => f.FriendId == fr.Item.FriendId))
+                {
+                    model.Friends.Add(fr.Item);
+                }
                 await _add_service.UpdateAddressAsync(new AddressCUdto(model));
             }
 
@@ -694,7 +698,7 @@ namespace AppRazor.Pages
             [DataType(DataType.Date)]
             public DateTime? Birthday { get; set; } = null;
             public List<PetIM> Pets { get; set; } = new List<PetIM>();
-            public List<AddressIM> Address { get; set; } = new List<AddressIM>();
+            public AddressIM Address { get; set; }
 
             //public List<AddressIM> Address { get; set; } = new List<AddressIM>();
             public List<QuoteIM> Quotes { get; set; } = new List<QuoteIM>();
@@ -720,7 +724,7 @@ namespace AppRazor.Pages
                 Birthday = model.Birthday;
                 Pets = model.Pets?.Select(m => new PetIM(m)).ToList();
 
-                Address = model.Address?.Select(m => new AddressIM(m)).ToList();
+                Address = model.Address != null ? new AddressIM(model.Address) : null;
                 // Addresses = model.Addresses?.Select(m => new AddressIM(m)).ToList();
                 Quotes = model.Quotes?.Select(m => new QuoteIM(m)).ToList();
             }
