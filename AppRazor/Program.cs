@@ -62,30 +62,38 @@ builder.Services.AddScoped<IAdminService>(sp => sp.GetService<IFriendsServiceAct
         // FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<AdminServiceWapi>(sp),
         // _ => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
         FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
+
     });
 builder.Services.AddScoped<IFriendsService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
     {
         // FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<FriendsServiceWapi>(sp),
         // _ => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
         FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
     });
 builder.Services.AddScoped<IAddressesService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
     {
         // FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<AddressesServiceWapi>(sp),
         // _ => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
         FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
     });
 builder.Services.AddScoped<IPetsService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
     {
         // FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<PetsServiceWapi>(sp),
         // _ => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
         FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
+
     });
 builder.Services.AddScoped<IQuotesService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
     {
         // FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<QuotesServiceWapi>(sp),
         // _ => ActivatorUtilities.CreateInstance<QuotesServiceDb>(sp),
         FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<QuotesServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<QuotesServiceDb>(sp),
+
     });
 #endregion
 
