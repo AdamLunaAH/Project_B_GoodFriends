@@ -537,17 +537,17 @@ namespace AppRazor.Pages
             // [Range(1900, 2024, ErrorMessage = "You must provide a year between 1900 and 2024")]
             // public int ReleaseYear { get; set; }
             [Required(ErrorMessage = "You must enter an animal kind")]
-            public string Kind { get; set; }
+            public AnimalKind Kind { get; set; }
             [Required(ErrorMessage = "You must enter an animal mood")]
-            public string Mood { get; set; }
+            public AnimalMood Mood { get; set; }
 
 
             [Required(ErrorMessage = "You must enter a pet name")]
             public string editPetName { get; set; }
             [Required(ErrorMessage = "You must enter an animal kind")]
-            public string editPetKind { get; set; }
+            public AnimalKind editPetKind { get; set; }
             [Required(ErrorMessage = "You must enter an animal mood")]
-            public string editPetMood { get; set; }
+            public AnimalMood editPetMood { get; set; }
 
             // [Range(1900, 2024, ErrorMessage = "You must provide a year between 1900 and 2024")]
             // public int editReleaseYear { get; set; }
