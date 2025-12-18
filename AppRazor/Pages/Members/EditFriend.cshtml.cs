@@ -36,7 +36,8 @@ namespace AppRazor.Pages
 
         //Used to populate the dropdown select
         //Notice how it will be populate every time the class is instansiated, i.e. before every get and post
-        public List<SelectListItem> GenreItems { set; get; } = new List<SelectListItem>().PopulateSelectList<MusicGenre>();
+
+        // public List<SelectListItem> GenreItems { set; get; } = new List<SelectListItem>().PopulateSelectList<MusicGenre>();
 
         //For Validation
         public ModelValidationResult ValidationResult { get; set; } = new ModelValidationResult(false, null, null);
@@ -47,10 +48,10 @@ namespace AppRazor.Pages
             if (Guid.TryParse(Request.Query["id"], out Guid _friendId))
             {
                 //Read a friend from
-                var mg = await _fr_service.ReadFriendAsync(_friendId, false);
+                var fr = await _fr_service.ReadFriendAsync(_friendId, false);
 
                 //Populate the InputModel from the friend
-                FriendInput = new FriendIM(mg.Item);
+                FriendInput = new FriendIM(fr.Item);
                 PageHeader = "Edit details of a friend";
 
             }
@@ -67,10 +68,10 @@ namespace AppRazor.Pages
             return Page();
         }
 
-        public IActionResult OnPostDeleteArtist(Guid friendId)
+        public IActionResult OnPostDeleteQuote(Guid quoteId)
         {
-            //Set the Artist as deleted, it will not be rendered
-            FriendInput.Artists.First(a => a.FriendId == friendId).StatusIM = StatusIM.Deleted;
+            //Set the Quote as deleted, it will not be rendered
+            FriendInput.Quotes.First(a => a.QuoteId == quoteId).StatusIM = StatusIM.Deleted;
 
             return Page();
         }
@@ -469,7 +470,7 @@ namespace AppRazor.Pages
         //EVERY property must be bound to an <input> tag in the <form>
         //These classes are in center of ModelBinding and Validation
         public enum StatusIM { Unknown, Unchanged, Inserted, Modified, Deleted }
-        public class ArtistIM
+        public class QuoteIM
         {
             public StatusIM StatusIM { get; set; }
 
@@ -520,7 +521,7 @@ namespace AppRazor.Pages
             public QuoteCUdto CreateCUdto() => new QuoteCUdto()
             {
                 QuoteId = null,
-                QuoteText = this.QuoteText,
+                Quote = this.QuoteText,
                 Author = this.Author
             };
         }
@@ -594,6 +595,82 @@ namespace AppRazor.Pages
                 Mood = this.Mood
             };
         }
+
+        // Addresses
+        public class AddressIM
+        {
+            public StatusIM StatusIM { get; set; }
+
+            public Guid AddressId { get; set; }
+
+            [Required(ErrorMessage = "You must enter a street address")]
+            public string StreetAddress { get; set; }
+            [Required(ErrorMessage = "You must enter a zip code")]
+            public int ZipCode { get; set; }
+            [Required(ErrorMessage = "You must enter a city")]
+            public string City { get; set; }
+            [Required(ErrorMessage = "You must enter a country")]
+            public string Country { get; set; }
+            [Required(ErrorMessage = "You must enter a street address")]
+
+            public string editStreetAddress { get; set; }
+            [Required(ErrorMessage = "You must enter a zip code")]
+            public int editZipCode { get; set; }
+            [Required(ErrorMessage = "You must enter a city")]
+            public string editCity { get; set; }
+            [Required(ErrorMessage = "You must enter a country")]
+            public string editCountry { get; set; }
+
+            public AddressIM() { }
+            public AddressIM(AddressIM original)
+            {
+                StatusIM = original.StatusIM;
+                AddressId = original.AddressId;
+                StreetAddress = original.StreetAddress;
+                ZipCode = original.ZipCode;
+                City = original.City;
+                Country = original.Country;
+
+
+                editStreetAddress = original.editStreetAddress;
+                editZipCode = original.editZipCode;
+                editCity = original.editCity;
+                editCountry = original.editCountry;
+            }
+            public AddressIM(IAddress model)
+            {
+                StatusIM = StatusIM.Unchanged;
+                AddressId = model.AddressId;
+                StreetAddress = editStreetAddress = model.StreetAddress;
+                ZipCode = editZipCode = model.ZipCode;
+                City = editCity = model.City;
+                Country = editCountry = model.Country;
+            }
+
+            //to update the model in database
+            public IAddress UpdateModel(IAddress model)
+            {
+                model.AddressId = this.AddressId;
+                model.StreetAddress = this.StreetAddress;
+                model.ZipCode = this.ZipCode;
+                model.City = this.City;
+                model.Country = this.Country;
+                return model;
+            }
+
+            //to create new pet in the database
+            public AddressCUdto CreateCUdto() => new AddressCUdto()
+            {
+
+                AddressId = null,
+                StreetAddress = this.StreetAddress,
+                ZipCode = this.ZipCode,
+                City = this.City,
+                Country = this.Country
+            };
+        }
+
+
         public class FriendIM
         {
             public StatusIM StatusIM { get; set; }
