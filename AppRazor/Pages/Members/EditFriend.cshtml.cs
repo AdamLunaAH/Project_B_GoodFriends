@@ -252,10 +252,10 @@ namespace AppRazor.Pages
             }
 
             //Implement the changes
-            a.StreetAddress = a.editAddressStreetAddress;
-            a.City = a.editAddressCity;
-            a.ZipCode = a.editAddressZipCode;
-            a.Country = a.editAddressCountry;
+            a.StreetAddress = a.editStreetAddress;
+            a.City = a.editCity;
+            a.ZipCode = a.editZipCode;
+            a.Country = a.editCountry;
 
             return Page();
         }
