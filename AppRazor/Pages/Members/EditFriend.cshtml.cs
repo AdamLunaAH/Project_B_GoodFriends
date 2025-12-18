@@ -8,6 +8,8 @@ using Models.DTO;
 using Models.Interfaces;
 using Services.Interfaces;
 using WebAppStudies.SeidoHelpers;
+using DbModels;
+using Models;
 
 
 namespace AppRazor.Pages
@@ -45,7 +47,7 @@ namespace AppRazor.Pages
             if (Guid.TryParse(Request.Query["id"], out Guid _friendId))
             {
                 //Read a friend from
-                var mg = await _mg_service.ReadFriendAsync(_friendId, false);
+                var mg = await _fr_service.ReadFriendAsync(_friendId, false);
 
                 //Populate the InputModel from the friend
                 FriendInput = new FriendIM(mg.Item);
@@ -57,7 +59,7 @@ namespace AppRazor.Pages
                 //Create an empty friend
                 FriendInput = new FriendIM();
                 FriendInput.StatusIM = StatusIM.Inserted;
-                FriendInput.Genre = null;
+                // FriendInput.Genre = null;
 
                 PageHeader = "Create a new a friend";
             }
@@ -65,10 +67,10 @@ namespace AppRazor.Pages
             return Page();
         }
 
-        public IActionResult OnPostDeleteArtist(Guid artistId)
+        public IActionResult OnPostDeleteArtist(Guid friendId)
         {
             //Set the Artist as deleted, it will not be rendered
-            FriendInput.Artists.First(a => a.ArtistId == artistId).StatusIM = StatusIM.Deleted;
+            FriendInput.Artists.First(a => a.FriendId == friendId).StatusIM = StatusIM.Deleted;
 
             return Page();
         }
@@ -93,10 +95,10 @@ namespace AppRazor.Pages
             //A correct Guid will be created by the DTO when Inserted into the database
             FriendInput.NewQuote.QuoteId = Guid.NewGuid();
             //Add it to the Input Models quotes
-            FriendInput.Quotes.Add(new QuoteIM(FriendInput.NewQuote));
+            FriendInput.Quotes.Add(new Quote(FriendInput.NewQuote));
 
             //Clear the NewQuote so another quote can be added
-            FriendInput.NewQuote = new QuoteIM();
+            FriendInput.NewQuote = new QuoteDbM();
 
             return Page();
         }
