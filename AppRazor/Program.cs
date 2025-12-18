@@ -4,6 +4,7 @@ using DbContext.Extensions;
 using DbRepos;
 using Encryption.Extensions;
 using Services.Interfaces;
+using Models.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
