@@ -9,6 +9,7 @@ public interface IFriend
 
     public string Email { get; set; }
     public IAddress Address { get; set; }
+    // public IAddress Address { get; set; }
     public DateTime? Birthday { get; set; }
 
     public List<IPet> Pets { get; set; }

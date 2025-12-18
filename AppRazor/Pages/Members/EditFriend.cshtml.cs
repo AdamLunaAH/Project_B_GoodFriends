@@ -201,7 +201,7 @@ namespace AppRazor.Pages
         public IActionResult OnPostDeleteAddress(Guid addressId)
         {
             //Set the Address as deleted, it will not be rendered
-            FriendInput.Addresses.First(a => a.AddressId == addressId).StatusIM = StatusIM.Deleted;
+            FriendInput.Address.First(a => a.AddressId == addressId).StatusIM = StatusIM.Deleted;
 
             return Page();
         }
@@ -227,8 +227,8 @@ namespace AppRazor.Pages
             //Need to add a temp Guid so it can be deleted and editited in the form
             //A correct Guid will be created by the DTO when Inserted into the database
             FriendInput.NewAddress.AddressId = Guid.NewGuid();
-            //Add it to the Input Models addresses
-            FriendInput.Addresses.Add(new AddressIM(FriendInput.NewAddress));
+            //Add it to the Input Models Address
+            FriendInput.Address.Add(new AddressIM(FriendInput.NewAddress));
 
             //Clear the NewAddress so another address can be added
             FriendInput.NewAddress = new AddressIM();
@@ -237,11 +237,11 @@ namespace AppRazor.Pages
 
         public IActionResult OnPostEditAddress(Guid addressId)
         {
-            int idx = FriendInput.Addresses.FindIndex(a => a.AddressId == addressId);
-            string[] keys = { $"FriendInput.Addresses[{idx}].editAddressStreetAddress",
-                            $"FriendInput.Addresses[{idx}].editAddressCity",
-                            $"FriendInput.Addresses[{idx}].editAddressZipCode",
-                            $"FriendInput.Addresses[{idx}].editAddressCountry"};
+            int idx = FriendInput.Address.FindIndex(a => a.AddressId == addressId);
+            string[] keys = { $"FriendInput.Address[{idx}].editAddressStreetAddress",
+                            $"FriendInput.Address[{idx}].editAddressCity",
+                            $"FriendInput.Address[{idx}].editAddressZipCode",
+                            $"FriendInput.Address[{idx}].editAddressCountry"};
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
                 ValidationResult = validationResult;
@@ -249,7 +249,7 @@ namespace AppRazor.Pages
             }
 
             //Set the Address as Modified, it will later be updated in the database
-            var a = FriendInput.Addresses.First(a => a.AddressId == addressId);
+            var a = FriendInput.Address.First(a => a.AddressId == addressId);
             if (a.StatusIM != StatusIM.Inserted)
             {
                 a.StatusIM = StatusIM.Modified;
@@ -301,7 +301,7 @@ namespace AppRazor.Pages
             //Do all updates for Albums
             await SavePets();
 
-            await SaveAddresses();
+            await SaveAddress();
 
             // Do all updates for Artists
             var fr = await SaveQuotes();
@@ -319,7 +319,7 @@ namespace AppRazor.Pages
         }
         #endregion
 
-        #region InputModel Pets, Addresses and Quotes saved to database
+        #region InputModel Pets, Address and Quotes saved to database
         private async Task<IFriend> SavePets()
         {
             //Check if there are deleted pets, if so simply remove them
@@ -365,10 +365,10 @@ namespace AppRazor.Pages
             return fr.Item;
         }
 
-        private async Task<IFriend> SaveAddresses()
+        private async Task<IFriend> SaveAddress()
         {
             //Check if there are deleted pets, if so simply remove them
-            var deletedAddresses = FriendInput.Addresses.FindAll(a => (a.StatusIM == StatusIM.Deleted));
+            var deletedAddresses = FriendInput.Address.FindAll(a => (a.StatusIM == StatusIM.Deleted));
             foreach (var item in deletedAddresses)
             {
                 //Remove from the database
@@ -376,7 +376,7 @@ namespace AppRazor.Pages
             }
 
             //Check if there are any new quote added, if so create them in the database
-            var newAddresses = FriendInput.Addresses.FindAll(a => (a.StatusIM == StatusIM.Inserted));
+            var newAddresses = FriendInput.Address.FindAll(a => (a.StatusIM == StatusIM.Inserted));
             foreach (var item in newAddresses)
             {
                 //Create the corresposning model and CUdto objects
@@ -395,10 +395,12 @@ namespace AppRazor.Pages
             var fr = await _fr_service.ReadFriendAsync(FriendInput.FriendId, false);
 
             //Check if there are any modified quotes , if so update them in the database
-            var modifiedAddresses = FriendInput.Addresses.FindAll(a => (a.StatusIM == StatusIM.Modified));
+            var modifiedAddresses = FriendInput.Address.FindAll(a => (a.StatusIM == StatusIM.Modified));
             foreach (var item in modifiedAddresses)
             {
-                var model = fr.Item.Addresses.First(a => a.AddressId == item.AddressId);
+                var model = fr.Item.Address.First(a => a.AddressId == item.AddressId);
+
+                //var model = fr.Item.Address.First(a => a.AddressId == item.AddressId);
 
                 //Update the model from the InputModel
                 model = item.UpdateModel(model);
@@ -692,7 +694,9 @@ namespace AppRazor.Pages
             [DataType(DataType.Date)]
             public DateTime? Birthday { get; set; } = null;
             public List<PetIM> Pets { get; set; } = new List<PetIM>();
-            public List<AddressIM> Addresses { get; set; } = new List<AddressIM>();
+            public List<AddressIM> Address { get; set; } = new List<AddressIM>();
+
+            //public List<AddressIM> Address { get; set; } = new List<AddressIM>();
             public List<QuoteIM> Quotes { get; set; } = new List<QuoteIM>();
 
             // [Range(1900, 2024, ErrorMessage = "You must provide a year between 1900 and 2024")]
@@ -715,7 +719,9 @@ namespace AppRazor.Pages
                 Email = model.Email;
                 Birthday = model.Birthday;
                 Pets = model.Pets?.Select(m => new PetIM(m)).ToList();
-                Addresses = model.Addresses?.Select(m => new AddressIM(m)).ToList();
+
+                Address = model.Address?.Select(m => new AddressIM(m)).ToList();
+                // Addresses = model.Addresses?.Select(m => new AddressIM(m)).ToList();
                 Quotes = model.Quotes?.Select(m => new QuoteIM(m)).ToList();
             }
 
