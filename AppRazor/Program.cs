@@ -43,36 +43,50 @@ builder.Services.AddScoped<PetsDbRepos>();
 builder.Services.AddScoped<QuotesDbRepos>();
 
 
-builder.Services.AddSingleton<IFriendsServiceActive, Friend>();
 
-//Inject a Service based on active data source,
-//E.g. DI will resolve either AdminServiceWapi or AdminServiceDb based on the active data source
-//and inject it wherever IAdminService is required
-builder.Services.AddScoped<IAdminService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
-    {
-        FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<AdminServiceWapi>(sp),
-        _ => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
-    });
-builder.Services.AddScoped<IFriendsService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
-    {
-        FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<FriendsServiceWapi>(sp),
-        _ => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
-    });
-builder.Services.AddScoped<IAddressesService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
-    {
-        FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<AddressesServiceWapi>(sp),
-        _ => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
-    });
-builder.Services.AddScoped<IPetsService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
-    {
-        FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<PetsServiceWapi>(sp),
-        _ => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
-    });
-builder.Services.AddScoped<IQuotesService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
-    {
-        FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<QuotesServiceWapi>(sp),
-        _ => ActivatorUtilities.CreateInstance<QuotesServiceDb>(sp),
-    });
+builder.Services.AddSingleton<IFriendsServiceActive, FriendsServiceActive>();
+
+builder.Services.AddScoped<IAdminService, AdminServiceDb>();
+builder.Services.AddScoped<IFriendsService, FriendsServiceDb>();
+builder.Services.AddScoped<IAddressesService, AddressesServiceDb>();
+builder.Services.AddScoped<IPetsService, PetsServiceDb>();
+builder.Services.AddScoped<IQuotesService, QuotesServiceDb>();
+// builder.Services.AddScoped<ILoginService, LoginServiceDb>();
+
+
+
+
+
+// builder.Services.AddSingleton<IFriendsServiceActive, Friend>();
+
+// //Inject a Service based on active data source,
+// //E.g. DI will resolve either AdminServiceWapi or AdminServiceDb based on the active data source
+// //and inject it wherever IAdminService is required
+// builder.Services.AddScoped<IAdminService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+//     {
+//         FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<AdminServiceWapi>(sp),
+//         _ => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
+//     });
+// builder.Services.AddScoped<IFriendsService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+//     {
+//         FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<FriendsServiceWapi>(sp),
+//         _ => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
+//     });
+// builder.Services.AddScoped<IAddressesService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+//     {
+//         FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<AddressesServiceWapi>(sp),
+//         _ => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
+//     });
+// builder.Services.AddScoped<IPetsService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+//     {
+//         FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<PetsServiceWapi>(sp),
+//         _ => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
+//     });
+// builder.Services.AddScoped<IQuotesService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+//     {
+//         FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<QuotesServiceWapi>(sp),
+//         _ => ActivatorUtilities.CreateInstance<QuotesServiceDb>(sp),
+//     });
 #endregion
 
 var app = builder.Build();

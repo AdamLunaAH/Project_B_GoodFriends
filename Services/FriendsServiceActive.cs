@@ -37,7 +37,7 @@ public class FriendsServiceActive : IFriendsServiceActive
         //At startup, read from configuration to determine the active datasource
         _datasource = configuration["DataService:DataSource"] switch
         {
-            "WebApi" => FriendsDataSource.WebApi,
+            // "WebApi" => FriendsDataSource.WebApi,
             _ => FriendsDataSource.SQLDatabase
         };
     }

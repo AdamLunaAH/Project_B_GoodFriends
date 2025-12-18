@@ -23,45 +23,67 @@
                     </div>
 
                     <div class="col-sm-6">
-                        <label for="genre" class="form-label">Genre</label>
-                        <input type="text" class="form-control" id="genre" value="@Model.Friend.Genre" readonly>
+                        <label for="lastName" class="form-label">Last name</label>
+                        <input type="text" class="form-control" id="lastName" value="@Model.Friend.LastName" readonly>
                     </div>
 
                     <div class="col-sm-6">
                     </div>
                     <div class="col-sm-6">
-                        <label for="established" class="form-label">Established Year</label>
-                        <input type="text" class="form-control" id="established" value="@Model.Friend.EstablishedYear" readonly>
+                        <label for="birthday" class="form-label">Birthday</label>
+                        <input type="text" class="form-control" id="birthday" value="@Model.Friend.Birthday" readonly>
                     </div>
                 </div>
                 <div class="row g-1">
-                    <h3 class="pb-2">Artists</h3>
+                    <h3 class="pb-2">Pets</h3>
 
                     <div class="row mb-2 text-center">
                         <div class="col-md-12 themed-grid-head-col">Name</div>
                     </div>
-                    @foreach (var item in Model.Friend.Artists)
+                    @foreach (var item in Model.Friend.Pets)
                     {
                         <div class="row mb-2 text-center">
-                            <div class="col-md-12 themed-grid-col">@item.FirstName @item.LastName</div>
+                            <div class="col-md-12 themed-grid-col">@item.Name @item.Kind @item.Mood</div>
                         </div>
                     }
                 </div>
 
                 <div class="row g-1">
-                    <h3 class="pb-2">Albums</h3>
+                    <h3 class="pb-2">Quotes</h3>
 
                     <div class="row mb-2 text-center">
-                        <div class="col-md-10 themed-grid-head-col">Name</div>
-                        <div class="col-md-2 themed-grid-head-col">Release Year</div>
+                        <div class="col-md-10 themed-grid-head-col">Quote</div>
+                        <div class="col-md-2 themed-grid-head-col">Author</div>
                     </div>
-                    @foreach (var item in Model.Friend.Albums)
+                    @foreach (var item in Model.Friend.Quotes)
                     {
                         <div class="row mb-2 text-center">
-                            <div class="col-md-10 themed-grid-col">@item.Name</div>
-                            <div class="col-md-2 themed-grid-col">@item.ReleaseYear</div>
+                            <div class="col-md-10 themed-grid-col">@item.QuoteText</div>
+                            <div class="col-md-2 themed-grid-col">@item.Author</div>
                         </div>
                     }
+                </div>
+
+
+                <div class="row g-1">
+                    <h3 class="pb-2">Address</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-10 themed-grid-head-col">Street Address</div>
+                        <div class="col-md-2 themed-grid-head-col">Zip Code</div>
+                        <div class="col-md-2 themed-grid-head-col">City</div>
+                        <div class="col-md-2 themed-grid-head-col">Country</div>
+                    </div>
+                    @* @foreach (var item in Model.Friend.Address) *@
+                    @{
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-10 themed-grid-col">@Model.Friend.Address.StreetAddress</div>
+                            <div class="col-md-2 themed-grid-col">@Model.Friend.Address.ZipCode</div>
+                            <div class="col-md-2 themed-grid-col">@Model.Friend.Address.City</div>
+                            <div class="col-md-2 themed-grid-col">@Model.Friend.Address.Country</div>
+                        </div>
+                    }
+
                 </div>
 
             </div>

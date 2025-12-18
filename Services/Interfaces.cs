@@ -52,7 +52,9 @@ public interface ILoginService
 }
 
 
-public enum FriendsDataSource { SQLDatabase, WebApi }
+// public enum FriendsDataSource { SQLDatabase, WebApi }
+public enum FriendsDataSource { SQLDatabase }
+
 public interface IFriendsServiceActive
 {
     public FriendsDataSource ActiveDataSource { get; set; }
