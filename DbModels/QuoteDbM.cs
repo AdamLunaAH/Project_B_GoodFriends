@@ -4,7 +4,7 @@ using Newtonsoft.Json;
 
 using Seido.Utilities.SeedGenerator;
 using Models;
-using Models.Interfaces;    
+using Models.Interfaces;
 using Models.DTO;
 
 namespace DbModels;
@@ -25,7 +25,7 @@ sealed public class QuoteDbM : Quote, ISeed<QuoteDbM>, IEquatable<QuoteDbM>
     #region constructors
     public QuoteDbM() : base() { }
     public QuoteDbM(SeededQuote goodQuote) : base(goodQuote) { }
-    public QuoteDbM(QuoteCuDto org)
+    public QuoteDbM(QuoteCUdto org)
     {
         QuoteId = Guid.NewGuid();
         UpdateFromDTO(org);
@@ -47,7 +47,7 @@ sealed public class QuoteDbM : Quote, ISeed<QuoteDbM>, IEquatable<QuoteDbM>
     #endregion
 
     #region Update from DTO
-    public Quote UpdateFromDTO(QuoteCuDto org)
+    public Quote UpdateFromDTO(QuoteCUdto org)
     {
         if (org == null) return null;
 

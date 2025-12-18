@@ -37,12 +37,12 @@ namespace AppWebApi.Controllers
                 {
                     throw new ArgumentException("Filter can only contain letters (a-z), numbers (0-9), and spaces.");
                 }
-                
+
                 _logger.LogInformation($"{nameof(Read)}: {nameof(seededArg)}: {seededArg}, {nameof(flatArg)}: {flatArg}, " +
                     $"{nameof(pageNrArg)}: {pageNrArg}, {nameof(pageSizeArg)}: {pageSizeArg}");
 
-                var resp = await _service.ReadFriendsAsync(seededArg, flatArg, filter?.Trim().ToLower(), pageNrArg, pageSizeArg);     
-                return Ok(resp);     
+                var resp = await _service.ReadFriendsAsync(seededArg, flatArg, filter?.Trim().ToLower(), pageNrArg, pageSizeArg);
+                return Ok(resp);
             }
             catch (Exception ex)
             {
@@ -64,11 +64,11 @@ namespace AppWebApi.Controllers
                 bool flatArg = bool.Parse(flat);
 
                 _logger.LogInformation($"{nameof(ReadItem)}: {nameof(idArg)}: {idArg}, {nameof(flatArg)}: {flatArg}");
-                
-                var item = await _service.ReadFriendAsync(idArg, flatArg);
-                if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
 
-                return Ok(item);         
+                var item = await _service.ReadFriendAsync(idArg, flatArg);
+                if (item == null) throw new ArgumentException($"Item with id {id} does not exist");
+
+                return Ok(item);
             }
             catch (Exception ex)
             {
@@ -88,12 +88,12 @@ namespace AppWebApi.Controllers
                 var idArg = Guid.Parse(id);
 
                 _logger.LogInformation($"{nameof(DeleteItem)}: {nameof(idArg)}: {idArg}");
-                
+
                 var item = await _service.DeleteFriendAsync(idArg);
-                if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
-        
+                if (item == null) throw new ArgumentException($"Item with id {id} does not exist");
+
                 _logger.LogInformation($"item {idArg} deleted");
-                return Ok(item);                
+                return Ok(item);
             }
             catch (Exception ex)
             {
@@ -104,7 +104,7 @@ namespace AppWebApi.Controllers
 
         [HttpGet()]
         [ActionName("ReadItemDto")]
-        [ProducesResponseType(200, Type = typeof(FriendCuDto))]
+        [ProducesResponseType(200, Type = typeof(FriendCUdto))]
         [ProducesResponseType(400, Type = typeof(string))]
         [ProducesResponseType(404, Type = typeof(string))]
         public async Task<IActionResult> ReadItemDto(string id = null)
@@ -119,12 +119,13 @@ namespace AppWebApi.Controllers
                 if (item == null) throw new ArgumentException($"Item with id {id} does not exist");
 
                 return Ok(
-                    new ResponseItemDto<FriendCuDto>() {
+                    new ResponseItemDto<FriendCUdto>()
+                    {
 #if DEBUG
-                    ConnectionString = item.ConnectionString,
+                        ConnectionString = item.ConnectionString,
 #endif
-                    Item = new FriendCuDto(item.Item)
-                });
+                        Item = new FriendCUdto(item.Item)
+                    });
             }
             catch (Exception ex)
             {
@@ -139,7 +140,7 @@ namespace AppWebApi.Controllers
         [ActionName("UpdateItem")]
         [ProducesResponseType(200, Type = typeof(IFriend))]
         [ProducesResponseType(400, Type = typeof(string))]
-        public async Task<IActionResult> UpdateItem(string id, [FromBody] FriendCuDto item)
+        public async Task<IActionResult> UpdateItem(string id, [FromBody] FriendCUdto item)
         {
             try
             {
@@ -151,8 +152,8 @@ namespace AppWebApi.Controllers
 
                 var _item = await _service.UpdateFriendAsync(item);
                 _logger.LogInformation($"item {idArg} updated");
-               
-                return Ok(_item);             
+
+                return Ok(_item);
             }
             catch (Exception ex)
             {
@@ -165,17 +166,17 @@ namespace AppWebApi.Controllers
         [ActionName("CreateItem")]
         [ProducesResponseType(200, Type = typeof(IFriend))]
         [ProducesResponseType(400, Type = typeof(string))]
-        public async Task<IActionResult> CreateItem([FromBody] FriendCuDto item)
+        public async Task<IActionResult> CreateItem([FromBody] FriendCUdto item)
         {
             try
             {
-               item.EnsureValidity();
-               _logger.LogInformation($"{nameof(CreateItem)}:");
-                
+                item.EnsureValidity();
+                _logger.LogInformation($"{nameof(CreateItem)}:");
+
                 var _item = await _service.CreateFriendAsync(item);
                 _logger.LogInformation($"item {_item.Item.FriendId} created");
 
-                return Ok(_item);       
+                return Ok(_item);
             }
             catch (Exception ex)
             {

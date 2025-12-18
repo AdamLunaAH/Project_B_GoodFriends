@@ -45,7 +45,7 @@ public class PetsDbRepos
 
             item = await query.FirstOrDefaultAsync<IPet>();
         }
-        
+
         if (item == null) throw new ArgumentException($"Item {id} is not existing");
         return new ResponseItemDto<IPet>()
         {
@@ -81,7 +81,7 @@ public class PetsDbRepos
             DbItemsCount = await query
 
             //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) && 
+            .Where(i => (i.Seeded == seeded) &&
                         (i.Name.ToLower().Contains(filter) ||
                             i.strMood.ToLower().Contains(filter) ||
                             i.strKind.ToLower().Contains(filter))).CountAsync(),
@@ -89,7 +89,7 @@ public class PetsDbRepos
             PageItems = await query
 
             //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) && 
+            .Where(i => (i.Seeded == seeded) &&
                         (i.Name.ToLower().Contains(filter) ||
                             i.strMood.ToLower().Contains(filter) ||
                             i.strKind.ToLower().Contains(filter)))
@@ -130,7 +130,7 @@ public class PetsDbRepos
         };
     }
 
-    public async Task<ResponseItemDto<IPet>> UpdatePetAsync(PetCuDto itemDto)
+    public async Task<ResponseItemDto<IPet>> UpdatePetAsync(PetCUdto itemDto)
     {
         var query1 = _dbContext.Pets
             .Where(i => i.PetId == itemDto.PetId);
@@ -142,7 +142,7 @@ public class PetsDbRepos
         if (item == null) throw new ArgumentException($"Item {itemDto.PetId} is not existing");
 
         //transfer any changes from DTO to database objects
-        //Update individual properties 
+        //Update individual properties
         item.UpdateFromDTO(itemDto);
 
         //Update navigation properties
@@ -155,10 +155,10 @@ public class PetsDbRepos
         await _dbContext.SaveChangesAsync();
 
         //return the updated item in non-flat mode
-        return await ReadPetAsync(item.PetId, false);    
+        return await ReadPetAsync(item.PetId, false);
     }
 
-    public async Task<ResponseItemDto<IPet>> CreatePetAsync(PetCuDto itemDto)
+    public async Task<ResponseItemDto<IPet>> CreatePetAsync(PetCUdto itemDto)
     {
         if (itemDto.PetId != null)
             throw new ArgumentException($"{nameof(itemDto.PetId)} must be null when creating a new object");
@@ -177,10 +177,10 @@ public class PetsDbRepos
         await _dbContext.SaveChangesAsync();
 
         //return the updated item in non-flat mode
-        return await ReadPetAsync(item.PetId, false);    
+        return await ReadPetAsync(item.PetId, false);
     }
 
-    private async Task navProp_PetCUdto_to_PetDbM(PetCuDto itemDtoSrc, PetDbM itemDst)
+    private async Task navProp_PetCUdto_to_PetDbM(PetCUdto itemDtoSrc, PetDbM itemDst)
     {
         //update owner, i.e. navigation property FriendDbM
         var owner = await _dbContext.Friends.FirstOrDefaultAsync(

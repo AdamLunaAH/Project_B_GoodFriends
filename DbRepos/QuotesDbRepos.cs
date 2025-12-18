@@ -45,7 +45,7 @@ public class QuotesDbRepos
 
             item = await query.FirstOrDefaultAsync<IQuote>();
         }
-        
+
         if (item == null) throw new ArgumentException($"Item {id} is not existing");
         return new ResponseItemDto<IQuote>()
         {
@@ -82,14 +82,14 @@ public class QuotesDbRepos
             DbItemsCount = await query
 
             //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) && 
+            .Where(i => (i.Seeded == seeded) &&
                         (i.QuoteText.ToLower().Contains(filter) ||
                             i.Author.ToLower().Contains(filter))).CountAsync(),
 
             PageItems = await query
 
             //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) && 
+            .Where(i => (i.Seeded == seeded) &&
                         (i.QuoteText.ToLower().Contains(filter) ||
                             i.Author.ToLower().Contains(filter)))
 
@@ -102,7 +102,7 @@ public class QuotesDbRepos
             PageNr = pageNumber,
             PageSize = pageSize
         };
-        return ret; 
+        return ret;
     }
 
     public async Task<ResponseItemDto<IQuote>> DeleteQuoteAsync(Guid id)
@@ -130,7 +130,7 @@ public class QuotesDbRepos
         };
     }
 
-    public async Task<ResponseItemDto<IQuote>> UpdateQuoteAsync(QuoteCuDto itemDto)
+    public async Task<ResponseItemDto<IQuote>> UpdateQuoteAsync(QuoteCUdto itemDto)
     {
         var query1 = _dbContext.Quotes
             .Where(i => i.QuoteId == itemDto.QuoteId);
@@ -151,7 +151,7 @@ public class QuotesDbRepos
 
 
         //transfer any changes from DTO to database objects
-        //Update individual properties 
+        //Update individual properties
         item.UpdateFromDTO(itemDto);
 
         //Update navigation properties
@@ -164,10 +164,10 @@ public class QuotesDbRepos
         await _dbContext.SaveChangesAsync();
 
         //return the updated item in non-flat mode
-        return await ReadQuoteAsync(item.QuoteId, false);    
- }
+        return await ReadQuoteAsync(item.QuoteId, false);
+    }
 
-    public async Task<ResponseItemDto<IQuote>> CreateQuoteAsync(QuoteCuDto itemDto)
+    public async Task<ResponseItemDto<IQuote>> CreateQuoteAsync(QuoteCUdto itemDto)
     {
         if (itemDto.QuoteId != null)
             throw new ArgumentException($"{nameof(itemDto.QuoteId)} must be null when creating a new object");
@@ -181,7 +181,7 @@ public class QuotesDbRepos
             throw new ArgumentException($"Item already exist with id {existingItem.QuoteId}");
 
         //transfer any changes from DTO to database objects
-        //Update individual properties 
+        //Update individual properties
         var item = new QuoteDbM(itemDto);
 
         //Update navigation properties
@@ -195,10 +195,10 @@ public class QuotesDbRepos
         await _dbContext.SaveChangesAsync();
 
         //return the updated item in non-flat mode
-        return await ReadQuoteAsync(item.QuoteId, false);    
+        return await ReadQuoteAsync(item.QuoteId, false);
     }
 
-    private async Task navProp_QuoteCUdto_to_QuoteDbM(QuoteCuDto itemDtoSrc, QuoteDbM itemDst)
+    private async Task navProp_QuoteCUdto_to_QuoteDbM(QuoteCUdto itemDtoSrc, QuoteDbM itemDst)
     {
         //update FriendsDbM from itemDto.FriendId
         List<FriendDbM> friends = null;

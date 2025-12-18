@@ -42,7 +42,7 @@ public class AddressesDbRepos
             //remove tracking for all read operations for performance and to avoid recursion/circular access
             var query = _dbContext.Addresses.AsNoTracking()
                 .Where(i => i.AddressId == id);
-                
+
             item = await query.FirstOrDefaultAsync<IAddress>();
         }
 
@@ -81,7 +81,7 @@ public class AddressesDbRepos
             DbItemsCount = await query
 
             //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) && 
+            .Where(i => (i.Seeded == seeded) &&
                         (i.StreetAddress.ToLower().Contains(filter) ||
                             i.City.ToLower().Contains(filter) ||
                             i.Country.ToLower().Contains(filter))).CountAsync(),
@@ -89,7 +89,7 @@ public class AddressesDbRepos
             PageItems = await query
 
             //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) && 
+            .Where(i => (i.Seeded == seeded) &&
                         (i.StreetAddress.ToLower().Contains(filter) ||
                             i.City.ToLower().Contains(filter) ||
                             i.Country.ToLower().Contains(filter)))
@@ -131,7 +131,7 @@ public class AddressesDbRepos
         };
     }
 
-    public async Task<ResponseItemDto<IAddress>> UpdateAddressAsync(AddressCuDto itemDto)
+    public async Task<ResponseItemDto<IAddress>> UpdateAddressAsync(AddressCUdto itemDto)
     {
         var query1 = _dbContext.Addresses
             .Where(i => i.AddressId == itemDto.AddressId);
@@ -153,7 +153,7 @@ public class AddressesDbRepos
             throw new ArgumentException($"Item already exist with id {existingItem.AddressId}");
 
         //transfer any changes from DTO to database objects
-        //Update individual properties 
+        //Update individual properties
         item.UpdateFromDTO(itemDto);
 
         //Update navigation properties
@@ -164,13 +164,13 @@ public class AddressesDbRepos
 
         //write to database in a UoW
         await _dbContext.SaveChangesAsync();
-        
+
         //return the updated item in non-flat mode
-        return await ReadAddressAsync(item.AddressId, false);    
+        return await ReadAddressAsync(item.AddressId, false);
     }
 
-    public async Task<ResponseItemDto<IAddress>> CreateAddressAsync(AddressCuDto itemDto)
-    { 
+    public async Task<ResponseItemDto<IAddress>> CreateAddressAsync(AddressCUdto itemDto)
+    {
         if (itemDto.AddressId != null)
             throw new ArgumentException($"{nameof(itemDto.AddressId)} must be null when creating a new object");
 
@@ -185,7 +185,7 @@ public class AddressesDbRepos
             throw new ArgumentException($"Item already exist with id {existingItem.AddressId}");
 
         //transfer any changes from DTO to database objects
-        //Update individual properties 
+        //Update individual properties
         var item = new AddressDbM(itemDto);
 
         //Update navigation properties
@@ -196,12 +196,12 @@ public class AddressesDbRepos
 
         //write to database in a UoW
         await _dbContext.SaveChangesAsync();
-        
+
         //return the updated item in non-flat mode
-        return await ReadAddressAsync(item.AddressId, false);    
+        return await ReadAddressAsync(item.AddressId, false);
     }
 
-    private async Task navProp_AddressCUdto_to_AddressDbM(AddressCuDto itemDtoSrc, AddressDbM itemDst)
+    private async Task navProp_AddressCUdto_to_AddressDbM(AddressCUdto itemDtoSrc, AddressDbM itemDst)
     {
         //update FriendsDbM from itemDto.FriendId
         List<FriendDbM> friends = null;

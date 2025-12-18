@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 
 using Seido.Utilities.SeedGenerator;
 using Models;
-using Models.Interfaces;    
+using Models.Interfaces;
 using Models.DTO;
 
 namespace DbModels;
@@ -14,7 +14,7 @@ namespace DbModels;
 [Index(nameof(StreetAddress), nameof(ZipCode), nameof(City), nameof(Country), IsUnique = true)]
 sealed public class AddressDbM : Address, ISeed<AddressDbM>, IEquatable<AddressDbM>
 {
-    [Key]     
+    [Key]
     public override Guid AddressId { get; set; }
 
     [Required]
@@ -50,7 +50,7 @@ sealed public class AddressDbM : Address, ISeed<AddressDbM>, IEquatable<AddressD
     #endregion
 
     #region Update from DTO
-    public AddressDbM UpdateFromDTO(AddressCuDto org)
+    public AddressDbM UpdateFromDTO(AddressCUdto org)
     {
         if (org == null) return null;
 
@@ -65,7 +65,7 @@ sealed public class AddressDbM : Address, ISeed<AddressDbM>, IEquatable<AddressD
 
     #region constructors
     public AddressDbM() { }
-    public AddressDbM(AddressCuDto org)
+    public AddressDbM(AddressCUdto org)
     {
         AddressId = Guid.NewGuid();
         UpdateFromDTO(org);

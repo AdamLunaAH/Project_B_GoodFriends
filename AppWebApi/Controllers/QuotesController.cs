@@ -31,16 +31,16 @@ namespace AppWebApi.Controllers
                 bool flatArg = bool.Parse(flat);
                 int pageNrArg = int.Parse(pageNr);
                 int pageSizeArg = int.Parse(pageSize);
-                
+
                 // RegEx check to ensure filter only contains a-z, 0-9, and spaces
                 if (!string.IsNullOrEmpty(filter) && !Regex.IsMatch(filter, @"^[a-zA-Z0-9\s]*$"))
                 {
                     throw new ArgumentException("Filter can only contain letters (a-z), numbers (0-9), and spaces.");
                 }
- 
+
                 _logger.LogInformation($"{nameof(Read)}: {nameof(seededArg)}: {seededArg}, {nameof(flatArg)}: {flatArg}, " +
                     $"{nameof(pageNrArg)}: {pageNrArg}, {nameof(pageSizeArg)}: {pageSizeArg}");
-                var resp = await _service.ReadQuotesAsync(seededArg, flatArg, filter?.Trim().ToLower(), pageNrArg, pageSizeArg);     
+                var resp = await _service.ReadQuotesAsync(seededArg, flatArg, filter?.Trim().ToLower(), pageNrArg, pageSizeArg);
                 return Ok(resp);
             }
             catch (Exception ex)
@@ -66,7 +66,7 @@ namespace AppWebApi.Controllers
                 _logger.LogInformation($"{nameof(ReadItem)}: {nameof(idArg)}: {idArg}, {nameof(flatArg)}: {flatArg}");
 
                 var item = await _service.ReadQuoteAsync(idArg, false);
-                if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
+                if (item == null) throw new ArgumentException($"Item with id {id} does not exist");
 
                 return Ok(item);
             }
@@ -82,16 +82,16 @@ namespace AppWebApi.Controllers
         [ProducesResponseType(200, Type = typeof(IQuote))]
         [ProducesResponseType(400, Type = typeof(string))]
         public async Task<IActionResult> DeleteItem(string id)
-        {   
+        {
             try
             {
                 var idArg = Guid.Parse(id);
-                
+
                 _logger.LogInformation($"{nameof(DeleteItem)}: {nameof(idArg)}: {idArg}");
 
                 var item = await _service.DeleteQuoteAsync(idArg);
-                if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
-        
+                if (item == null) throw new ArgumentException($"Item with id {id} does not exist");
+
                 _logger.LogInformation($"item {idArg} deleted");
                 return Ok(item);
             }
@@ -104,7 +104,7 @@ namespace AppWebApi.Controllers
 
         [HttpGet()]
         [ActionName("ReadItemDto")]
-        [ProducesResponseType(200, Type = typeof(QuoteCuDto))]
+        [ProducesResponseType(200, Type = typeof(QuoteCUdto))]
         [ProducesResponseType(400, Type = typeof(string))]
         [ProducesResponseType(404, Type = typeof(string))]
         public async Task<IActionResult> ReadItemDto(string id = null)
@@ -119,12 +119,13 @@ namespace AppWebApi.Controllers
                 if (item == null) throw new ArgumentException($"Item with id {id} does not exist");
 
                 return Ok(
-                    new ResponseItemDto<QuoteCuDto>() {
+                    new ResponseItemDto<QuoteCUdto>()
+                    {
 #if DEBUG
-                    ConnectionString = item.ConnectionString,
+                        ConnectionString = item.ConnectionString,
 #endif
-                    Item = new QuoteCuDto(item.Item)
-                });
+                        Item = new QuoteCUdto(item.Item)
+                    });
             }
             catch (Exception ex)
             {
@@ -137,7 +138,7 @@ namespace AppWebApi.Controllers
         [ActionName("UpdateItem")]
         [ProducesResponseType(200, Type = typeof(IQuote))]
         [ProducesResponseType(400, Type = typeof(string))]
-        public async Task<IActionResult> UpdateItem(string id, [FromBody] QuoteCuDto item)
+        public async Task<IActionResult> UpdateItem(string id, [FromBody] QuoteCUdto item)
         {
             try
             {
@@ -149,7 +150,7 @@ namespace AppWebApi.Controllers
 
                 var model = await _service.UpdateQuoteAsync(item);
                 _logger.LogInformation($"item {idArg} updated");
-               
+
                 return Ok(model);
             }
             catch (Exception ex)
@@ -163,13 +164,13 @@ namespace AppWebApi.Controllers
         [ActionName("CreateItem")]
         [ProducesResponseType(200, Type = typeof(IQuote))]
         [ProducesResponseType(400, Type = typeof(string))]
-        public async Task<IActionResult> CreateItem([FromBody] QuoteCuDto item)
+        public async Task<IActionResult> CreateItem([FromBody] QuoteCUdto item)
         {
             try
             {
                 item.EnsureValidity();
-               _logger.LogInformation($"{nameof(CreateItem)}:");
-               
+                _logger.LogInformation($"{nameof(CreateItem)}:");
+
                 var model = await _service.CreateQuoteAsync(item);
                 _logger.LogInformation($"item {model.Item.QuoteId} created");
 

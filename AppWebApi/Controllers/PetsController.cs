@@ -39,11 +39,11 @@ namespace AppWebApi.Controllers
                 {
                     throw new ArgumentException("Filter can only contain letters (a-z), numbers (0-9), and spaces.");
                 }
- 
-                 _logger.LogInformation($"{nameof(Read)}: {nameof(seededArg)}: {seededArg}, {nameof(flatArg)}: {flatArg}, " +
-                    $"{nameof(pageNrArg)}: {pageNrArg}, {nameof(pageSizeArg)}: {pageSizeArg}");
-                
-                var resp = await _service.ReadPetsAsync(seededArg, flatArg, filter?.Trim().ToLower(), pageNrArg, pageSizeArg);     
+
+                _logger.LogInformation($"{nameof(Read)}: {nameof(seededArg)}: {seededArg}, {nameof(flatArg)}: {flatArg}, " +
+                   $"{nameof(pageNrArg)}: {pageNrArg}, {nameof(pageSizeArg)}: {pageSizeArg}");
+
+                var resp = await _service.ReadPetsAsync(seededArg, flatArg, filter?.Trim().ToLower(), pageNrArg, pageSizeArg);
                 return Ok(resp);
             }
             catch (Exception ex)
@@ -66,9 +66,9 @@ namespace AppWebApi.Controllers
                 bool flatArg = bool.Parse(flat);
 
                 _logger.LogInformation($"{nameof(ReadItem)}: {nameof(idArg)}: {idArg}, {nameof(flatArg)}: {flatArg}");
-                
+
                 var item = await _service.ReadPetAsync(idArg, flatArg);
-                if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
+                if (item == null) throw new ArgumentException($"Item with id {id} does not exist");
 
                 return Ok(item);
             }
@@ -89,10 +89,10 @@ namespace AppWebApi.Controllers
                 var idArg = Guid.Parse(id);
 
                 _logger.LogInformation($"{nameof(DeleteItem)}: {nameof(idArg)}: {idArg}");
-                
+
                 var item = await _service.DeletePetAsync(idArg);
-                if (item == null) throw new ArgumentException ($"Item with id {id} does not exist");
-        
+                if (item == null) throw new ArgumentException($"Item with id {id} does not exist");
+
                 _logger.LogInformation($"item {idArg} deleted");
                 return Ok(item);
             }
@@ -105,7 +105,7 @@ namespace AppWebApi.Controllers
 
         [HttpGet()]
         [ActionName("ReadItemDto")]
-        [ProducesResponseType(200, Type = typeof(PetCuDto))]
+        [ProducesResponseType(200, Type = typeof(PetCUdto))]
         [ProducesResponseType(400, Type = typeof(string))]
         [ProducesResponseType(404, Type = typeof(string))]
         public async Task<IActionResult> ReadItemDto(string id = null)
@@ -120,12 +120,13 @@ namespace AppWebApi.Controllers
                 if (item == null) throw new ArgumentException($"Item with id {id} does not exist");
 
                 return Ok(
-                    new ResponseItemDto<PetCuDto>() {
+                    new ResponseItemDto<PetCUdto>()
+                    {
 #if DEBUG
-                    ConnectionString = item.ConnectionString,
+                        ConnectionString = item.ConnectionString,
 #endif
-                    Item = new PetCuDto(item.Item)
-                });
+                        Item = new PetCUdto(item.Item)
+                    });
             }
             catch (Exception ex)
             {
@@ -138,7 +139,7 @@ namespace AppWebApi.Controllers
         [ActionName("UpdateItem")]
         [ProducesResponseType(200, Type = typeof(IPet))]
         [ProducesResponseType(400, Type = typeof(string))]
-        public async Task<IActionResult> UpdateItem(string id, [FromBody] PetCuDto item)
+        public async Task<IActionResult> UpdateItem(string id, [FromBody] PetCUdto item)
         {
             try
             {
@@ -150,7 +151,7 @@ namespace AppWebApi.Controllers
 
                 var model = await _service.UpdatePetAsync(item);
                 _logger.LogInformation($"item {idArg} updated");
-               
+
                 return Ok(model);
             }
             catch (Exception ex)
@@ -164,13 +165,13 @@ namespace AppWebApi.Controllers
         [ActionName("CreateItem")]
         [ProducesResponseType(200, Type = typeof(IPet))]
         [ProducesResponseType(400, Type = typeof(string))]
-        public async Task<IActionResult> CreateItem([FromBody] PetCuDto item)
+        public async Task<IActionResult> CreateItem([FromBody] PetCUdto item)
         {
             try
             {
                 item.EnsureValidity();
                 _logger.LogInformation($"{nameof(CreateItem)}:");
-                
+
                 var model = await _service.CreatePetAsync(item);
                 _logger.LogInformation($"item {model.Item.PetId} created");
 

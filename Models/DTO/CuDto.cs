@@ -8,7 +8,7 @@ namespace Models.DTO;
 //for a specific purpose.
 
 //These DTO are simplistic and used to Update and Create objects
-public class FriendCuDto
+public class FriendCUdto
 {
     public virtual Guid? FriendId { get; set; }
 
@@ -25,8 +25,8 @@ public class FriendCuDto
 
     public virtual List<Guid> QuotesId { get; set; } = null;
 
-    public FriendCuDto() { }
-    public FriendCuDto(IFriend org)
+    public FriendCUdto() { }
+    public FriendCUdto(IFriend org)
     {
         FriendId = org.FriendId;
         FirstName = org.FirstName;
@@ -58,7 +58,7 @@ public class FriendCuDto
             // Use DateTime.Parse to validate the date by converting back to string and parsing
             var dateString = Birthday.Value.ToString("yyyy-MM-dd");
             var parsedDate = DateTime.Parse(dateString);
-                
+
             // Additional checks for reasonable birthday range
             if (parsedDate != Birthday.Value || parsedDate.Year < 1900 || parsedDate > DateTime.Now)
             {
@@ -68,7 +68,7 @@ public class FriendCuDto
     }
 }
 
-public class AddressCuDto
+public class AddressCUdto
 {
     public virtual Guid? AddressId { get; set; }
 
@@ -79,8 +79,8 @@ public class AddressCuDto
 
     public virtual List<Guid> FriendsId { get; set; } = null;
 
-    public AddressCuDto() { }
-    public AddressCuDto(IAddress org)
+    public AddressCUdto() { }
+    public AddressCUdto(IAddress org)
     {
         AddressId = org.AddressId;
         StreetAddress = org.StreetAddress;
@@ -110,7 +110,7 @@ public class AddressCuDto
     }
 }
 
-public class PetCuDto
+public class PetCUdto
 {
     //cannot be nullable as a Pets has to have an owner even when created
     public virtual Guid FriendId { get; set; }
@@ -121,8 +121,8 @@ public class PetCuDto
     public virtual string Name { get; set; }
     public AnimalMood Mood { get; set; }
 
-    public PetCuDto() { }
-    public PetCuDto(IPet org)
+    public PetCUdto() { }
+    public PetCUdto(IPet org)
     {
         FriendId = org.Friend.FriendId;
 
@@ -144,7 +144,7 @@ public class PetCuDto
     }
 }
 
-public class QuoteCuDto
+public class QuoteCUdto
 {
     public virtual Guid? QuoteId { get; set; }
     public virtual string Quote { get; set; }
@@ -153,8 +153,8 @@ public class QuoteCuDto
     public virtual List<Guid> FriendsId { get; set; } = null;
 
 
-    public QuoteCuDto() { }
-    public QuoteCuDto(IQuote org)
+    public QuoteCUdto() { }
+    public QuoteCUdto(IQuote org)
     {
         QuoteId = org.QuoteId;
 

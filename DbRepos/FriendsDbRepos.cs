@@ -44,7 +44,7 @@ public class FriendsDbRepos
 
             item = await query.FirstOrDefaultAsync<IFriend>();
         }
-        
+
         if (item == null) throw new ArgumentException($"Item {id} is not existing");
         return new ResponseItemDto<IFriend>()
         {
@@ -126,7 +126,7 @@ public class FriendsDbRepos
         };
     }
 
-    public async Task<ResponseItemDto<IFriend>> UpdateFriendAsync(FriendCuDto itemDto)
+    public async Task<ResponseItemDto<IFriend>> UpdateFriendAsync(FriendCUdto itemDto)
     {
         //Find the instance with matching id and read the navigation properties.
         var query1 = _dbContext.Friends
@@ -157,7 +157,7 @@ public class FriendsDbRepos
         return await ReadFriendAsync(item.FriendId, false);
     }
 
-    public async Task<ResponseItemDto<IFriend>> CreateFriendAsync(FriendCuDto itemDto)
+    public async Task<ResponseItemDto<IFriend>> CreateFriendAsync(FriendCUdto itemDto)
     {
         if (itemDto.FriendId != null)
             throw new ArgumentException($"{nameof(itemDto.FriendId)} must be null when creating a new object");
@@ -179,9 +179,9 @@ public class FriendsDbRepos
         return await ReadFriendAsync(item.FriendId, false);
     }
 
-    //from all Guid relationships in _itemDtoSrc finds the corresponding object in the database and assigns it to _itemDst 
+    //from all Guid relationships in _itemDtoSrc finds the corresponding object in the database and assigns it to _itemDst
     //as navigation properties. Error is thrown if no object is found corresponing to an id.
-    private async Task navProp_FriendCUdto_to_FriendDbM(FriendCuDto itemDtoSrc, FriendDbM itemDst)
+    private async Task navProp_FriendCUdto_to_FriendDbM(FriendCUdto itemDtoSrc, FriendDbM itemDst)
     {
         //update AddressDbM from itemDto.AddressId
         itemDst.AddressDbM = (itemDtoSrc.AddressId != null) ? await _dbContext.Addresses.FirstOrDefaultAsync(
