@@ -96,10 +96,14 @@ namespace AppRazor.Pages
             //A correct Guid will be created by the DTO when Inserted into the database
             FriendInput.NewQuote.QuoteId = Guid.NewGuid();
             //Add it to the Input Models quotes
-            FriendInput.Quotes.Add(new Quote(FriendInput.NewQuote));
+            // FriendInput.Quotes.Add(new Quote(FriendInput.NewQuote));
+            FriendInput.Quotes.Add(new QuoteIM(FriendInput.NewQuote));
+
 
             //Clear the NewQuote so another quote can be added
-            FriendInput.NewQuote = new QuoteDbM();
+            // FriendInput.NewQuote = new QuoteDbM();
+            FriendInput.NewQuote = new QuoteIM();
+
 
             return Page();
         }
@@ -371,10 +375,7 @@ namespace AppRazor.Pages
                 await _add_service.DeleteAddressAsync(item.AddressId);
             }
 
-            //Note that now the deleted pets will be removed and I can focus on Pet creation
-            await _fr_service.ReadFriendAsync(FriendInput.FriendId, false);
-
-            //Check if there are any new pets added, if so create them in the database
+            //Check if there are any new quote added, if so create them in the database
             var newAddresses = FriendInput.Addresses.FindAll(a => (a.StatusIM == StatusIM.Inserted));
             foreach (var item in newAddresses)
             {
@@ -382,14 +383,18 @@ namespace AppRazor.Pages
                 var cuDto = item.CreateCUdto();
 
                 //Set the relationships of a newly created item and write to database
-                cuDto.FriendId = FriendInput.FriendId;
+                cuDto.FriendsId = [FriendInput.FriendId];
+
+                //Create if does not exists.
                 await _add_service.CreateAddressAsync(cuDto);
             }
 
-            //Note that now the deleted pets will be removed and created pets added. I can focus on Pet update
+
+            //To update modified and deleted Quotes, lets first read the original
+            //Note that now the deleted quotes will be removed and created quotes will be nicely included
             var fr = await _fr_service.ReadFriendAsync(FriendInput.FriendId, false);
 
-            //Check if there are any modified pets , if so update them in the database
+            //Check if there are any modified quotes , if so update them in the database
             var modifiedAddresses = FriendInput.Addresses.FindAll(a => (a.StatusIM == StatusIM.Modified));
             foreach (var item in modifiedAddresses)
             {

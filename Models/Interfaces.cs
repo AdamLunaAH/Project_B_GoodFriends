@@ -13,6 +13,8 @@ public interface IFriend
 
     public List<IPet> Pets { get; set; }
     public List<IQuote> Quotes { get; set; }
+    // public List<IAddress> Addresses { get; set; }
+
 }
 
 public interface IAddress
