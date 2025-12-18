@@ -38,6 +38,7 @@ public class FriendsServiceActive : IFriendsServiceActive
         _datasource = configuration["DataService:DataSource"] switch
         {
             // "WebApi" => FriendsDataSource.WebApi,
+            "SQLDatabase" => FriendsDataSource.SQLDatabase,
             _ => FriendsDataSource.SQLDatabase
         };
     }
