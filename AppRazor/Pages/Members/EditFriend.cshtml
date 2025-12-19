@@ -147,8 +147,8 @@
                                 class="form-control" type="hidden" />
                             <input asp-for="FriendInput.Pets[k].PetId" value="@Model.FriendInput.Pets[k].PetId"
                                 class="form-control" type="hidden" />
-                            <input asp-for="FriendInput.Pets[k].Name"
-                                value="@Model.FriendInput.Pets[k].Name" class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Pets[k].Name" value="@Model.FriendInput.Pets[k].Name"
+                                class="form-control" type="hidden" />
                             <input asp-for="FriendInput.Pets[k].Kind" value="@Model.FriendInput.Pets[k].Kind"
                                 class="form-control" type="hidden" />
                             <input asp-for="FriendInput.Pets[k].Mood" value="@Model.FriendInput.Pets[k].Mood"
@@ -213,7 +213,7 @@
 
                 <div class="row g-1">
                     <!-- This is the parameter to a Post-->
-                    <input type="hidden" name="albumId" data-seido-selected-item-id-target />
+                    <input type="hidden" name="quotesId" data-seido-selected-item-id-target />
                     <h3 class="pb-2">Quotes</h3>
 
                     <div class="row mb-2 text-center">
@@ -258,7 +258,6 @@
                                 class="form-control" type="hidden" />
                             <input asp-for="FriendInput.Quotes[k].Author" value="@Model.FriendInput.Quotes[k].Author"
                                 class="form-control" type="hidden" />
-                                class="form-control" type="hidden" />
                             <input asp-for="FriendInput.Quotes[k].QuoteText" value="@Model.FriendInput.Quotes[k].QuoteText"
                                 class="form-control" type="hidden" />
                             <input asp-for="FriendInput.Quotes[k].Author" value="@Model.FriendInput.Quotes[k].Author"
@@ -300,6 +299,126 @@
                                 </button>
                             </div>
                         </div>
+
+
+
+                    }
+                </div>
+
+                <div class="row g-1">
+                    <!-- This is the parameter to a Post-->
+                    <input type="hidden" name="addressId" data-seido-selected-item-id-target />
+                    <h3 class="pb-2">Address</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-3 themed-grid-head-col">Street Address</div>
+                        <div class="col-md-2 themed-grid-head-col">Zip Code</div>
+                        <div class="col-md-2 themed-grid-head-col">City</div>
+                        <div class="col-md-3 themed-grid-head-col">Country</div>
+                        <div class="col-md-2 themed-grid-head-col">
+                            <button class="btn btn-success btn-sm m-1" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseAddAddress">
+                                New
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="collapse row mb-2 text-center" id="collapseAddAddress">
+                        <div class="col-md-3 themed-grid-col">
+                            <input asp-for="FriendInput.NewAddress.StreetAddress" class="form-control" value="" />
+                            <span asp-validation-for="FriendInput.NewAddress.StreetAddress" class="invalid-feedback"></span>
+                        </div>
+                        <div class="col-md-2 themed-grid-col">
+                            <input asp-for="FriendInput.NewAddress.ZipCode" class="form-control" value="" />
+                            <span asp-validation-for="FriendInput.NewAddress.ZipCode" class="invalid-feedback"></span>
+                        </div>
+                        <div class="col-md-2 themed-grid-col">
+                            <input asp-for="FriendInput.NewAddress.City" class="form-control" value="" />
+                            <span asp-validation-for="FriendInput.NewAddress.City" class="invalid-feedback"></span>
+                        </div>
+                        <div class="col-md-3 themed-grid-col">
+                            <input asp-for="FriendInput.NewAddress.Country" class="form-control" value="" />
+                            <span asp-validation-for="FriendInput.NewAddress.Country" class="invalid-feedback"></span>
+                        </div>
+                        <div class="col-md-2 themed-grid-col">
+                            <button type="submit" asp-page-handler="AddAddress" class="btn btn-success btn-sm m-1">
+                                Ok
+                            </button>
+                        </div>
+                    </div>
+
+                    @* @for (int k = 0; k < Model.FriendInput.Address.Count; k++) *@
+                    @{
+                        <div
+                            class="row mb-2 text-center @(Model.FriendInput.Address.StatusIM == AppRazor.Pages.EditFriendModel.StatusIM.Deleted ? "d-none" : null)">
+
+                            <!-- Hidden fields so they are preserved by the Modelbinder -->
+                            <input asp-for="FriendInput.Address.StatusIM" value="@Model.FriendInput.Address.StatusIM"
+                                class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Address.AddressId" value="@Model.FriendInput.Address.AddressId"
+                                class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Address.StreetAddress" value="@Model.FriendInput.Address.StreetAddress"
+                                class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Address.ZipCode" value="@Model.FriendInput.Address.ZipCode"
+                                class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Address.City" value="@Model.FriendInput.Address.City"
+                                class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Address.Country" value="@Model.FriendInput.Address.Country"
+                                class="form-control" type="hidden" />
+
+                            <div class="col-md-3 themed-grid-col">@Model.FriendInput.Address.StreetAddress</div>
+                            <div class="col-md-2 themed-grid-col">@Model.FriendInput.Address.ZipCode</div>
+                            <div class="col-md-2 themed-grid-col">@Model.FriendInput.Address.City</div>
+                            <div class="col-md-3 themed-grid-col">@Model.FriendInput.Address.Country</div>
+                            <div class="col-md-2 themed-grid-col">
+                                <button class="btn btn-secondary btn-sm m-1" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseEditAddress_@Model.FriendInput.Address.AddressId"
+                                    data-seido-selected-item-id="@Model.FriendInput.Address.AddressId">
+                                    Edit
+                                </button>
+                                <!-- Button trigger post DeleteAddress -->
+                                <button type="submit" asp-page-handler="DeleteAddress" class="btn btn-danger btn-sm m-1"
+                                    data-seido-selected-item-id="@Model.FriendInput.Address.AddressId">
+                                    Del
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="collapse row mb-2 text-center"
+                            id="collapseEditAddress_@Model.FriendInput.Address.AddressId">
+                            <div class="col-md-3 themed-grid-col">
+                                <input asp-for="FriendInput.Address.editStreetAddress" class="form-control"
+                                    value="@Model.FriendInput.Address.editStreetAddress" />
+                                <span asp-validation-for="FriendInput.Address.editStreetAddress"
+                                    class="invalid-feedback"></span>
+                            </div>
+                            <div class="col-md-2 themed-grid-col">
+                                <input asp-for="FriendInput.Address.editZipCode" class="form-control"
+                                    value="@Model.FriendInput.Address.editZipCode" />
+                                <span asp-validation-for="FriendInput.Address.editZipCode"
+                                    class="invalid-feedback"></span>
+                            </div>
+                            <div class="col-md-2 themed-grid-col">
+                                <input asp-for="FriendInput.Address.editCity" class="form-control"
+                                    value="@Model.FriendInput.Address.editCity" />
+                                <span asp-validation-for="FriendInput.Address.editCity"
+                                    class="invalid-feedback"></span>
+                            </div>
+                            <div class="col-md-3 themed-grid-col">
+                                <input asp-for="FriendInput.Address.editCountry" class="form-control"
+                                    value="@Model.FriendInput.Address.editCountry" />
+                                <span asp-validation-for="FriendInput.Address.editCountry"
+                                    class="invalid-feedback"></span>
+                            </div>
+                            <div class="col-md-2 themed-grid-col">
+                                <button type="submit" asp-page-handler="EditAddress" class="btn btn-success btn-sm m-1">
+                                    Ok
+                                </button>
+                            </div>
+                        </div>
+
+
+
                     }
                 </div>
 

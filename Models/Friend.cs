@@ -1,5 +1,7 @@
 ﻿using Seido.Utilities.SeedGenerator;
 using Models.Interfaces;
+using System.Text.RegularExpressions;
+
 
 namespace Models;
 
@@ -37,10 +39,10 @@ public class csFriend : IFriend, ISeed<csFriend>
         this.Email = org.Email;
 
         //use the ternary operator to create only if the orginal is not null
-        this.Address = (org.Address != null)? new Address((Address)org.Address): null;
+        this.Address = (org.Address != null) ? new Address((Address)org.Address) : null;
 
         //using Linq Select and copy contructor to create a list copy
-        this.Pets = (org.Pets != null) ? org.Pets.Select(p => new Pet((Pet) p)).ToList<IPet>() : null;
+        this.Pets = (org.Pets != null) ? org.Pets.Select(p => new Pet((Pet)p)).ToList<IPet>() : null;
     }
     #endregion
 
@@ -53,7 +55,8 @@ public class csFriend : IFriend, ISeed<csFriend>
         FriendId = Guid.NewGuid();
         FirstName = sgen.FirstName;
         LastName = sgen.LastName;
-        Email = sgen.Email(FirstName, LastName);
+        // Email = sgen.Email(FirstName, LastName);
+        Email = Regex.Replace(sgen.Email(FirstName, LastName),@"\s+","").ToLower();
         Birthday = (sgen.Bool) ? sgen.DateAndTime(1970, 2000) : null;
 
         return this;

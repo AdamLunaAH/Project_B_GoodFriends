@@ -2,6 +2,8 @@
 @model AppRazor.Pages.SelectDataSourceModel
 @using Configuration;
 @using Services;
+@using AppRazor.Pages;
+@using Services.Interfaces
 
 @{
     ViewData["Title"] = "Home";
@@ -18,7 +20,7 @@
         <div class="row mb-2 text-center">
             <div class="col-md-10 themed-grid-col">
                 <label for="datasource" class="form-label">Select datasource</label>
-                <select asp-for="SelectedDataSource" asp-items="Html.GetEnumSelectList<Services.FriendsDataSource>()"
+                <select asp-for="SelectedDataSource" asp-items="Html.GetEnumSelectList<FriendsDataSource>()"
                     class="form-control" id="datasource">
                 </select>
             </div>

@@ -7,9 +7,11 @@
 <!-- Page view-friend -->
 <div class="container px-4 py-4" id="view-friend">
     <h2 class="pb-2 border-bottom">
-    View details of a friend
+        View details of a friend
         <a href="~/Members/EditFriend?id=@Model.Friend.FriendId">
-            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#edit" /></svg>
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#edit" />
+            </svg>
         </a>
     </h2>
     <form class="needs-validation" novalidate>
@@ -28,6 +30,8 @@
                     </div>
 
                     <div class="col-sm-6">
+                        label for="email" class="form-label">E-mail</label>
+                        <input type="text" class="form-control" id="email" value="@Model.Friend.Email" readonly>
                     </div>
                     <div class="col-sm-6">
                         <label for="birthday" class="form-label">Birthday</label>
@@ -69,18 +73,18 @@
                     <h3 class="pb-2">Address</h3>
 
                     <div class="row mb-2 text-center">
-                        <div class="col-md-10 themed-grid-head-col">Street Address</div>
+                        <div class="col-md-4 themed-grid-head-col">Street Address</div>
                         <div class="col-md-2 themed-grid-head-col">Zip Code</div>
-                        <div class="col-md-2 themed-grid-head-col">City</div>
-                        <div class="col-md-2 themed-grid-head-col">Country</div>
+                        <div class="col-md-3 themed-grid-head-col">City</div>
+                        <div class="col-md-3 themed-grid-head-col">Country</div>
                     </div>
                     @* @foreach (var item in Model.Friend.Address) *@
                     @{
                         <div class="row mb-2 text-center">
-                            <div class="col-md-10 themed-grid-col">@Model.Friend.Address.StreetAddress</div>
+                            <div class="col-md-4 themed-grid-col">@Model.Friend.Address.StreetAddress</div>
                             <div class="col-md-2 themed-grid-col">@Model.Friend.Address.ZipCode</div>
-                            <div class="col-md-2 themed-grid-col">@Model.Friend.Address.City</div>
-                            <div class="col-md-2 themed-grid-col">@Model.Friend.Address.Country</div>
+                            <div class="col-md-3 themed-grid-col">@Model.Friend.Address.City</div>
+                            <div class="col-md-3 themed-grid-col">@Model.Friend.Address.Country</div>
                         </div>
                     }
 
@@ -90,4 +94,3 @@
         </div>
     </form>
 </div>
-
