@@ -61,13 +61,28 @@ namespace AppRazor.Pages
             else
             {
                 //Create an empty friend
-                FriendInput = new FriendIM();
-                FriendInput.StatusIM = StatusIM.Inserted;
-                FriendInput.FirstName = null;
-                FriendInput.LastName = null;
-                FriendInput.Email = null;
-                FriendInput.Birthday = null;
+                // FriendInput = new FriendIM();
+                // FriendInput.StatusIM = StatusIM.Inserted;
+                // FriendInput.FirstName = null;
+                // FriendInput.LastName = null;
+                // FriendInput.Email = null;
+                // FriendInput.Birthday = null;
 
+                FriendInput = new FriendIM
+                {
+                    StatusIM = StatusIM.Inserted,
+                    FirstName = null,
+                    LastName = null,
+                    Email = null,
+                    Birthday = null,
+
+                    Pets = new List<PetIM>(),
+                    Quotes = new List<QuoteIM>(),
+                    Address = null,
+                    NewPet = new PetIM(),
+                    NewQuote = new QuoteIM(),
+                    NewAddress = new AddressIM()
+                };
 
                 PageHeader = "Create a new a friend";
             }
