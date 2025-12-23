@@ -303,8 +303,7 @@ namespace AppRazor.Pages
                 return Page();
             }
 
-            //This is where the music plays
-            //First, are we creating a new Friend or editing another
+            // Are we creating a new Friend or editing a friend
             if (FriendInput.StatusIM == StatusIM.Inserted)
             {
                 var newFr = await _fr_service.CreateFriendAsync(FriendInput.CreateCUdto());
@@ -312,14 +311,12 @@ namespace AppRazor.Pages
                 FriendInput.FriendId = newFr.Item.FriendId;
             }
 
-            //Do all updates for Albums
-            // Resolve dependent entities
+            // Update dependent entities
             await SavePets();
             await SaveQuotes();
             await SaveAddress();
 
-            //Finally, update the Friend itself
-            // Now update Friend with final AddressId
+            // Update the Friend itself
             var fr = await _fr_service.UpdateFriendAsync(
                 new FriendCUdto
                 {
@@ -437,50 +434,43 @@ namespace AppRazor.Pages
         }
 
 
-        private async Task<IFriend> SaveQuotes()
+        private async Task SaveQuotes()
         {
-            //Check if there are deleted artists, if so simply remove them
-            var deletedQuotes = FriendInput.Quotes.FindAll(a => (a.StatusIM == StatusIM.Deleted));
-            foreach (var item in deletedQuotes)
+            // Handle deleted quotes
+            var deletedQuotes = FriendInput.Quotes
+                .Where(q => q.StatusIM == StatusIM.Deleted)
+                .ToList();
+
+            foreach (var q in deletedQuotes)
             {
-                //Remove from the database
-                await _qu_service.DeleteQuoteAsync(item.QuoteId);
+                // Detach quote from friend (handled later via FriendCUdto)
+                var quote = await _qu_service.ReadQuoteAsync(q.QuoteId, false);
+
+                // Check if quote is still used by others
+                var usedByOthers = quote.Item.Friends
+                    .Any(f => f.FriendId != FriendInput.FriendId);
+
+                if (!usedByOthers)
+                {
+                    await _qu_service.DeleteQuoteAsync(q.QuoteId);
+                }
             }
 
-            //Check if there are any new quote added, if so create them in the database
-            var newQuotes = FriendInput.Quotes.FindAll(a => (a.StatusIM == StatusIM.Inserted));
-            foreach (var item in newQuotes)
+            // Handle inserted / modified quotes
+            foreach (var q in FriendInput.Quotes
+                .Where(q => q.StatusIM == StatusIM.Inserted || q.StatusIM == StatusIM.Modified))
             {
-                //Create the corresposning model and CUdto objects
-                var cuDto = item.CreateCUdto();
+                var cuDto = q.CreateCUdto();
 
-                //Set the relationships of a newly created item and write to database
-                cuDto.FriendsId = [FriendInput.FriendId];
+                // Reuse or create
+                var result = await _qu_service.CreateOrGetQuoteAsync(cuDto);
 
-                //Create if does not exists.
-                await _qu_service.CreateQuoteAsync(cuDto);
+                // Assign ID
+                q.QuoteId = result.Item.QuoteId;
+                q.StatusIM = StatusIM.Unchanged;
             }
-
-            //To update modified and deleted Quotes, lets first read the original
-            //Note that now the deleted quotes will be removed and created quotes will be nicely included
-            var fr = await _fr_service.ReadFriendAsync(FriendInput.FriendId, false);
-
-
-            //Check if there are any modified quotes , if so update them in the database
-            var modifiedQuotes = FriendInput.Quotes.FindAll(a => (a.StatusIM == StatusIM.Modified));
-            foreach (var item in modifiedQuotes)
-            {
-                var model = fr.Item.Quotes.First(a => a.QuoteId == item.QuoteId);
-
-                //Update the model from the InputModel
-                model = item.UpdateModel(model);
-
-                //Updatet the model in the database
-                await _qu_service.UpdateQuoteAsync(new QuoteCUdto(model));
-            }
-
-            return fr.Item;
         }
+
         #endregion
 
         #region Constructors

@@ -27,5 +27,7 @@ public class QuotesServiceDb : IQuotesService
     public Task<ResponseItemDto<IQuote>> DeleteQuoteAsync(Guid id) => _repo.DeleteQuoteAsync(id);
     public Task<ResponseItemDto<IQuote>> UpdateQuoteAsync(QuoteCUdto item) => _repo.UpdateQuoteAsync(item);
     public Task<ResponseItemDto<IQuote>> CreateQuoteAsync(QuoteCUdto item) => _repo.CreateQuoteAsync(item);
+    public Task<ResponseItemDto<IQuote>> CreateOrGetQuoteAsync(QuoteCUdto item) => _repo.CreateOrGetQuoteAsync(item);
+
 }
 

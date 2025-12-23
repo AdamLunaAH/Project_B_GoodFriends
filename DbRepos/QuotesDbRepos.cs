@@ -198,6 +198,36 @@ public class QuotesDbRepos
         return await ReadQuoteAsync(item.QuoteId, false);
     }
 
+    public async Task<ResponseItemDto<IQuote>> CreateOrGetQuoteAsync(QuoteCUdto itemDto)
+    {
+        itemDto.EnsureValidity();
+
+        var existing = await _dbContext.Quotes
+            .Include(a => a.FriendsDbM)
+            .FirstOrDefaultAsync(a =>
+                a.QuoteText == itemDto.Quote &&
+                a.Author == itemDto.Author);
+
+        if (existing != null)
+        {
+            return new ResponseItemDto<IQuote>
+            {
+#if DEBUG
+                ConnectionString = _dbContext.dbConnection,
+#endif
+                Item = existing
+            };
+        }
+
+        var created = new QuoteDbM(itemDto);
+        await navProp_QuoteCUdto_to_QuoteDbM(itemDto, created);
+
+        _dbContext.Quotes.Add(created);
+        await _dbContext.SaveChangesAsync();
+
+        return await ReadQuoteAsync(created.QuoteId, false);
+    }
+
     private async Task navProp_QuoteCUdto_to_QuoteDbM(QuoteCUdto itemDtoSrc, QuoteDbM itemDst)
     {
         //update FriendsDbM from itemDto.FriendId

@@ -6,10 +6,12 @@ using Seido.Utilities.SeedGenerator;
 using Models;
 using Models.Interfaces;
 using Models.DTO;
+using Microsoft.EntityFrameworkCore;
 
 namespace DbModels;
 
 [Table("Quotes", Schema = "supusr")]
+[Index(nameof(QuoteText), nameof(Author), IsUnique = true)]
 sealed public class QuoteDbM : Quote, ISeed<QuoteDbM>, IEquatable<QuoteDbM>
 {
     [Key]

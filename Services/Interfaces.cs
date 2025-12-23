@@ -46,6 +46,8 @@ public interface IQuotesService
     public Task<ResponseItemDto<IQuote>> DeleteQuoteAsync(Guid id);
     public Task<ResponseItemDto<IQuote>> UpdateQuoteAsync(QuoteCUdto item);
     public Task<ResponseItemDto<IQuote>> CreateQuoteAsync(QuoteCUdto item);
+    public Task<ResponseItemDto<IQuote>> CreateOrGetQuoteAsync(QuoteCUdto item);
+
 }
 
 public interface ILoginService
