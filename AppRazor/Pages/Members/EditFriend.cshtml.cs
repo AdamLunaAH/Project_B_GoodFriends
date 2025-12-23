@@ -7,7 +7,8 @@ using Services;
 using Models.DTO;
 using Models.Interfaces;
 using Services.Interfaces;
-using WebAppStudies.SeidoHelpers;
+// using WebAppStudies.SeidoHelpers;
+using AppRazor.SeidoHelpers;
 using DbModels;
 using Models;
 
@@ -37,7 +38,9 @@ namespace AppRazor.Pages
         //Used to populate the dropdown select
         //Notice how it will be populate every time the class is instansiated, i.e. before every get and post
 
-        // public List<SelectListItem> GenreItems { set; get; } = new List<SelectListItem>().PopulateSelectList<MusicGenre>();
+        public List<SelectListItem> PetMoodItems { set; get; } = new List<SelectListItem>().PopulateSelectList<AnimalMood>();
+
+        public List<SelectListItem> PetKindItems { set; get; } = new List<SelectListItem>().PopulateSelectList<AnimalKind>();
 
         //For Validation
         public ModelValidationResult ValidationResult { get; set; } = new ModelValidationResult(false, null, null);
@@ -60,7 +63,11 @@ namespace AppRazor.Pages
                 //Create an empty friend
                 FriendInput = new FriendIM();
                 FriendInput.StatusIM = StatusIM.Inserted;
-                // FriendInput.Genre = null;
+                FriendInput.FirstName = null;
+                FriendInput.LastName = null;
+                FriendInput.Email = null;
+                FriendInput.Birthday = null;
+
 
                 PageHeader = "Create a new a friend";
             }

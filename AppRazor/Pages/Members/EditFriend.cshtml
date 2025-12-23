@@ -70,26 +70,6 @@
                         <input type="text" class="form-control" id="birthday" asp-for="FriendInput.Birthday">
                         <span asp-validation-for="FriendInput.Birthday" class="invalid-feedback"></span>
                     </div>
-
-
-@*
-                    <div class="col-sm-6">
-                        <label for="genre" class="form-label">Genre</label>
-
-                        <select asp-for="FriendInput.Genre" asp-items="@Model.GenreItems" class="form-control"
-                            id="genre">
-                            <option value="">Pick one</option>
-                        </select>
-                        <span asp-validation-for="FriendInput.Genre" class="invalid-feedback"></span>
-                    </div>
-
-                    <div class="col-sm-6">
-                    </div>
-                    <div class="col-sm-6">
-                        <label for="established" class="form-label">Established Year</label>
-                        <input type="text" class="form-control" id="established" asp-for="FriendInput.EstablishedYear">
-                        <span asp-validation-for="FriendInput.EstablishedYear" class="invalid-feedback"></span>
-                    </div> *@
                 </div>
 
                 <div class="row g-1">
@@ -112,14 +92,15 @@
                     </div>
                     <div class="collapse row mb-2 text-center" id="collapseAddPet">
                         <div class="form-floating col-md-3 themed-grid-col">
-                            <input type="text" asp-for="FriendInput.NewPet.Name" class="form-control"
-                                id="name" value="" />
+                            <input type="text" asp-for="FriendInput.NewPet.Name" class="form-control" id="name"
+                                value="" />
                             <span asp-validation-for="FriendInput.NewPet.Name" class="invalid-feedback"></span>
                             <label for="name">first name</label>
                         </div>
                         <div class="form-floating col-md-3 themed-grid-col">
                             <select class="form-select" asp-for="FriendInput.NewPet.Kind"
-                                asp-items="@Html.GetEnumSelectList<Models.Interfaces.AnimalKind>()"></select>
+                                asp-items="@Html.GetEnumSelectList<Models.Interfaces.AnimalKind>()">
+                            </select>
 
                             <span asp-validation-for="FriendInput.NewPet.Kind" class="invalid-feedback"></span>
                             <label for="kind">Animal Kind</label>
@@ -141,7 +122,8 @@
 
                     @for (int k = 0; k < Model.FriendInput.Pets.Count; k++)
                     {
-                        <div class="row mb-2 text-center @(Model.FriendInput.Pets[k].StatusIM == AppRazor.Pages.EditFriendModel.StatusIM.Deleted ? "d-none" : null)" id="abc">
+                        <div class="row mb-2 text-center @(Model.FriendInput.Pets[k].StatusIM == AppRazor.Pages.EditFriendModel.StatusIM.Deleted ? "d-none" : null)"
+                            id="abc">
 
                             <!-- Hidden fields so they are preserved by the Modelbinder -->
                             <input asp-for="FriendInput.Pets[k].StatusIM" value="@Model.FriendInput.Pets[k].StatusIM"
@@ -173,16 +155,14 @@
                             </div>
                         </div>
 
-                        <div class="collapse row mb-2 text-center"
-                            id="collapseEditPet_@Model.FriendInput.Pets[k].PetId">
+                        <div class="collapse row mb-2 text-center" id="collapseEditPet_@Model.FriendInput.Pets[k].PetId">
 
                             <div class="form-floating col-md-5 themed-grid-col">
 
                                 <!--Fields to edit -->
                                 <input asp-for="FriendInput.Pets[k].editPetName" class="form-control"
                                     value="@Model.FriendInput.Pets[k].editPetName" />
-                                <span asp-validation-for="FriendInput.Pets[k].editPetName"
-                                    class="invalid-feedback"></span>
+                                <span asp-validation-for="FriendInput.Pets[k].editPetName" class="invalid-feedback"></span>
                                 <label for="FriendInput.Pets[@k].editPetName">name</label>
 
                             </div>
@@ -294,8 +274,7 @@
                             <div class="col-md-2 themed-grid-col">
                                 <input asp-for="FriendInput.Quotes[k].editAuthor" class="form-control"
                                     value="@Model.FriendInput.Quotes[k].editAuthor" />
-                                <span asp-validation-for="FriendInput.Quotes[k].editAuthor"
-                                    class="invalid-feedback"></span>
+                                <span asp-validation-for="FriendInput.Quotes[k].editAuthor" class="invalid-feedback"></span>
                             </div>
                             <div class="col-md-2 themed-grid-col">
                                 <button type="submit" asp-page-handler="EditQuote" class="btn btn-success btn-sm m-1">
@@ -330,7 +309,8 @@
                     <div class="collapse row mb-2 text-center" id="collapseAddAddress">
                         <div class="col-md-3 themed-grid-col">
                             <input asp-for="FriendInput.NewAddress.StreetAddress" class="form-control" value="" />
-                            <span asp-validation-for="FriendInput.NewAddress.StreetAddress" class="invalid-feedback"></span>
+                            <span asp-validation-for="FriendInput.NewAddress.StreetAddress"
+                                class="invalid-feedback"></span>
                         </div>
                         <div class="col-md-2 themed-grid-col">
                             <input asp-for="FriendInput.NewAddress.ZipCode" class="form-control" value="" />
@@ -361,8 +341,8 @@
                                 class="form-control" type="hidden" />
                             <input asp-for="FriendInput.Address.AddressId" value="@Model.FriendInput.Address.AddressId"
                                 class="form-control" type="hidden" />
-                            <input asp-for="FriendInput.Address.StreetAddress" value="@Model.FriendInput.Address.StreetAddress"
-                                class="form-control" type="hidden" />
+                            <input asp-for="FriendInput.Address.StreetAddress"
+                                value="@Model.FriendInput.Address.StreetAddress" class="form-control" type="hidden" />
                             <input asp-for="FriendInput.Address.ZipCode" value="@Model.FriendInput.Address.ZipCode"
                                 class="form-control" type="hidden" />
                             <input asp-for="FriendInput.Address.City" value="@Model.FriendInput.Address.City"
@@ -399,20 +379,17 @@
                             <div class="col-md-2 themed-grid-col">
                                 <input asp-for="FriendInput.Address.editZipCode" class="form-control"
                                     value="@Model.FriendInput.Address.editZipCode" />
-                                <span asp-validation-for="FriendInput.Address.editZipCode"
-                                    class="invalid-feedback"></span>
+                                <span asp-validation-for="FriendInput.Address.editZipCode" class="invalid-feedback"></span>
                             </div>
                             <div class="col-md-2 themed-grid-col">
                                 <input asp-for="FriendInput.Address.editCity" class="form-control"
                                     value="@Model.FriendInput.Address.editCity" />
-                                <span asp-validation-for="FriendInput.Address.editCity"
-                                    class="invalid-feedback"></span>
+                                <span asp-validation-for="FriendInput.Address.editCity" class="invalid-feedback"></span>
                             </div>
                             <div class="col-md-3 themed-grid-col">
                                 <input asp-for="FriendInput.Address.editCountry" class="form-control"
                                     value="@Model.FriendInput.Address.editCountry" />
-                                <span asp-validation-for="FriendInput.Address.editCountry"
-                                    class="invalid-feedback"></span>
+                                <span asp-validation-for="FriendInput.Address.editCountry" class="invalid-feedback"></span>
                             </div>
                             <div class="col-md-2 themed-grid-col">
                                 <button type="submit" asp-page-handler="EditAddress" class="btn btn-success btn-sm m-1">
