@@ -313,16 +313,31 @@ namespace AppRazor.Pages
             }
 
             //Do all updates for Albums
+            // Resolve dependent entities
             await SavePets();
-
+            await SaveQuotes();
             await SaveAddress();
 
-            // Do all updates for Artists
-            var fr = await SaveQuotes();
-
             //Finally, update the Friend itself
-            fr = FriendInput.UpdateModel(fr);
-            await _fr_service.UpdateFriendAsync(new FriendCUdto(fr));
+            // Now update Friend with final AddressId
+            var fr = await _fr_service.UpdateFriendAsync(
+                new FriendCUdto
+                {
+                    FriendId = FriendInput.FriendId,
+                    FirstName = FriendInput.FirstName,
+                    LastName = FriendInput.LastName,
+                    Email = FriendInput.Email,
+                    Birthday = FriendInput.Birthday,
+                    AddressId = FriendInput.Address?.AddressId,
+                    PetsId = FriendInput.Pets
+                        .Where(p => p.StatusIM != StatusIM.Deleted)
+                        .Select(p => p.PetId)
+                        .ToList(),
+                    QuotesId = FriendInput.Quotes
+                        .Where(q => q.StatusIM != StatusIM.Deleted)
+                        .Select(q => q.QuoteId)
+                        .ToList()
+                });
 
             if (FriendInput.StatusIM == StatusIM.Inserted)
             {
@@ -379,24 +394,28 @@ namespace AppRazor.Pages
             return fr.Item;
         }
 
-        private async Task<IFriend> SaveAddress()
+        private async Task SaveAddress()
         {
-            // Address deleted
+            // Address removed from friend
             if (FriendInput.Address?.StatusIM == StatusIM.Deleted)
             {
-                var addrId = FriendInput.Address.AddressId;
+                var addressId = FriendInput.Address.AddressId;
 
-                // Detach from friend
+                // Detach from friend (Deletes AddressId on the friend)
                 FriendInput.Address = null;
 
-                // Check if address is used by anyone else
-                var address = await _add_service.ReadAddressAsync(addrId, false);
-                if (!address.Item.Friends.Any(f => f.FriendId != FriendInput.FriendId))
+                // Check if address is still used by others
+                var addr = await _add_service.ReadAddressAsync(addressId, false);
+                var usedByOthers = addr.Item.Friends
+                    .Any(f => f.FriendId != FriendInput.FriendId);
+
+                // If not used by others, delete the address
+                if (!usedByOthers)
                 {
-                    await _add_service.DeleteAddressAsync(addrId);
+                    await _add_service.DeleteAddressAsync(addressId);
                 }
 
-                return (await _fr_service.ReadFriendAsync(FriendInput.FriendId, false)).Item;
+                return;
             }
 
             // Address added or modified
@@ -406,16 +425,17 @@ namespace AppRazor.Pages
             {
                 var cuDto = FriendInput.Address.CreateCUdto();
 
-                // 🔑 Create OR reuse
-                var addr = await _add_service.CreateOrGetAddressAsync(cuDto);
+                // Reuse or create
+                var result = await _add_service.CreateOrGetAddressAsync(cuDto);
 
-                // Attach to friend
-                FriendInput.Address.AddressId = addr.Item.AddressId;
+                // Assign the id
+                FriendInput.Address.AddressId = result.Item.AddressId;
+
+                // Mark as unchanged so it does not get recreated
+                FriendInput.Address.StatusIM = StatusIM.Unchanged;
             }
-
-            var fr = await _fr_service.ReadFriendAsync(FriendInput.FriendId, false);
-            return fr.Item;
         }
+
 
         private async Task<IFriend> SaveQuotes()
         {
