@@ -42,12 +42,17 @@
                     <h3 class="pb-2">Pets</h3>
 
                     <div class="row mb-2 text-center">
-                        <div class="col-md-12 themed-grid-head-col">Name</div>
+                        <div class="col-md-4 themed-grid-head-col">Name</div>
+                        <div class="col-md-4 themed-grid-head-col">Kind</div>
+                        <div class="col-md-4 themed-grid-head-col">Mood</div>
+
                     </div>
                     @foreach (var item in Model.Friend.Pets)
                     {
                         <div class="row mb-2 text-center">
-                            <div class="col-md-12 themed-grid-col">@item.Name @item.Kind @item.Mood</div>
+                            <div class="col-md-4 themed-grid-col">@item.Name</div>
+                            <div class="col-md-4 themed-grid-col">@item.Kind</div>
+                            <div class="col-md-4 themed-grid-col">@item.Mood</div>
                         </div>
                     }
                 </div>
