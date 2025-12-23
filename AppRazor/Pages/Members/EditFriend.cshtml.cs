@@ -68,21 +68,7 @@ namespace AppRazor.Pages
                 // FriendInput.Email = null;
                 // FriendInput.Birthday = null;
 
-                FriendInput = new FriendIM
-                {
-                    StatusIM = StatusIM.Inserted,
-                    FirstName = null,
-                    LastName = null,
-                    Email = null,
-                    Birthday = null,
-
-                    Pets = new List<PetIM>(),
-                    Quotes = new List<QuoteIM>(),
-                    Address = null,
-                    NewPet = new PetIM(),
-                    NewQuote = new QuoteIM(),
-                    NewAddress = new AddressIM()
-                };
+                FriendInput = new FriendIM();
 
                 PageHeader = "Create a new a friend";
             }
@@ -395,49 +381,42 @@ namespace AppRazor.Pages
 
         private async Task<IFriend> SaveAddress()
         {
-            //Check if address was deleted, if so remove it from database
-            if (FriendInput.Address != null && FriendInput.Address.StatusIM == StatusIM.Deleted)
+            // Address deleted
+            if (FriendInput.Address?.StatusIM == StatusIM.Deleted)
             {
-                //Remove from the database
-                await _add_service.DeleteAddressAsync(FriendInput.Address.AddressId);
+                var addrId = FriendInput.Address.AddressId;
+
+                // Detach from friend
+                FriendInput.Address = null;
+
+                // Check if address is used by anyone else
+                var address = await _add_service.ReadAddressAsync(addrId, false);
+                if (!address.Item.Friends.Any(f => f.FriendId != FriendInput.FriendId))
+                {
+                    await _add_service.DeleteAddressAsync(addrId);
+                }
+
+                return (await _fr_service.ReadFriendAsync(FriendInput.FriendId, false)).Item;
             }
 
-            //Check if a new address was added, if so create it in the database
-            if (FriendInput.Address != null && FriendInput.Address.StatusIM == StatusIM.Inserted)
+            // Address added or modified
+            if (FriendInput.Address != null &&
+                (FriendInput.Address.StatusIM == StatusIM.Inserted ||
+                FriendInput.Address.StatusIM == StatusIM.Modified))
             {
-                //Create the corresponding model and CUdto objects
                 var cuDto = FriendInput.Address.CreateCUdto();
 
-                //Set the relationships of a newly created item and write to database
-                cuDto.FriendsId = [FriendInput.FriendId];
+                // 🔑 Create OR reuse
+                var addr = await _add_service.CreateOrGetAddressAsync(cuDto);
 
-                //Create if does not exists.
-                await _add_service.CreateAddressAsync(cuDto);
+                // Attach to friend
+                FriendInput.Address.AddressId = addr.Item.AddressId;
             }
 
-            //To update modified addresses, let's first read the original
             var fr = await _fr_service.ReadFriendAsync(FriendInput.FriendId, false);
-
-            //Check if there are any modified addresses, if so update them in the database
-            if (FriendInput.Address != null && FriendInput.Address.StatusIM == StatusIM.Modified)
-            {
-                var item = FriendInput.Address;
-                var model = fr.Item.Address;
-
-                //Update the model from the InputModel
-                model = item.UpdateModel(model);
-
-                //Update the model in the database
-                //Ensure the friend is in the address's Friends list
-                if (!model.Friends.Any(f => f.FriendId == fr.Item.FriendId))
-                {
-                    model.Friends.Add(fr.Item);
-                }
-                await _add_service.UpdateAddressAsync(new AddressCUdto(model));
-            }
-
             return fr.Item;
         }
+
         private async Task<IFriend> SaveQuotes()
         {
             //Check if there are deleted artists, if so simply remove them
@@ -706,81 +685,108 @@ namespace AppRazor.Pages
 
         public class FriendIM
         {
-            public StatusIM StatusIM { get; set; }
+            public StatusIM StatusIM { get; set; } = StatusIM.Unknown;
 
             public Guid FriendId { get; set; }
 
             [Required(ErrorMessage = "You must provide a first name")]
-            public string FirstName { get; set; }
+            public string FirstName { get; set; } = string.Empty;
+
             [Required(ErrorMessage = "You must provide a last name")]
-            public string LastName { get; set; }
+            public string LastName { get; set; } = string.Empty;
+
             [Required(ErrorMessage = "You must provide an email")]
             [EmailAddress(ErrorMessage = "You must provide a valid email address")]
-            public string Email { get; set; }
+            public string Email { get; set; } = string.Empty;
+
             [DataType(DataType.Date)]
-            public DateTime? Birthday { get; set; } = null;
-            public List<PetIM> Pets { get; set; } = new List<PetIM>();
+            public DateTime? Birthday { get; set; }
+
+            // Collections are NEVER null
+            public List<PetIM> Pets { get; private set; }
+            public List<QuoteIM> Quotes { get; private set; }
+
+            // Single navigation
             public AddressIM Address { get; set; }
 
-            //public List<AddressIM> Address { get; set; } = new List<AddressIM>();
-            public List<QuoteIM> Quotes { get; set; } = new List<QuoteIM>();
+            // Always available for binding
+            public PetIM NewPet { get; set; }
+            public QuoteIM NewQuote { get; set; }
+            public AddressIM NewAddress { get; set; }
 
-            // [Range(1900, 2024, ErrorMessage = "You must provide a year between 1900 and 2024")]
-            // public int EstablishedYear { get; set; }
+            #region Constructors
 
-            //Made nullable and required to force user to make an active selection when creating new friend
-            // [Required(ErrorMessage = "You must select a music genre")]
-            // public MusicGenre? Genre { get; set; }
 
-            // public List<AlbumIM> Albums { get; set; } = new List<AlbumIM>();
-            // public List<ArtistIM> Artists { get; set; } = new List<ArtistIM>();
-
-            public FriendIM() { }
-            public FriendIM(IFriend model)
+            // Used for "New Friend"
+            public FriendIM()
             {
-                StatusIM = StatusIM.Unchanged;
-                FriendId = model.FriendId;
-                FirstName = model.FirstName;
-                LastName = model.LastName;
-                Email = model.Email;
-                Birthday = model.Birthday;
-                Pets = model.Pets?.Select(m => new PetIM(m)).ToList();
-
-                Address = model.Address != null ? new AddressIM(model.Address) : null;
-                // Addresses = model.Addresses?.Select(m => new AddressIM(m)).ToList();
-                Quotes = model.Quotes?.Select(m => new QuoteIM(m)).ToList();
+                InitializeCollections();
+                InitializeNewItems();
+                StatusIM = StatusIM.Inserted;
             }
 
-            //to update the model in database
+
+            // Used for "Edit Friend"
+            public FriendIM(IFriend model)
+            {
+                InitializeCollections();
+                InitializeNewItems();
+
+                if (model == null) return;
+
+                StatusIM = StatusIM.Unchanged;
+                FriendId = model.FriendId;
+                FirstName = model.FirstName ?? string.Empty;
+                LastName = model.LastName ?? string.Empty;
+                Email = model.Email ?? string.Empty;
+                Birthday = model.Birthday;
+
+                // EF nav props MAY be null → safe projections
+                Pets.AddRange(model.Pets?.Select(p => new PetIM(p)) ?? Enumerable.Empty<PetIM>());
+                Quotes.AddRange(model.Quotes?.Select(q => new QuoteIM(q)) ?? Enumerable.Empty<QuoteIM>());
+                Address = model.Address != null ? new AddressIM(model.Address) : null;
+            }
+
+            #endregion
+
+            #region Private helpers
+
+            private void InitializeCollections()
+            {
+                Pets = new List<PetIM>();
+                Quotes = new List<QuoteIM>();
+            }
+
+            private void InitializeNewItems()
+            {
+                NewPet = new PetIM();
+                NewQuote = new QuoteIM();
+                NewAddress = new AddressIM();
+            }
+
+            #endregion
+
+            #region Mapping helpers
+
             public IFriend UpdateModel(IFriend model)
             {
-                model.FirstName = this.FirstName;
-                model.LastName = this.LastName;
-                model.Email = this.Email;
-                model.Birthday = this.Birthday;
+                model.FirstName = FirstName;
+                model.LastName = LastName;
+                model.Email = Email;
+                model.Birthday = Birthday;
                 return model;
             }
 
-            //to create new friend in the database
             public FriendCUdto CreateCUdto() => new()
             {
-
                 FriendId = null,
-                FirstName = this.FirstName,
-                LastName = this.LastName,
-                Email = this.Email,
-                Birthday = this.Birthday
+                FirstName = FirstName,
+                LastName = LastName,
+                Email = Email,
+                Birthday = Birthday
             };
 
-            //to allow a new pet being specified and bound in the form
-            public PetIM NewPet { get; set; } = new PetIM();
-
-            //to allow a new address being specified and bound in the form
-            public AddressIM NewAddress { get; set; } = new AddressIM();
-
-            //to allow a new quote being specified and bound in the form
-            public QuoteIM NewQuote { get; set; } = new QuoteIM();
-
+            #endregion
         }
         #endregion
     }

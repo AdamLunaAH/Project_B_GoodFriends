@@ -201,6 +201,54 @@ public class AddressesDbRepos
         return await ReadAddressAsync(item.AddressId, false);
     }
 
+    public async Task<ResponseItemDto<IAddress>> CreateOrGetAddressAsync(AddressCUdto itemDto)
+    {
+        itemDto.EnsureValidity();
+
+        var existing = await _dbContext.Addresses
+            .Include(a => a.FriendsDbM)
+            .FirstOrDefaultAsync(a =>
+                a.StreetAddress == itemDto.StreetAddress &&
+                a.ZipCode == itemDto.ZipCode &&
+                a.City == itemDto.City &&
+                a.Country == itemDto.Country);
+
+        if (existing != null)
+        {
+            return new ResponseItemDto<IAddress>
+            {
+#if DEBUG
+                ConnectionString = _dbContext.dbConnection,
+#endif
+                Item = existing
+            };
+        }
+
+        var created = new AddressDbM(itemDto);
+        await navProp_AddressCUdto_to_AddressDbM(itemDto, created);
+
+        _dbContext.Addresses.Add(created);
+        await _dbContext.SaveChangesAsync();
+
+        return await ReadAddressAsync(created.AddressId, false);
+    }
+
+
+
+    // public async Task<AddressDbM> FindByValueAsync(
+    // string street,
+    // int zip,
+    // string city,
+    // string country)
+    // {
+    //     return await _dbContext.Addresses
+    //         .FirstOrDefaultAsync(a =>
+    //             a.StreetAddress == street &&
+    //             a.ZipCode == zip &&
+    //             a.City == city &&
+    //             a.Country == country);
+    // }
+
     private async Task navProp_AddressCUdto_to_AddressDbM(AddressCUdto itemDtoSrc, AddressDbM itemDst)
     {
         //update FriendsDbM from itemDto.FriendId

@@ -26,6 +26,8 @@ public interface IAddressesService
     public Task<ResponseItemDto<IAddress>> DeleteAddressAsync(Guid id);
     public Task<ResponseItemDto<IAddress>> UpdateAddressAsync(AddressCUdto item);
     public Task<ResponseItemDto<IAddress>> CreateAddressAsync(AddressCUdto item);
+    public Task<ResponseItemDto<IAddress>> CreateOrGetAddressAsync(AddressCUdto item);
+
 }
 
 public interface IPetsService

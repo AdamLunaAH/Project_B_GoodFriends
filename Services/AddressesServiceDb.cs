@@ -28,5 +28,6 @@ public class AddressesServiceDb : IAddressesService
     public Task<ResponseItemDto<IAddress>> DeleteAddressAsync(Guid id) => _repo.DeleteAddressAsync(id);
     public Task<ResponseItemDto<IAddress>> UpdateAddressAsync(AddressCUdto item) => _repo.UpdateAddressAsync(item);
     public Task<ResponseItemDto<IAddress>> CreateAddressAsync(AddressCUdto item) => _repo.CreateAddressAsync(item);
+    public Task<ResponseItemDto<IAddress>> CreateOrGetAddressAsync(AddressCUdto item) => _repo.CreateOrGetAddressAsync(item);
 }
 
