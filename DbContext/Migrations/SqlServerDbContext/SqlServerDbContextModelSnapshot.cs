@@ -142,6 +142,10 @@ namespace DbContext.Migrations.SqlServerDbContext
 
                     b.HasKey("QuoteId");
 
+                    b.HasIndex("QuoteText", "Author")
+                        .IsUnique()
+                        .HasFilter("[QuoteText] IS NOT NULL AND [Author] IS NOT NULL");
+
                     b.ToTable("Quotes", "supusr");
                 });
 

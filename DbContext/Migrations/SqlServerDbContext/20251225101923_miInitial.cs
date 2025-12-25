@@ -160,6 +160,14 @@ namespace DbContext.Migrations.SqlServerDbContext
                 schema: "supusr",
                 table: "Pets",
                 column: "FriendId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Quotes_QuoteText_Author",
+                schema: "supusr",
+                table: "Quotes",
+                columns: new[] { "QuoteText", "Author" },
+                unique: true,
+                filter: "[QuoteText] IS NOT NULL AND [Author] IS NOT NULL");
         }
 
         /// <inheritdoc />

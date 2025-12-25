@@ -9,8 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Configuration\Configuration.csproj" />
     <ProjectReference Include="..\Encryptions\Encryptions.csproj" />
-  </ItemGroup>
-  <ItemGroup>
+
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="9.0.10" />
   </ItemGroup>
 </Project>
