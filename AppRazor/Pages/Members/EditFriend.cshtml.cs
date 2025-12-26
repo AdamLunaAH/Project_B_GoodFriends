@@ -79,7 +79,11 @@ namespace AppRazor.Pages
         public IActionResult OnPostDeleteQuote(Guid quoteId)
         {
             //Set the Quote as deleted, it will not be rendered
-            FriendInput.Quotes.First(a => a.QuoteId == quoteId).StatusIM = StatusIM.Deleted;
+            var quote = FriendInput.Quotes.FirstOrDefault(a => a.QuoteId == quoteId);
+            if (quote != null)
+            {
+                quote.StatusIM = StatusIM.Deleted;
+            }
 
             return Page();
         }
@@ -119,6 +123,10 @@ namespace AppRazor.Pages
         public IActionResult OnPostEditQuote(Guid quoteId)
         {
             int idx = FriendInput.Quotes.FindIndex(a => a.QuoteId == quoteId);
+            if (idx < 0)
+            {
+                return Page();
+            }
             string[] keys = { $"FriendInput.Quotes[{idx}].editQuoteText",
                             $"FriendInput.Quotes[{idx}].editAuthor"};
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
@@ -128,7 +136,11 @@ namespace AppRazor.Pages
             }
 
             //Set the Quote as Modified, it will later be updated in the database
-            var a = FriendInput.Quotes.First(a => a.QuoteId == quoteId);
+            var a = FriendInput.Quotes.FirstOrDefault(a => a.QuoteId == quoteId);
+            if (a == null)
+            {
+                return Page();
+            }
             if (a.StatusIM != StatusIM.Inserted)
             {
                 a.StatusIM = StatusIM.Modified;
@@ -145,7 +157,11 @@ namespace AppRazor.Pages
         public IActionResult OnPostDeletePet(Guid petId)
         {
             //Set the Pet as deleted, it will not be rendered
-            FriendInput.Pets.First(a => a.PetId == petId).StatusIM = StatusIM.Deleted;
+            var pet = FriendInput.Pets.FirstOrDefault(a => a.PetId == petId);
+            if (pet != null)
+            {
+                pet.StatusIM = StatusIM.Deleted;
+            }
 
             return Page();
         }
@@ -182,6 +198,10 @@ namespace AppRazor.Pages
         public IActionResult OnPostEditPet(Guid petId)
         {
             int idx = FriendInput.Pets.FindIndex(a => a.PetId == petId);
+            if (idx < 0)
+            {
+                return Page();
+            }
             string[] keys = { $"FriendInput.Pets[{idx}].editPetName",
                             $"FriendInput.Pets[{idx}].editPetKind",
                             $"FriendInput.Pets[{idx}].editPetMood"};
@@ -192,7 +212,11 @@ namespace AppRazor.Pages
             }
 
             //Set the Pet as Modified, it will later be updated in the database
-            var a = FriendInput.Pets.First(a => a.PetId == petId);
+            var a = FriendInput.Pets.FirstOrDefault(a => a.PetId == petId);
+            if (a == null)
+            {
+                return Page();
+            }
             if (a.StatusIM != StatusIM.Inserted)
             {
                 a.StatusIM = StatusIM.Modified;
@@ -368,7 +392,11 @@ namespace AppRazor.Pages
 
                 //Set the relationships of a newly created item and write to database
                 cuDto.FriendId = FriendInput.FriendId;
-                await _pet_service.CreatePetAsync(cuDto);
+                var createdPet = await _pet_service.CreatePetAsync(cuDto);
+
+                //Update the temporary ID with the actual database-generated ID
+                item.PetId = createdPet.Item.PetId;
+                item.StatusIM = StatusIM.Unchanged;
             }
 
             //Note that now the deleted pets will be removed and created pets added. I can focus on Pet update
@@ -460,6 +488,17 @@ namespace AppRazor.Pages
             foreach (var q in FriendInput.Quotes
                 .Where(q => q.StatusIM == StatusIM.Inserted || q.StatusIM == StatusIM.Modified))
             {
+                // For modified quotes, check if content actually changed
+                if (q.StatusIM == StatusIM.Modified)
+                {
+                    var existingQuote = await _qu_service.ReadQuoteAsync(q.QuoteId, false);
+                    if (existingQuote.Item.QuoteText == q.QuoteText && existingQuote.Item.Author == q.Author)
+                    {
+                        // No actual changes, skip update
+                        continue;
+                    }
+                }
+
                 var cuDto = q.CreateCUdto();
 
                 // Reuse or create
