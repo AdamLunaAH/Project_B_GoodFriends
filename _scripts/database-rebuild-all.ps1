@@ -8,28 +8,28 @@
 # .\database-rebuild-all.ps1 databasename [sqlserver|mysql|postgresql] [docker|azure|loopia] [root|dbo|supusr|usr|gstusr] [appsettingsFolder]
 
 # example:
-# .\database-rebuild-all.ps1 sql-music sqlserver docker dbo ../AppWebApi
-# .\database-rebuild-all.ps1 sql-music sqlserver docker dbo ../AppRazor
-# .\database-rebuild-all.ps1 sql-music sqlserver docker dbo ../AppMvc
+# .\database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppWebApi
+# .\database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppRazor
+# .\database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppMvc
 
 # Exit immediately if any command fails
 
 param(
     [Parameter(Mandatory=$true)]
     [string]$DatabaseName,
-    
+
     [Parameter(Mandatory=$true)]
     [ValidateSet("sqlserver", "mysql", "postgresql")]
     [string]$DatabaseType,
-    
+
     [Parameter(Mandatory=$true)]
     [ValidateSet("docker", "azure", "loopia")]
     [string]$DeploymentTarget,
-    
+
     [Parameter(Mandatory=$true)]
     [ValidateSet("root", "dbo", "supusr", "usr", "gstusr")]
     [string]$UserLevel,
-    
+
     [Parameter(Mandatory=$true)]
     [string]$AppSettingsFolder
 )
