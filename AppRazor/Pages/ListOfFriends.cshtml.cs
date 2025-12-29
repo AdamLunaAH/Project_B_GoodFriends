@@ -12,8 +12,15 @@ namespace AppRazor.Pages
         readonly IFriendsService _service = null;
         readonly ILogger<ListOfFriendsModel> _logger = null;
 
-        [BindProperty]
+        [BindProperty(SupportsGet = true)]
         public bool UseSeeds { get; set; } = true;
+
+        [BindProperty(SupportsGet = true)]
+        public string SearchFilter { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int ThisPageNr { get; set; } = 0;
+
 
         public List<IFriend> Friends { get; set; }
 
@@ -23,59 +30,84 @@ namespace AppRazor.Pages
         public int NrOfPages { get; set; }
         public int PageSize { get; } = 10;
 
-        public int ThisPageNr { get; set; } = 0;
         public int PrevPageNr { get; set; } = 0;
         public int NextPageNr { get; set; } = 0;
         public int NrVisiblePages { get; set; } = 0;
+        public int StartPage { get; set; }
+        public int EndPage { get; set; }
+
+        public int MaxVisiblePages { get; } = 10;
+
 
         //ModelBinding for the form
-        [BindProperty]
-        public string SearchFilter { get; set; } = null;
 
         //will execute on a Get request
         public async Task<IActionResult> OnGet()
         {
-            //Read a QueryParameters
-            if (int.TryParse(Request.Query["pagenr"], out int pagenr))
-            {
-                ThisPageNr = pagenr;
-            }
+            var resp = await _service.ReadFriendsAsync(
+                UseSeeds,
+                false,
+                SearchFilter,
+                ThisPageNr,
+                PageSize);
 
-            SearchFilter = Request.Query["search"];
-
-            //Use the Service
-            var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
             Friends = resp.PageItems;
             NrOfFriends = resp.DbItemsCount;
 
-            //Pagination
             UpdatePagination(resp.DbItemsCount);
 
             return Page();
         }
+
 
         private void UpdatePagination(int nrOfItems)
         {
-            //Pagination
             NrOfPages = (int)Math.Ceiling((double)nrOfItems / PageSize);
+
             PrevPageNr = Math.Max(0, ThisPageNr - 1);
             NextPageNr = Math.Min(NrOfPages - 1, ThisPageNr + 1);
-            NrVisiblePages = Math.Min(10, NrOfPages);
+
+            if (NrOfPages == 0)
+            {
+                StartPage = 0;
+                EndPage = 0;
+                return;
+            }
+
+            int half = MaxVisiblePages / 2;
+
+            StartPage = ThisPageNr - half;
+            EndPage = StartPage + MaxVisiblePages - 1;
+
+            // Shift right if starting too early
+            if (StartPage < 0)
+            {
+                StartPage = 0;
+                EndPage = Math.Min(MaxVisiblePages - 1, NrOfPages - 1);
+            }
+
+            // Shift left if ending too late
+            if (EndPage >= NrOfPages)
+            {
+                EndPage = NrOfPages - 1;
+                StartPage = Math.Max(0, EndPage - MaxVisiblePages + 1);
+            }
         }
 
-        public async Task<IActionResult> OnPostSearch()
-        {
-            //Use the Service
-            var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-            Friends = resp.PageItems;
-            NrOfFriends = resp.DbItemsCount;
 
-            //Pagination
-            UpdatePagination(resp.DbItemsCount);
+        // public async Task<IActionResult> OnPostSearch()
+        // {
+        //     //Use the Service
+        //     var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
+        //     Friends = resp.PageItems;
+        //     NrOfFriends = resp.DbItemsCount;
 
-            //Page is rendered as the postback is part of the form tag
-            return Page();
-        }
+        //     //Pagination
+        //     UpdatePagination(resp.DbItemsCount);
+
+        //     //Page is rendered as the postback is part of the form tag
+        //     return Page();
+        // }
 
         public async Task<IActionResult> OnPostDeleteFriend(Guid friendId)
         {
