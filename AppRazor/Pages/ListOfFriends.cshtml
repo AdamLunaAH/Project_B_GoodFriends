@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "/friendslist"
 @model AppRazor.Pages.ListOfFriendsModel
 @{
     ViewData["Title"] = "List friends";
@@ -39,24 +39,25 @@
 
                     <div class="col-md-10 themed-grid-head-col">Friend Name</div>
                     <div class="col-md-2 themed-grid-head-col">
-                        <a href="~/Members/EditFriend" class="btn btn-success btn-sm m-1" type="button">New</a>
+                        <a asp-page="/friends/new" class="btn btn-success btn-sm m-1" type="button">New</a>
                     </div>
                 </div>
 
                 <div class="row mb-2 text-center">
 
-                    @if (Model.Friends is not null)
+                    @if (Model.Friends != null)
                     {
                         @foreach (var item in Model.Friends)
                         {
                             <div class="col-md-10 themed-grid-col">
-                                <a href="~/ViewFriend?id=@item.FriendId">
+                                <a asp-page="/friends" asp-route-id="@item.FriendId">
                                     @item.FirstName @item.LastName
                                 </a>
                             </div>
                             <div class="col-md-2 themed-grid-col">
-                                <a href="~/Members/EditFriend?id=@item.FriendId" class="btn btn-secondary btn-sm m-1"
-                                    type="button">Edit</a>
+                                <a asp-page="/friends" asp-route-id="@item.FriendId" asp-page-handler="edit"
+                                    @*short for link: asp-page="/friends/@item.FriendId/edit" *@
+                                    class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
 
                                 <!-- Button to trigger modal confirmation with modal in the form tag -->
                                 <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
@@ -72,7 +73,7 @@
 
                                 <!-- PREVIOUS -->
                                 <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
-                                    <a class="page-link" asp-page="/ListOfFriends" asp-route-ThisPageNr="@Model.PrevPageNr"
+                                    <a class="page-link" asp-page="/friends" asp-route-ThisPageNr="@Model.PrevPageNr"
                                         asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                         tabindex="@(Model.ThisPageNr == 0 ? "-1" : "0")"
                                         aria-disabled="@(Model.ThisPageNr == 0)">

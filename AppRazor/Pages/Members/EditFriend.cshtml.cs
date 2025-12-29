@@ -25,6 +25,9 @@ namespace AppRazor.Pages
 
         readonly ILogger<EditFriendModel> _logger = null;
 
+        [BindProperty(SupportsGet = true)]
+        public Guid? Id { get; set; }
+
         //InputModel (IM) is locally declared classes that contains ONLY the properties of the Model
         //that are bound to the <form> tag
         //EVERY property must be bound to an <input> tag in the <form>
@@ -48,11 +51,16 @@ namespace AppRazor.Pages
         #region HTTP Requests
         public async Task<IActionResult> OnGet()
         {
-            if (Guid.TryParse(Request.Query["id"], out Guid _friendId))
+            if (Id.HasValue)
+
             {
                 //Read a friend from
-                var fr = await _fr_service.ReadFriendAsync(_friendId, false);
+                var fr = await _fr_service.ReadFriendAsync(Id.Value, false);
 
+                if (fr?.Item == null)
+                {
+                    return NotFound();
+                }
                 //Populate the InputModel from the friend
                 FriendInput = new FriendIM(fr.Item);
                 PageHeader = "Edit details of a friend";
@@ -365,7 +373,7 @@ namespace AppRazor.Pages
                 return Redirect($"~/ListOfFriends");
             }
 
-            return Redirect($"~/ViewFriend?id={FriendInput.FriendId}");
+            return RedirectToPage("/friends", new { id = FriendInput.FriendId });
         }
         #endregion
 
