@@ -1,5 +1,5 @@
 ﻿@page "/friendslist"
-@model AppRazor.Pages.ListOfFriendsModel
+@model AppRazor.Pages.FriendsListModel
 @{
     ViewData["Title"] = "List of friends";
 }
@@ -39,7 +39,8 @@
 
                     <div class="col-md-10 themed-grid-head-col">Friend Name</div>
                     <div class="col-md-2 themed-grid-head-col">
-                        <a asp-page="/friends/new" class="btn btn-success btn-sm m-1" type="button">New</a>
+                        <a asp-page="/Friends/EditFriend" asp-page-handler="new" class="btn btn-success btn-sm m-1"
+                            type="button">New</a>
                     </div>
                 </div>
 
@@ -50,16 +51,15 @@
                         @foreach (var item in Model.Friends)
                         {
                             <div class="col-md-10 themed-grid-col">
-                                <a asp-page="/ViewFriend" asp-route-id="@item.FriendId">
+                                <a asp-page="/Friends/FriendDetails" asp-route-id="@item.FriendId">
                                     @item.FirstName @item.LastName
                                 </a>
                             </div>
                             <div class="col-md-2 themed-grid-col">
                                 <!-- Short for link: asp-page="/friends/@item.FriendId/edit" -->
-                                <a asp-page="/friends"
-                                asp-route-id="@item.FriendId"
-                                asp-page-handler="edit" class="btn btn-secondary btn-sm m-1"
-                                    type="button">Edit</a>
+                                <a asp-page="/Friends/EditFriend" asp-route-id="@item.FriendId"
+                                asp-page-handler="edit"
+                                    class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
 
                                 <!-- Button to trigger modal confirmation with modal in the form tag -->
                                 <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
@@ -75,7 +75,7 @@
 
                                 <!-- PREVIOUS -->
                                 <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
-                                    <a class="page-link" asp-page="/friends" asp-route-ThisPageNr="@Model.PrevPageNr"
+                                    <a class="page-link" asp-page="/Friends/FriendsList" asp-route-ThisPageNr="@Model.PrevPageNr"
                                         asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                         tabindex="@(Model.ThisPageNr == 0 ? "-1" : "0")"
                                         aria-disabled="@(Model.ThisPageNr == 0)">
@@ -89,7 +89,7 @@
                                     bool isActive = i == Model.ThisPageNr;
 
                                     <li class="page-item @(isActive ? "active" : "")">
-                                        <a class="page-link" asp-page="/ListOfFriends" asp-route-ThisPageNr="@i"
+                                        <a class="page-link" asp-page="/Friends/FriendsList" asp-route-ThisPageNr="@i"
                                             asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                             aria-current="@(isActive ? "page" : null)">
                                             @(i + 1)
@@ -99,7 +99,7 @@
 
                                 <!-- NEXT -->
                                 <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
-                                    <a class="page-link" asp-page="/ListOfFriends" asp-route-ThisPageNr="@Model.NextPageNr"
+                                    <a class="page-link" asp-page="/Friends/FriendsList" asp-route-ThisPageNr="@Model.NextPageNr"
                                         asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                         tabindex="@(Model.ThisPageNr >= Model.NrOfPages - 1 ? "-1" : "0")"
                                         aria-disabled="@(Model.ThisPageNr >= Model.NrOfPages - 1)">

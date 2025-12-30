@@ -7,10 +7,10 @@ using Services.Interfaces;
 
 namespace AppRazor.Pages
 {
-    public class ListOfFriendsModel : PageModel
+    public class FriendsListModel : PageModel
     {
         readonly IFriendsService _service = null;
-        readonly ILogger<ListOfFriendsModel> _logger = null;
+        readonly ILogger<FriendsListModel> _logger = null;
 
         [BindProperty(SupportsGet = true)]
         public bool UseSeeds { get; set; } = true;
@@ -125,7 +125,7 @@ namespace AppRazor.Pages
         }
 
         //Inject services just like in WebApi
-        public ListOfFriendsModel(IFriendsService service, ILogger<ListOfFriendsModel> logger)
+        public FriendsListModel(IFriendsService service, ILogger<FriendsListModel> logger)
         {
             _service = service;
             _logger = logger;

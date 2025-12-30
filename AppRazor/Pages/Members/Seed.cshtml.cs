@@ -20,7 +20,7 @@ namespace AppRazor.Pages
         }
 
         [BindProperty]
-        [Required (ErrorMessage = "You must enter nr of items to seed")]
+        [Required(ErrorMessage = "You must enter nr of items to seed")]
         public int NrOfItemsToSeed { get; set; } = 100;
 
         [BindProperty]
@@ -41,7 +41,7 @@ namespace AppRazor.Pages
                 }
                 await _admin_service.SeedAsync(NrOfItemsToSeed);
 
-                return Redirect($"~/ListOfFriends");
+                return Redirect($"~/Friends/FriendsList");
             }
             return Page();
         }

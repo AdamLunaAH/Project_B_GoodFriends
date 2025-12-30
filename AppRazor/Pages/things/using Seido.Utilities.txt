@@ -807,10 +807,10 @@ namespace AppRazor.Pages
 
         if (FriendInput.StatusIM == StatusIM.Inserted)
         {
-            return Redirect($"~/ListOfFriends");
+            return Redirect($"~/FriendsList");
         }
 
-        return Redirect($"~/ViewFriend?id={FriendInput.FriendId}");
+        return Redirect($"~/FriendDetails?id={FriendInput.FriendId}");
     }
 #endregion
 
