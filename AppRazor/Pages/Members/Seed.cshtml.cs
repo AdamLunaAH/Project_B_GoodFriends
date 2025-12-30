@@ -41,7 +41,7 @@ namespace AppRazor.Pages
                 }
                 await _admin_service.SeedAsync(NrOfItemsToSeed);
 
-                return Redirect($"~/Friends/FriendsList");
+                return RedirectToPage("/Friends/Friendslist");
             }
             return Page();
         }
