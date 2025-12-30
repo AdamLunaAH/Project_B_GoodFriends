@@ -15,7 +15,7 @@ using Models;
 
 namespace AppRazor.Pages
 {
-    public class EditFriendModel : PageModel
+    public class FriendFormModel : PageModel
     {
         //Just like for WebApi
         readonly IFriendsService _fr_service = null;
@@ -23,11 +23,11 @@ namespace AppRazor.Pages
         readonly IPetsService _pet_service = null;
         readonly IQuotesService _qu_service = null;
 
-        readonly ILogger<EditFriendModel> _logger = null;
+        readonly ILogger<FriendFormModel> _logger = null;
 
         [BindProperty(SupportsGet = true)]
         public Guid? Id { get; set; }
-        public string IsHandler => (Id.HasValue ? "edit" : "new");
+        public string IsHandler => Id.HasValue ? "edit" : "new";
         // public bool IsNew => !Id.HasValue;
         // public bool IsEdit => Id.HasValue;
 
@@ -526,8 +526,8 @@ namespace AppRazor.Pages
 
         #region Constructors
         //Inject services just like in WebApi
-        public EditFriendModel(IFriendsService fr_service, IAddressesService add_service, IPetsService pet_service,
-                                IQuotesService qu_service, ILogger<EditFriendModel> logger)
+        public FriendFormModel(IFriendsService fr_service, IAddressesService add_service, IPetsService pet_service,
+                                IQuotesService qu_service, ILogger<FriendFormModel> logger)
         {
             _fr_service = fr_service;
             _add_service = add_service;

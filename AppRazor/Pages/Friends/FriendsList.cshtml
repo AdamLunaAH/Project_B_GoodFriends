@@ -39,7 +39,7 @@
 
                     <div class="col-md-10 themed-grid-head-col">Friend Name</div>
                     <div class="col-md-2 themed-grid-head-col">
-                        <a asp-page="/Friends/EditFriend" asp-page-handler="new" class="btn btn-success btn-sm m-1"
+                        <a asp-page="/Friends/FriendForm" asp-page-handler="new" class="btn btn-success btn-sm m-1"
                             type="button">New</a>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                             </div>
                             <div class="col-md-2 themed-grid-col">
                                 <!-- Short for link: asp-page="/friends/@item.FriendId/edit" -->
-                                <a asp-page="/Friends/EditFriend" asp-route-id="@item.FriendId"
+                                <a asp-page="/Friends/FriendForm" asp-route-id="@item.FriendId"
                                 asp-page-handler="edit"
                                     class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
 
