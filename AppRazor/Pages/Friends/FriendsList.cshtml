@@ -39,7 +39,7 @@
 
                     <div class="col-md-10 themed-grid-head-col">Friend Name</div>
                     <div class="col-md-2 themed-grid-head-col">
-                        <a asp-page="/Friends/FriendForm" asp-page-handler="new" class="btn btn-success btn-sm m-1"
+                        <a asp-page="/Friends/EditFriend" asp-page-handler="new" class="btn btn-success btn-sm m-1"
                             type="button">New</a>
                     </div>
                 </div>
@@ -57,8 +57,7 @@
                             </div>
                             <div class="col-md-2 themed-grid-col">
                                 <!-- Short for link: asp-page="/friends/@item.FriendId/edit" -->
-                                <a asp-page="/Friends/FriendForm" asp-route-id="@item.FriendId"
-                                asp-page-handler="edit"
+                                <a asp-page="/Friends/EditFriend" asp-route-id="@item.FriendId" asp-page-handler="edit"
                                     class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
 
                                 <!-- Button to trigger modal confirmation with modal in the form tag -->
@@ -75,7 +74,8 @@
 
                                 <!-- PREVIOUS -->
                                 <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
-                                    <a class="page-link" asp-page="/Friends/FriendsList" asp-route-ThisPageNr="@Model.PrevPageNr"
+                                    <a class="page-link" asp-page="/Friends/FriendsList"
+                                        asp-route-ThisPageNr="@Model.PrevPageNr"
                                         asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                         tabindex="@(Model.ThisPageNr == 0 ? "-1" : "0")"
                                         aria-disabled="@(Model.ThisPageNr == 0)">
@@ -99,7 +99,8 @@
 
                                 <!-- NEXT -->
                                 <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
-                                    <a class="page-link" asp-page="/Friends/FriendsList" asp-route-ThisPageNr="@Model.NextPageNr"
+                                    <a class="page-link" asp-page="/Friends/FriendsList"
+                                        asp-route-ThisPageNr="@Model.NextPageNr"
                                         asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                         tabindex="@(Model.ThisPageNr >= Model.NrOfPages - 1 ? "-1" : "0")"
                                         aria-disabled="@(Model.ThisPageNr >= Model.NrOfPages - 1)">

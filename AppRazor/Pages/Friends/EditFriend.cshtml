@@ -1,8 +1,8 @@
 ﻿@page "/editfriend/{id:guid?}"
 
-@model AppRazor.Pages.FriendFormModel
+@model AppRazor.Pages.EditFriendModel
 @{
-    ViewData["Title"] =  (Model.IsHandler == "edit" ? "Edit friend" : "Create new friend");
+    ViewData["Title"] = (Model.IsHandler == "edit" ? "Edit friend" : "Create new friend");
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @attribute [IgnoreAntiforgeryToken]
@@ -126,7 +126,7 @@
                     {
                         @for (int k = 0; k < Model.FriendInput.Pets.Count; k++)
                         {
-                            <div class="row mb-2 text-center @(Model.FriendInput.Pets[k].StatusIM == AppRazor.Pages.FriendFormModel.StatusIM.Deleted ? "d-none" : null)"
+                            <div class="row mb-2 text-center @(Model.FriendInput.Pets[k].StatusIM == AppRazor.Pages.EditFriendModel.StatusIM.Deleted ? "d-none" : null)"
                                 id="abc">
 
                                 <!-- Hidden fields so they are preserved by the Modelbinder -->
@@ -237,7 +237,7 @@
                         @for (int k = 0; k < Model.FriendInput.Quotes.Count; k++)
                         {
                             <div
-                                class="row mb-2 text-center @(Model.FriendInput.Quotes[k].StatusIM == AppRazor.Pages.FriendFormModel.StatusIM.Deleted ? "d-none" : null)">
+                                class="row mb-2 text-center @(Model.FriendInput.Quotes[k].StatusIM == AppRazor.Pages.EditFriendModel.StatusIM.Deleted ? "d-none" : null)">
 
                                 <!-- Hidden fields so they are preserved by the Modelbinder -->
                                 <input asp-for="FriendInput.Quotes[k].StatusIM" value="@Model.FriendInput.Quotes[k].StatusIM"
@@ -343,7 +343,7 @@
                     {
 
                         <div
-                            class="row mb-2 text-center @(Model.FriendInput.Address.StatusIM == AppRazor.Pages.FriendFormModel.StatusIM.Deleted ? "d-none" : null)">
+                            class="row mb-2 text-center @(Model.FriendInput.Address.StatusIM == AppRazor.Pages.EditFriendModel.StatusIM.Deleted ? "d-none" : null)">
 
                             <!-- Hidden fields so they are preserved by the Modelbinder -->
                             <input asp-for="FriendInput.Address.StatusIM" value="@Model.FriendInput.Address.StatusIM"
