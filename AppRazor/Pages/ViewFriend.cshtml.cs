@@ -13,26 +13,22 @@ namespace AppRazor.Pages
         readonly IFriendsService _service = null;
         readonly ILogger<ViewFriendModel> _logger = null;
 
+        [BindProperty(SupportsGet = true)]
+        public Guid Id { get; set; }
+
         public FriendVM Friend { get; private set; }
 
         public async Task<IActionResult> OnGet()
         {
-            if (!Guid.TryParse(Request.Query["id"], out var friendId))
-            {
-                return NotFound();
-            }
-
-            var result = await _service.ReadFriendAsync(friendId, false);
+            var result = await _service.ReadFriendAsync(Id, false);
 
             if (result?.Item == null)
-            {
                 return NotFound();
-            }
 
             Friend = new FriendVM(result.Item);
-
             return Page();
         }
+
 
         //Inject services just like in WebApi
         public ViewFriendModel(IFriendsService service, ILogger<ViewFriendModel> logger)

@@ -1,7 +1,7 @@
 ﻿@page "/friendslist"
 @model AppRazor.Pages.ListOfFriendsModel
 @{
-    ViewData["Title"] = "List friends";
+    ViewData["Title"] = "List of friends";
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @attribute [IgnoreAntiforgeryToken]
@@ -50,14 +50,16 @@
                         @foreach (var item in Model.Friends)
                         {
                             <div class="col-md-10 themed-grid-col">
-                                <a asp-page="/friends" asp-route-id="@item.FriendId">
+                                <a asp-page="/ViewFriend" asp-route-id="@item.FriendId">
                                     @item.FirstName @item.LastName
                                 </a>
                             </div>
                             <div class="col-md-2 themed-grid-col">
-                                <a asp-page="/friends" asp-route-id="@item.FriendId" asp-page-handler="edit"
-                                    @*short for link: asp-page="/friends/@item.FriendId/edit" *@
-                                    class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
+                                <!-- Short for link: asp-page="/friends/@item.FriendId/edit" -->
+                                <a asp-page="/friends"
+                                asp-route-id="@item.FriendId"
+                                asp-page-handler="edit" class="btn btn-secondary btn-sm m-1"
+                                    type="button">Edit</a>
 
                                 <!-- Button to trigger modal confirmation with modal in the form tag -->
                                 <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
