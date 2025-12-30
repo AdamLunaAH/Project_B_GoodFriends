@@ -1,6 +1,7 @@
 ﻿@page "/friends/new"
-@page "/friends/{id:guid}"
-@page "/friends/{id:guid}/edit"
+@* @page "/friends/{id:guid}" *@
+@* @page "/friends/{id:guid}/edit" *@
+
 @model AppRazor.Pages.EditFriendModel
 @{
     ViewData["Title"] = "Edit friend";
@@ -11,6 +12,7 @@
 <div class="container px-4 py-4" id="edit-friend">
     <form class="needs-validation" method="post" novalidate>
         <h2 class="pb-2 border-bottom">
+            @(Model.IsNew ? "Create new friend" : "Edit friend")
             @Model.PageHeader
             <button class="btn btn-primary-outline" type="submit" asp-page-handler="Save">
                 <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">

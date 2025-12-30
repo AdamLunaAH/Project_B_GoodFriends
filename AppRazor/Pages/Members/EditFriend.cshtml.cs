@@ -27,6 +27,8 @@ namespace AppRazor.Pages
 
         [BindProperty(SupportsGet = true)]
         public Guid? Id { get; set; }
+        public bool IsNew => !Id.HasValue;
+        public bool IsEdit => Id.HasValue;
 
         //InputModel (IM) is locally declared classes that contains ONLY the properties of the Model
         //that are bound to the <form> tag
