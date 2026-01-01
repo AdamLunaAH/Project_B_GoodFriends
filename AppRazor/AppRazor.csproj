@@ -42,5 +42,6 @@
     <Folder Include="ModelAuthorization\" />
 
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="9.0.11" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="9.0.11" />
   </ItemGroup>
 </Project>

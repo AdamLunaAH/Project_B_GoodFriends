@@ -1,29 +1,121 @@
+using Services;
+using Configuration.Extensions;
+using DbContext.Extensions;
+using DbRepos;
+using Encryption.Extensions;
+using Services.Interfaces;
+using Models.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+
+// MVC instead of Razor Pages
+
+builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
+
+// Configuration and secrets
+builder.Configuration.AddSecrets(builder.Environment);
+
+// Encryption and database
+builder.Services.AddEncryptions(builder.Configuration);
+builder.Services.AddDatabaseConnections(builder.Configuration);
+builder.Services.AddUserBasedDbContext();
+
+// Version and environment info
+builder.Services.AddVersionInfo();
+builder.Services.AddEnvironmentInfo();
+
+#region HttpClient
+builder.Services.AddHttpClient("FriendsWebApi", options =>
+{
+    options.BaseAddress = new Uri(builder.Configuration["DataService:WebApiBaseUri"]);
+    options.DefaultRequestHeaders.Accept.Add(
+        new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json", 1.0));
+});
+#endregion
+
+#region Repositories
+builder.Services.AddScoped<AdminDbRepos>();
+builder.Services.AddScoped<AddressesDbRepos>();
+builder.Services.AddScoped<FriendsDbRepos>();
+builder.Services.AddScoped<LoginDbRepos>();
+builder.Services.AddScoped<PetsDbRepos>();
+builder.Services.AddScoped<QuotesDbRepos>();
+#endregion
+
+#region Active datasource selector
+builder.Services.AddSingleton<IFriendsServiceActive, FriendsServiceActive>();
+
+builder.Services.AddScoped<IAdminService>(sp =>
+    sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+    {
+        FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
+    });
+
+builder.Services.AddScoped<IFriendsService>(sp =>
+    sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+    {
+        FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
+    });
+
+builder.Services.AddScoped<IAddressesService>(sp =>
+    sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+    {
+        FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
+    });
+
+builder.Services.AddScoped<IPetsService>(sp =>
+    sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+    {
+        FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
+    });
+
+builder.Services.AddScoped<IQuotesService>(sp =>
+    sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
+    {
+        FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<QuotesServiceDb>(sp),
+        _ => ActivatorUtilities.CreateInstance<QuotesServiceDb>(sp),
+    });
+#endregion
 
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
+}
+else
+{
+    app.UseDeveloperExceptionPage();
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
+
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapStaticAssets();
 
+// MVC routing
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
+// Optional test endpoint
+app.MapGet("/hello", () =>
+{
+    var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+    var envMyOwn = Environment.GetEnvironmentVariable("MyOwn");
+
+    return $"Hello World!\nASPNETCORE_ENVIRONMENT: {env}\nMyOwn: {envMyOwn}";
+});
 
 app.Run();

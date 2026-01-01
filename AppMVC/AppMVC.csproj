@@ -16,6 +16,7 @@
     <Folder Include="Views\FormValidation\" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="9.0.11" />
 
+
   </ItemGroup>
 
 </Project>

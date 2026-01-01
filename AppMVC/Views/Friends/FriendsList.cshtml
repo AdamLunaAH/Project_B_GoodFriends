@@ -1,0 +1,133 @@
+@model AppMVC.ViewModels.FriendsListViewModel
+@{
+    ViewData["Title"] = "List of friends";
+}
+
+<div class="container px-4 py-4" id="list-of-friends">
+    <h2 class="pb-2 border-bottom">List of Music bands</h2>
+
+    <p>The database contains @Model.NrOfFriends friends with the search criteria</p>
+
+    <form method="get" asp-action="Index" asp-controller="Friends">
+        <label class="form-check-label">
+            <input asp-for="UseSeeds" class="form-check-input" />
+            Use seeded data
+        </label>
+
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+
+                <div class="row mb-2">
+                    <div class="col-md-6">
+                        <input asp-for="SearchFilter" class="form-control" placeholder="Search" />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-outline-success">
+                            Search
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row mb-2 text-center">
+                    <input type="hidden" name="thisPageNr" value="@Model.ThisPageNr" />
+
+                    <div class="col-md-10 themed-grid-head-col">Friend Name</div>
+                    <div class="col-md-2 themed-grid-head-col">
+                        <a asp-controller="Friends" asp-action="Edit" class="btn btn-success btn-sm m-1">
+                            New
+                        </a>
+                    </div>
+                </div>
+
+                @if (Model.Friends != null)
+                {
+                    foreach (var item in Model.Friends)
+                    {
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-10 themed-grid-col">
+                                <a asp-controller="Friends" asp-action="Details" asp-route-id="@item.FriendId">
+                                    @item.FirstName @item.LastName
+                                </a>
+                            </div>
+
+                            <div class="col-md-2 themed-grid-col">
+                                <a asp-controller="Friends" asp-action="Edit" asp-route-id="@item.FriendId"
+                                    class="btn btn-secondary btn-sm m-1">
+                                    Edit
+                                </a>
+
+                                <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                                    data-bs-target="#delModal" data-seido-selected-item-id="@item.FriendId"
+                                    data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted.">
+                                    Del
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+
+                <!-- Pagination -->
+                <nav>
+                    <ul class="pagination">
+
+                        <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-thisPageNr="@Model.PrevPageNr"
+                                asp-route-searchFilter="@Model.SearchFilter" asp-route-useSeeds="@Model.UseSeeds">
+                                &laquo;
+                            </a>
+                        </li>
+
+                        @for (int i = Model.StartPage; i <= Model.EndPage; i++)
+                        {
+                            <li class="page-item @(i == Model.ThisPageNr ? "active" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-thisPageNr="@i"
+                                    asp-route-searchFilter="@Model.SearchFilter" asp-route-useSeeds="@Model.UseSeeds">
+                                    @(i + 1)
+                                </a>
+                            </li>
+                        }
+
+                        <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-thisPageNr="@Model.NextPageNr"
+                                asp-route-searchFilter="@Model.SearchFilter" asp-route-useSeeds="@Model.UseSeeds">
+                                &raquo;
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Delete modal -->
+                <form asp-action="Delete" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="friendId" data-seido-selected-item-id-target />
+                    <input type="hidden" name="useSeeds" value="@Model.UseSeeds" />
+                    <input type="hidden" name="searchFilter" value="@Model.SearchFilter" />
+                    <input type="hidden" name="thisPageNr" value="@Model.ThisPageNr" />
+
+                    <div class="modal fade" id="delModal" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title text-danger">Confirm deletion</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                        Cancel
+                                    </button>
+                                    <button type="submit" class="btn btn-danger">
+                                        Ok
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </form>
+</div>

@@ -83,11 +83,27 @@
             </a>
 
             <ul class="nav nav-pills">
-                <li class="nav-item"><a asp-page="/Index" class="nav-link" aria-current="page">Home</a></li>
-                <li class="nav-item"><a asp-page="/Friends/FriendsList" class="nav-link">Friends List</a></li>
+                <li class="nav-item">
+                    <a asp-page="/Index" class="nav-link" aria-current="page">
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-page="/Friends/FriendsList" class="nav-link">
+                        Friends List
+                    </a>
+                </li>
 
-                <li class="nav-item"><a asp-page="/Members/SelectDataSource" class="nav-link">Select datasource</a></li>
-                <li class="nav-item"><a asp-page="/Members/Seed" class="nav-link">Seed</a></li>
+                <li class="nav-item">
+                    <a asp-page="/Members/SelectDataSource" class="nav-link">
+                        Select datasource
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-page="/Members/Seed" class="nav-link">
+                        Seed
+                    </a>
+                </li>
             </ul>
         </header>
     </div>
@@ -105,25 +121,34 @@
                     <span class="mb-3 mb-md-0 text-body-secondary">&copy;&nbsp;2025&nbsp;Seido&nbsp;AB</span>
                 </a>
             </div>
+
             <div class="col mb-4">
                 <h6>Environment</h6>
                 <ul class="nav flex-column">
                     <li class="nav-item mb-2">
-                        <span class="p-0 text-body-secondary small fw-light">@envOptions.Value.AppEnvironment</span>
+                        <span class="p-0 text-body-secondary small fw-light">
+                            @envOptions.Value.AppEnvironment
+                        </span>
                     </li>
                 </ul>
             </div>
+
             <div class="col mb-4">
                 <h6>Secret</h6>
                 <ul class="nav flex-column">
                     <li class="nav-item mb-2">
-                        <span class="p-0 text-body-secondary small fw-light">@envOptions.Value.SecretSource</span>
+                        <span class="p-0 text-body-secondary small fw-light">
+                            @envOptions.Value.SecretSource
+                        </span>
                     </li>
                     <li class="nav-item mb-2">
-                        <span class="p-0 text-body-secondary small fw-light">@envOptions.Value.SecretId</span>
+                        <span class="p-0 text-body-secondary small fw-light">
+                            @envOptions.Value.SecretId
+                        </span>
                     </li>
                 </ul>
             </div>
+
             <div class="col mb-4">
                 <h6>Data</h6>
                 <ul class="nav flex-column">
@@ -165,8 +190,8 @@
 
 
     <!-- SeidoAB script helpers -->
-    <script src="~/script/seido/modals.js" asp-append-verison="true"></script>
-    <script src="~/script/seido/select-list-items.js" asp-append-verison="true"></script>
+    <script src="~/script/seido/modals.js" asp-append-version="true"></script>
+    <script src="~/script/seido/select-list-items.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("script", false)
 </body>
