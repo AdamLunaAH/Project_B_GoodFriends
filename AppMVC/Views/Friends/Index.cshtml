@@ -10,7 +10,8 @@
 
     <form method="get" asp-action="Index" asp-controller="Friends">
         <label class="form-check-label">
-            <input asp-for="UseSeeds" class="form-check-input" />
+            <input type="hidden" name="useSeeds" value="false" />
+            <input asp-for="UseSeeds" class="form-check-input" value="true" />
             Use seeded data
         </label>
 
