@@ -1,0 +1,66 @@
+@model AppMVC.Models.FriendEditViewModel
+
+<div class="card mb-3">
+    <div class="card-header">
+        Pets
+    </div>
+
+    <div class="card-body">
+
+        @foreach (var pet in Model.FriendInput.Pets)
+        {
+            if (pet.StatusIM == StatusIM.Deleted)
+                continue;
+
+            <div class="border rounded p-2 mb-2">
+
+                <input type="hidden" name="FriendInput.Pets.Index" value="@pet.PetId" />
+                <input type="hidden" name="FriendInput.Pets[@pet.PetId].PetId" value="@pet.PetId" />
+
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <input class="form-control" name="FriendInput.Pets[@pet.PetId].Name" value="@pet.Name" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <input class="form-control" name="FriendInput.Pets[@pet.PetId].Kind" value="@pet.Kind" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <input class="form-control" name="FriendInput.Pets[@pet.PetId].Mood" value="@pet.Mood" />
+                    </div>
+
+                    <div class="col-md-2 text-end">
+                        <button class="btn btn-sm btn-danger"
+                            formaction="@Url.Action("DeletePet", "Friends", new { petId = pet.PetId })" formmethod="post">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <hr />
+
+        <!-- ADD NEW PET -->
+        <div class="row g-2">
+            <div class="col-md-4">
+                <input asp-for="FriendInput.NewPet.Name" class="form-control" placeholder="Name" />
+            </div>
+
+            <div class="col-md-4">
+                <input asp-for="FriendInput.NewPet.Kind" class="form-control" placeholder="Kind" />
+            </div>
+
+            <div class="col-md-2">
+                <input asp-for="FriendInput.NewPet.Mood" class="form-control" placeholder="Mood" />
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-success" formaction="@Url.Action("AddPet", "Friends")" formmethod="post">
+                    Add
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

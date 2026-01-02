@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace AppRazor.SeidoHelpers
+namespace AppMVC.SeidoHelpers
 {
     #region Seido Helpers for Model Validation
     public record ModelValidationResult

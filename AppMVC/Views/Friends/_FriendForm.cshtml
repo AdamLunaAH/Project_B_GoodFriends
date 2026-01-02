@@ -1,0 +1,33 @@
+@model AppMVC.Models.FriendEditViewModel
+
+<div class="card mb-3">
+    <div class="card-header">
+        Friend
+    </div>
+
+    <div class="card-body row g-3">
+
+        <div class="col-md-6">
+            <label asp-for="FriendInput.FirstName" class="form-label"></label>
+            <input asp-for="FriendInput.FirstName" class="form-control" />
+            <span asp-validation-for="FriendInput.FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="FriendInput.LastName" class="form-label"></label>
+            <input asp-for="FriendInput.LastName" class="form-control" />
+            <span asp-validation-for="FriendInput.LastName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="FriendInput.Email" class="form-label"></label>
+            <input asp-for="FriendInput.Email" class="form-control" />
+            <span asp-validation-for="FriendInput.Email" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="FriendInput.Birthday" class="form-label"></label>
+            <input asp-for="FriendInput.Birthday" type="date" class="form-control" />
+        </div>
+    </div>
+</div>

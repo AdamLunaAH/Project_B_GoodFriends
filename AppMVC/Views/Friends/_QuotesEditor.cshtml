@@ -1,0 +1,33 @@
+@model AppMVC.Models.FriendEditViewModel
+
+<div class="card mb-3">
+    <div class="card-header">
+        Quotes
+    </div>
+
+    <div class="card-body">
+
+        @foreach (var quote in Model.FriendInput.Quotes)
+        {
+            if (quote.StatusIM == StatusIM.Deleted)
+                continue;
+
+            <div class="input-group mb-2">
+                <input class="form-control" name="FriendInput.Quotes[@quote.QuoteId].Text" value="@quote.QuoteText" />
+
+                <button class="btn btn-danger"
+                    formaction="@Url.Action("DeleteQuote", "Friends", new { quoteId = quote.QuoteId })" formmethod="post">
+                    Delete
+                </button>
+            </div>
+        }
+
+        <div class="input-group mt-3">
+            <input asp-for="FriendInput.NewQuote.Text" class="form-control" placeholder="New quote" />
+
+            <button class="btn btn-success" formaction="@Url.Action("AddQuote", "Friends")" formmethod="post">
+                Add
+            </button>
+        </div>
+    </div>
+</div>

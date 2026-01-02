@@ -1,0 +1,45 @@
+@model AppMVC.Models.FriendEditViewModel
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between">
+        <span>Address</span>
+
+        @if (Model.FriendInput.Address == null ||
+                Model.FriendInput.Address.StatusIM == StatusIM.Deleted)
+        {
+            <button formaction="@Url.Action("AddAddress", "Friends")" formmethod="post" class="btn btn-sm btn-success">
+                Add address
+            </button>
+        }
+    </div>
+
+    @if (Model.FriendInput.Address != null &&
+        Model.FriendInput.Address.StatusIM != StatusIM.Deleted)
+    {
+        <div class="card-body row g-3">
+
+            <input type="hidden" asp-for="FriendInput.Address.AddressId" />
+
+            <div class="col-md-6">
+                <label asp-for="FriendInput.Address.StreetAddress" class="form-label"></label>
+                <input asp-for="FriendInput.Address.StreetAddress" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="FriendInput.Address.ZipCode" class="form-label"></label>
+                <input asp-for="FriendInput.Address.ZipCode" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="FriendInput.Address.City" class="form-label"></label>
+                <input asp-for="FriendInput.Address.City" class="form-control" />
+            </div>
+
+            <div class="col-12 text-end">
+                <button formaction="@Url.Action("DeleteAddress", "Friends")" formmethod="post" class="btn btn-danger btn-sm">
+                    Remove address
+                </button>
+            </div>
+        </div>
+    }
+</div>
