@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
-using AppMVC.ViewModels;
+using Services;
+using AppMVC.Models;
 
 namespace AppMVC.Controllers
 {
@@ -18,21 +19,37 @@ namespace AppMVC.Controllers
         }
 
         // GET: /Friends
-        public async Task<IActionResult> Index(
-            bool useSeeds = true,
-            string? searchFilter = null,
-            int thisPageNr = 0)
+        [HttpGet]
+        [Route("/Friends")]
+        // [Route("/{search?}")]
+        public async Task<IActionResult> Index(bool useSeeds = true, string searchFilter = null, int thisPageNr = 0)
         {
-            var vm = new FriendsListViewModel
-            {
-                UseSeeds = useSeeds,
-                SearchFilter = searchFilter,
-                ThisPageNr = thisPageNr
-            };
+            var vm = new FriendsListViewModel() { UseSeeds = useSeeds, SearchFilter = searchFilter, ThisPageNr = thisPageNr };
 
             await LoadFriends(vm);
             return View(vm);
         }
+
+        [HttpGet]
+        [Route("/Friends/Details/{id:guid}")]
+        // [Route("/{search?}")]
+        public async Task<IActionResult> Details(Guid id)
+        {
+            var result = await _service.ReadFriendAsync(id, false);
+
+            if (result?.Item == null)
+                return NotFound();
+
+            var vm = new FriendDetailsViewModel
+            {
+                Id = id,
+                Friend = new FriendVM(result.Item)
+            };
+
+            return View(vm);
+        }
+
+
 
         // POST: /Friends/Delete
         [HttpPost]
@@ -40,7 +57,7 @@ namespace AppMVC.Controllers
         public async Task<IActionResult> Delete(
             Guid friendId,
             bool useSeeds,
-            string? searchFilter,
+            string searchFilter,
             int thisPageNr)
         {
             await _service.DeleteFriendAsync(friendId);
@@ -53,7 +70,7 @@ namespace AppMVC.Controllers
             });
         }
 
-        private async Task LoadFriends(FriendsListViewModel vm)
+        public async Task LoadFriends(FriendsListViewModel vm)
         {
             var resp = await _service.ReadFriendsAsync(
                 vm.UseSeeds,
