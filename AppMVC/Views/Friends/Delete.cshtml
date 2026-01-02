@@ -1,0 +1,17 @@
+@model FriendDetailsViewModel
+
+<h3 class="text-danger">Confirm deletion</h3>
+
+<p>
+    Are you sure you want to delete:
+    <strong>@Model.Friend.FirstName @Model.Friend.LastName</strong>?
+</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

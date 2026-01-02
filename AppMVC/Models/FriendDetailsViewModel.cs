@@ -7,38 +7,16 @@ using Services.Interfaces;
 
 namespace AppMVC.Models
 {
-    public class FriendDetailsViewModel : PageModel
+    public class FriendDetailsViewModel
     {
-        //Just like for WebApi
-        // readonly IFriendsService _service = null;
-        // readonly ILogger<FriendDetailsViewModel> _logger = null;
 
-        // [BindProperty(SupportsGet = true)]
         public Guid Id { get; set; }
 
         public FriendVM Friend { get; set; }
 
-        // public async Task<IActionResult> OnGet()
-        // {
-        //     var result = await _service.ReadFriendAsync(Id, false);
 
-        //     if (result?.Item == null)
-        //         return NotFound();
-
-        //     Friend = new FriendVM(result.Item);
-        //     return Page();
-        // }
-
-
-        //Inject services just like in WebApi
-        public FriendDetailsViewModel(
-            // IFriendsService service
-        // , ILogger<FriendDetailsViewModel> logger
-        )
-        {
-            // _service = service;
-            // _logger = logger;
-        }
+        public FriendDetailsViewModel()
+        { }
     }
 
     public sealed class FriendVM

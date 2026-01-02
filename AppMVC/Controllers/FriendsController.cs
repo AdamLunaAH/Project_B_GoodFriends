@@ -7,14 +7,23 @@ namespace AppMVC.Controllers
 {
     public class FriendsController : Controller
     {
-        private readonly IFriendsService _service;
+        private readonly IFriendsService _frService;
+        private readonly IAddressesService _addService;
+        private readonly IPetsService _petService;
+        private readonly IQuotesService _quoteService;
         private readonly ILogger<FriendsController> _logger;
 
         public FriendsController(
-            IFriendsService service,
+            IFriendsService frService,
+            IAddressesService addService,
+            IPetsService petService,
+            IQuotesService quoteService,
             ILogger<FriendsController> logger)
         {
-            _service = service;
+            _frService = frService;
+            _addService = addService;
+            _petService = petService;
+            _quoteService = quoteService;
             _logger = logger;
         }
 
@@ -22,9 +31,18 @@ namespace AppMVC.Controllers
         [HttpGet]
         [Route("/Friends")]
         // [Route("/{search?}")]
-        public async Task<IActionResult> Index(bool useSeeds = true, string searchFilter = null, int thisPageNr = 0)
+        public async Task<IActionResult> Index(
+            FriendsQuery query
+
+        )
         {
-            var vm = new FriendsListViewModel() { UseSeeds = useSeeds, SearchFilter = searchFilter, ThisPageNr = thisPageNr };
+            var vm = new FriendsListViewModel()
+            {
+                UseSeeds = query.UseSeeds,
+                SearchFilter = query.SearchFilter,
+                ThisPageNr = query.ThisPageNr
+            };
+
 
             await LoadFriends(vm);
             return View(vm);
@@ -35,7 +53,7 @@ namespace AppMVC.Controllers
         // [Route("/{search?}")]
         public async Task<IActionResult> Details(Guid id)
         {
-            var result = await _service.ReadFriendAsync(id, false);
+            var result = await _frService.ReadFriendAsync(id, false);
 
             if (result?.Item == null)
                 return NotFound();
@@ -49,30 +67,89 @@ namespace AppMVC.Controllers
             return View(vm);
         }
 
-
-
-        // POST: /Friends/Delete
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(
-            Guid friendId,
-            bool useSeeds,
-            string searchFilter,
-            int thisPageNr)
+            Guid friendId, FriendsQuery query)
         {
-            await _service.DeleteFriendAsync(friendId);
+            if (friendId == Guid.Empty)
+                return RedirectToAction(nameof(Index));
+
+            await _frService.DeleteFriendAsync(friendId);
 
             return RedirectToAction(nameof(Index), new
             {
-                useSeeds,
-                searchFilter,
-                thisPageNr
+                useSeeds = query.UseSeeds,
+                searchFilter = query.SearchFilter,
+                thisPageNr = query.ThisPageNr
             });
         }
 
+
+
+        // [HttpPost]
+        // [ValidateAntiForgeryToken]
+        // public async Task<IActionResult> Delete(Guid friendId, bool useSeeds, string searchFilter, int thisPageNr)
+        // {
+        //     if (friendId == Guid.Empty)
+        //     {
+        //         ModelState.AddModelError("", "Invalid friend id.");
+        //         return RedirectToAction(nameof(Index));
+        //     }
+
+        //     await _service.DeleteFriendAsync(friendId);
+
+        //     return RedirectToAction(nameof(Index), new
+        //     {
+        //         UseSeeds = useSeeds,
+        //         SearchFilter = searchFilter,
+        //         ThisPageNr = thisPageNr
+        //     });
+
+        // }
+
+
+        // // POST: /Friends/Delete
+        // [HttpPost]
+        // [ValidateAntiForgeryToken]
+        // public async Task<IActionResult> Delete( Guid friendId, bool useSeeds, string searchFilter, int thisPageNr)
+        // {
+        //     await _service.DeleteFriendAsync(friendId);
+        //     return RedirectToAction(nameof(Index), new { useSeeds, searchFilter, thisPageNr });
+        // }
+
+        // // POST: /Friends/Delete
+        // [HttpGet]
+        // public async Task<IActionResult> Delete(Guid id)
+        // {
+        //     var result = await _service.ReadFriendAsync(id, false);
+
+        //     if (result?.Item == null)
+        //         return NotFound();
+
+        //     return View(new FriendDetailsViewModel
+        //     {
+        //         Id = id,
+        //         Friend = new FriendVM(result.Item)
+        //     });
+        // }
+
+        // [HttpPost]
+        // [ValidateAntiForgeryToken]
+        // public async Task<IActionResult> DeleteConfirmed(
+        //     Guid id,
+        //     bool useSeeds,
+        //     string searchFilter,
+        //     int thisPageNr)
+        // {
+        //     await _service.DeleteFriendAsync(id);
+
+        //     return RedirectToAction("Index");
+        // }
+
         public async Task LoadFriends(FriendsListViewModel vm)
         {
-            var resp = await _service.ReadFriendsAsync(
+            var resp = await _frService.ReadFriendsAsync(
                 vm.UseSeeds,
                 false,
                 vm.SearchFilter,

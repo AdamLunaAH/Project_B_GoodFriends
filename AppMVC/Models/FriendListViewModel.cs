@@ -128,5 +128,13 @@ namespace AppMVC.Models
             // _service = service;
             // _logger = logger;
         }
+
+
     }
+        public class FriendsQuery
+        {
+            public bool UseSeeds { get; set; } = true;
+            public string SearchFilter { get; set; }
+            public int ThisPageNr { get; set; }
+        }
 }
