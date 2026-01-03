@@ -1,0 +1,121 @@
+@model AppMVC.Models.FriendDetailsViewModel
+@{
+    ViewData["Title"] = "View friend";
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!-- Page view-friend -->
+<div class="container px-4 py-4" id="view-friend">
+    <h2 class="pb-2 border-bottom">
+        View details of a friend
+        <a asp-controller="Friends" asp-action="Edit"
+            asp-route-id="@Model.Friend.FriendId">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#edit" />
+            </svg>
+        </a>
+    </h2>
+    <form class="needs-validation" novalidate>
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="firstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="firstName" value="@Model.Friend.FirstName" readonly>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="lastName" class="form-label">Last name</label>
+                        <input type="text" class="form-control" id="lastName" value="@Model.Friend.LastName" readonly>
+                    </div>
+
+                    <div class="col-sm-6">
+                        label for="email" class="form-label">E-mail</label>
+                        <input type="text" class="form-control" id="email" value="@Model.Friend.Email" readonly>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="birthday" class="form-label">Birthday</label>
+                        <input type="text" class="form-control" id="birthday" value="@Model.Friend.Birthday" readonly>
+                    </div>
+                </div>
+                <div class="row g-1">
+                    <h3 class="pb-2">Pets</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-4 themed-grid-head-col">Name</div>
+                        <div class="col-md-4 themed-grid-head-col">Kind</div>
+                        <div class="col-md-4 themed-grid-head-col">Mood</div>
+
+                    </div>
+                    @if (Model.Friend.Pets.Any())
+                    {
+                        @foreach (var item in Model.Friend.Pets)
+                        {
+                            <div class="row mb-2 text-center">
+                                <div class="col-md-4 themed-grid-col">@item.Name</div>
+                                <div class="col-md-4 themed-grid-col">@item.Kind</div>
+                                <div class="col-md-4 themed-grid-col">@item.Mood</div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-muted">Friend has no pets.</div>
+                    }
+                </div>
+
+                <div class="row g-1">
+                    <h3 class="pb-2">Quotes</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-10 themed-grid-head-col">Quote</div>
+                        <div class="col-md-2 themed-grid-head-col">Author</div>
+                    </div>
+
+                    @if (Model.Friend.Quotes.Any())
+                    {
+                        @foreach (var item in Model.Friend.Quotes)
+                        {
+                            <div class="row mb-2 text-center">
+                                <div class="col-md-10 themed-grid-col">@item.QuoteText</div>
+                                <div class="col-md-2 themed-grid-col">@item.Author</div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-muted">Friend has no quotes.</div>
+                    }
+                </div>
+
+
+                <div class="row g-1">
+                    <h3 class="pb-2">Address</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-4 themed-grid-head-col">Street Address</div>
+                        <div class="col-md-2 themed-grid-head-col">Zip Code</div>
+                        <div class="col-md-3 themed-grid-head-col">City</div>
+                        <div class="col-md-3 themed-grid-head-col">Country</div>
+                    </div>
+                    @if (Model.Friend.Address != null)
+                    {
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-4 themed-grid-col">@Model.Friend.Address.StreetAddress</div>
+                            <div class="col-md-2 themed-grid-col">@Model.Friend.Address.ZipCode</div>
+                            <div class="col-md-3 themed-grid-col">@Model.Friend.Address.City</div>
+                            <div class="col-md-3 themed-grid-col">@Model.Friend.Address.Country</div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-muted">Friend has no address.</div>
+                    }
+
+                </div>
+
+            </div>
+        </div>
+    </form>
+</div>

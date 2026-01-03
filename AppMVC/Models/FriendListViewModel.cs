@@ -34,28 +34,6 @@ namespace AppMVC.Models
         public int EndPage { get; set; }
         public int MaxVisiblePages { get; } = 10;
 
-
-        //ModelBinding for the form
-
-        //will execute on a Get request
-        // public async Task<IActionResult> OnGet()
-        // {
-        //     var resp = await _service.ReadFriendsAsync(
-        //         UseSeeds,
-        //         false,
-        //         SearchFilter,
-        //         ThisPageNr,
-        //         PageSize);
-
-        //     Friends = resp.PageItems;
-        //     NrOfFriends = resp.DbItemsCount;
-
-        //     UpdatePagination(resp.DbItemsCount);
-
-        //     return Page();
-        // }
-
-
         public void UpdatePagination(int nrOfItems)
         {
             NrOfPages = (int)Math.Ceiling((double)nrOfItems / PageSize);
@@ -90,51 +68,20 @@ namespace AppMVC.Models
         }
 
 
-        // public async Task<IActionResult> OnPostSearch()
-        // {
-        //     //Use the Service
-        //     var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-        //     Friends = resp.PageItems;
-        //     NrOfFriends = resp.DbItemsCount;
-
-        //     //Pagination
-        //     UpdatePagination(resp.DbItemsCount);
-
-        //     //Page is rendered as the postback is part of the form tag
-        //     return Page();
-        // }
-
-        // public async Task<IActionResult> OnPostDeleteFriend(Guid friendId)
-        // {
-        //     await _service.DeleteFriendAsync(friendId);
-
-        //     //Use the Service
-        //     var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-        //     Friends = resp.PageItems;
-        //     NrOfFriends = resp.DbItemsCount;
-
-        //     //Pagination
-        //     UpdatePagination(resp.DbItemsCount);
-
-        //     return Page();
-        // }
-
         //Inject services just like in WebApi
         public FriendsListViewModel(
-        // IFriendsService service
-        // , ILogger<FriendsListViewModel> logger
+
         )
         {
-            // _service = service;
-            // _logger = logger;
+
         }
 
 
     }
-        public class FriendsQuery
-        {
-            public bool UseSeeds { get; set; } = true;
-            public string SearchFilter { get; set; }
-            public int ThisPageNr { get; set; }
-        }
+    public class FriendsQuery
+    {
+        public bool UseSeeds { get; set; } = true;
+        public string SearchFilter { get; set; }
+        public int ThisPageNr { get; set; }
+    }
 }
