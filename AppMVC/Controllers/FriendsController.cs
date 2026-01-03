@@ -1,319 +1,222 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Models.DTO;
+using Models.Interfaces;
+using AppMVC.Models; // FriendIM, FriendEditViewModel
+using AppMVC.SeidoHelpers; // ModelValidationResult, SeidoExtension
 using Services.Interfaces;
-using AppMVC.Models;
+using System;
+using System.Linq;
 
 namespace AppMVC.Controllers
 {
     public class FriendsController : Controller
     {
-        private readonly IFriendsService _frService;
-        private readonly IAddressesService _addService;
+        private readonly IFriendsService _friendService;
         private readonly IPetsService _petService;
         private readonly IQuotesService _quoteService;
-        private readonly ILogger<FriendsController> _logger;
+        private readonly IAddressesService _addressService;
 
         public FriendsController(
-            IFriendsService frService,
-            IAddressesService addService,
+            IFriendsService friendService,
             IPetsService petService,
             IQuotesService quoteService,
-            ILogger<FriendsController> logger)
+            IAddressesService addressService)
         {
-            _frService = frService;
-            _addService = addService;
+            _friendService = friendService;
             _petService = petService;
             _quoteService = quoteService;
-            _logger = logger;
+            _addressService = addressService;
         }
 
-        // -------------------------
-        // LIST
-        // -------------------------
+        // ====================== EDIT FRIEND ======================
         [HttpGet]
-        [Route("/Friends")]
-        public async Task<IActionResult> Index(FriendsQuery query)
+        public IActionResult Edit(Guid id)
         {
-            var vm = new FriendsListViewModel
+            var friend = _friendService.GetFriendById(id);
+            if (friend == null) return NotFound();
+
+            var vm = new FriendEditViewModel
             {
-                UseSeeds = query.UseSeeds,
-                SearchFilter = query.SearchFilter,
-                ThisPageNr = query.ThisPageNr
+                PageHeader = $"Edit Friend: {friend.FirstName} {friend.LastName}",
+                FriendInput = new FriendIM(friend)
             };
-
-            await LoadFriends(vm);
-            return View(vm);
-        }
-
-        // -------------------------
-        // DETAILS
-        // -------------------------
-        [HttpGet]
-        [Route("/Friends/Details/{id:guid}")]
-        public async Task<IActionResult> Details(Guid id)
-        {
-            var result = await _frService.ReadFriendAsync(id, false);
-
-            if (result?.Item == null)
-                return NotFound();
-
-            return View(new FriendDetailsViewModel
-            {
-                Id = id,
-                Friend = new FriendVM(result.Item)
-            });
-        }
-
-        // -------------------------
-        // EDIT / CREATE (GET)
-        // -------------------------
-        [HttpGet]
-        [Route("/Friends/Edit/{id?}")]
-        public async Task<IActionResult> Edit(Guid? id)
-        {
-            var vm = new FriendEditViewModel();
-
-            if (id.HasValue)
-            {
-                var result = await _frService.ReadFriendAsync(id.Value, false);
-                if (result?.Item == null)
-                    return NotFound();
-
-                vm.Id = id;
-                vm.FriendInput = new FriendIM(result.Item);
-                vm.PageHeader = "Edit friend";
-            }
-            else
-            {
-                vm.FriendInput = new FriendIM();
-                vm.PageHeader = "Create new friend";
-            }
 
             return View(vm);
         }
 
-        // -------------------------
-        // SAVE (CREATE / UPDATE)
-        // -------------------------
+        // ====================== SAVE FRIEND ======================
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Save(FriendEditViewModel model)
+        public IActionResult Save(FriendIM friendInput)
         {
-            string[] keys =
-            {
-                "FriendInput.FirstName",
-                "FriendInput.LastName",
-                "FriendInput.Email",
-                "FriendInput.Birthday"
-            };
+            friendInput.EnsureValidity();
 
-            if (!ModelState.IsValidPartially(out var validation, keys))
+            if (!ModelState.IsValid)
             {
-                model.ValidationResult = validation;
-                return View("Edit", model);
+                ModelValidationResult validationResult;
+                ModelState.IsValidPartially(out validationResult);
+
+                var vm = new FriendEditViewModel
+                {
+                    PageHeader = friendInput.FriendId == Guid.Empty ? "Add Friend" : "Edit Friend",
+                    FriendInput = friendInput,
+                    ValidationResult = validationResult
+                };
+                return View("Edit", vm);
             }
 
-            // ---------- CREATE ----------
-            if (model.IsNew)
+            if (friendInput.FriendId == Guid.Empty || friendInput.FriendId == null)
             {
-                var created = await _frService.CreateFriendAsync(
-                    model.FriendInput.ToCreateDto());
-
-                model.FriendInput.FriendId = created.Item.FriendId;
+                _friendService.AddFriend(friendInput.ToDTO());
             }
             else
             {
-                await _frService.UpdateFriendAsync(
-                    model.FriendInput.ToUpdateDto());
+                _friendService.UpdateFriend(friendInput.ToDTO());
             }
 
-            // ---------- CHILD ENTITIES ----------
-            await SavePets(model);
-            await SaveQuotes(model);
-            await SaveAddress(model);
-
-            return RedirectToAction(nameof(Details),
-                new { id = model.FriendInput.FriendId });
+            return RedirectToAction("Index");
         }
 
-        // -------------------------
-        // PETS
-        // -------------------------
-        [HttpPost]
-        public IActionResult AddPet(FriendEditViewModel model)
-        {
-            string[] keys =
-            {
-                "FriendInput.NewPet.Name",
-                "FriendInput.NewPet.Kind",
-                "FriendInput.NewPet.Mood"
-            };
-
-            if (!ModelState.IsValidPartially(out var validation, keys))
-            {
-                model.ValidationResult = validation;
-                return View("Edit", model);
-            }
-
-            model.FriendInput.NewPet.StatusIM = StatusIM.Inserted;
-            model.FriendInput.NewPet.PetId = Guid.NewGuid();
-
-            model.FriendInput.Pets.Add(new PetIM(model.FriendInput.NewPet));
-            model.FriendInput.NewPet = new PetIM();
-
-            return View("Edit", model);
-        }
-
-        [HttpPost]
-        public IActionResult DeletePet(Guid petId, FriendEditViewModel model)
-        {
-            var pet = model.FriendInput.Pets.FirstOrDefault(p => p.PetId == petId);
-            if (pet != null)
-                pet.StatusIM = StatusIM.Deleted;
-
-            return View("Edit", model);
-        }
-
-        // -------------------------
-        // QUOTES
-        // -------------------------
-        [HttpPost]
-        public IActionResult AddQuote(FriendEditViewModel model)
-        {
-            string[] keys = { "FriendInput.NewQuote.Text" };
-
-            if (!ModelState.IsValidPartially(out var validation, keys))
-            {
-                model.ValidationResult = validation;
-                return View("Edit", model);
-            }
-
-            model.FriendInput.NewQuote.StatusIM = StatusIM.Inserted;
-            model.FriendInput.NewQuote.QuoteId = Guid.NewGuid();
-
-            model.FriendInput.Quotes.Add(new QuoteIM(model.FriendInput.NewQuote));
-            model.FriendInput.NewQuote = new QuoteIM();
-
-            return View("Edit", model);
-        }
-
-        [HttpPost]
-        public IActionResult DeleteQuote(Guid quoteId, FriendEditViewModel model)
-        {
-            var quote = model.FriendInput.Quotes.FirstOrDefault(q => q.QuoteId == quoteId);
-            if (quote != null)
-                quote.StatusIM = StatusIM.Deleted;
-
-            return View("Edit", model);
-        }
-
-        // -------------------------
-        // ADDRESS
-        // -------------------------
-        [HttpPost]
-        public IActionResult AddAddress(FriendEditViewModel model)
-        {
-            model.FriendInput.Address.StatusIM = StatusIM.Inserted;
-            return View("Edit", model);
-        }
-
-        [HttpPost]
-        public IActionResult DeleteAddress(FriendEditViewModel model)
-        {
-            if (model.FriendInput.Address != null)
-                model.FriendInput.Address.StatusIM = StatusIM.Deleted;
-
-            return View("Edit", model);
-        }
-
-        // -------------------------
-        // DELETE FRIEND
-        // -------------------------
+        // ====================== ADD PET ======================
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(Guid friendId, FriendsQuery query)
+        public IActionResult AddPet(FriendIM friendInput)
         {
-            if (friendId == Guid.Empty)
-                return RedirectToAction(nameof(Index));
+            if (friendInput.NewPet == null) return RedirectToAction("Edit", new { id = friendInput.FriendId });
 
-            await _frService.DeleteFriendAsync(friendId);
+            friendInput.NewPet.EnsureValidity();
 
-            return RedirectToAction(nameof(Index), new
+            if (!ModelState.IsValid)
             {
-                useSeeds = query.UseSeeds,
-                searchFilter = query.SearchFilter,
-                thisPageNr = query.ThisPageNr
-            });
-        }
+                ModelValidationResult validationResult;
+                ModelState.IsValidPartially(out validationResult);
 
-        // =============================
-        // HELPERS
-        // =============================
-        private async Task SavePets(FriendEditViewModel model)
-        {
-            foreach (var pet in model.FriendInput.Pets)
-            {
-                if (pet.StatusIM == StatusIM.Inserted)
-                    await _petService.CreatePetAsync(
-                        pet.CreateCUdto(model.FriendInput.FriendId));
-
-                else if (pet.StatusIM == StatusIM.Updated)
-                    await _petService.UpdatePetAsync(
-                        pet.CreateCUdto(model.FriendInput.FriendId));
-
-                else if (pet.StatusIM == StatusIM.Deleted)
-                    await _petService.DeletePetAsync(pet.PetId);
+                var vm = new FriendEditViewModel
+                {
+                    PageHeader = "Edit Friend",
+                    FriendInput = friendInput,
+                    ValidationResult = validationResult
+                };
+                return View("Edit", vm);
             }
+
+            friendInput.NewPet.FriendId = friendInput.FriendId ?? Guid.Empty;
+            _petService.AddPet(friendInput.NewPet.ToDTO());
+
+            return RedirectToAction("Edit", new { id = friendInput.FriendId });
         }
 
-        private async Task SaveQuotes(FriendEditViewModel model)
+        // ====================== DELETE PET ======================
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeletePet(Guid petId, Guid friendId)
         {
-            foreach (var quote in model.FriendInput.Quotes)
+            _petService.DeletePet(petId);
+            return RedirectToAction("Edit", new { id = friendId });
+        }
+
+        // ====================== ADD QUOTE ======================
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult AddQuote(FriendIM friendInput)
+        {
+            if (friendInput.NewQuote == null) return RedirectToAction("Edit", new { id = friendInput.FriendId });
+
+            friendInput.NewQuote.FriendsId = new List<Guid> { friendInput.FriendId ?? Guid.Empty };
+            friendInput.NewQuote.EnsureValidity();
+
+            if (!ModelState.IsValid)
             {
-                if (quote.StatusIM == StatusIM.Inserted)
-                    await _quoteService.CreateQuoteAsync(
-                        quote.CreateCUdto(model.FriendInput.FriendId));
+                ModelValidationResult validationResult;
+                ModelState.IsValidPartially(out validationResult);
 
-                else if (quote.StatusIM == StatusIM.Updated)
-                    await _quoteService.UpdateQuoteAsync(
-                        quote.CreateCUdto(model.FriendInput.FriendId));
-
-                else if (quote.StatusIM == StatusIM.Deleted)
-                    await _quoteService.DeleteQuoteAsync(quote.QuoteId);
+                var vm = new FriendEditViewModel
+                {
+                    PageHeader = "Edit Friend",
+                    FriendInput = friendInput,
+                    ValidationResult = validationResult
+                };
+                return View("Edit", vm);
             }
+
+            _quoteService.AddQuote(friendInput.NewQuote.ToDTO());
+            return RedirectToAction("Edit", new { id = friendInput.FriendId });
         }
 
-        private async Task SaveAddress(FriendEditViewModel model)
+        // ====================== DELETE QUOTE ======================
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteQuote(Guid quoteId, Guid friendId)
         {
-            var addr = model.FriendInput.Address;
-            if (addr == null) return;
-
-            if (addr.StatusIM == StatusIM.Inserted)
-                await _addService.CreateAddressAsync(
-                    addr.CreateCUdto(model.FriendInput.FriendId));
-
-            else if (addr.StatusIM == StatusIM.Updated)
-                await _addService.UpdateAddressAsync(
-                    addr.CreateCUdto(model.FriendInput.FriendId));
-
-            else if (addr.StatusIM == StatusIM.Deleted)
-                await _addService.DeleteAddressAsync(addr.AddressId);
+            _quoteService.DeleteQuote(quoteId);
+            return RedirectToAction("Edit", new { id = friendId });
         }
 
-        // -------------------------
-        // LOAD LIST
-        // -------------------------
-        private async Task LoadFriends(FriendsListViewModel vm)
+        // ====================== ADD ADDRESS ======================
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult AddAddress(FriendIM friendInput)
         {
-            var resp = await _frService.ReadFriendsAsync(
-                vm.UseSeeds,
-                false,
-                vm.SearchFilter,
-                vm.ThisPageNr,
-                vm.PageSize);
+            if (friendInput.NewAddress == null) return RedirectToAction("Edit", new { id = friendInput.FriendId });
 
-            vm.Friends = resp.PageItems;
-            vm.NrOfFriends = resp.DbItemsCount;
-            vm.UpdatePagination(resp.DbItemsCount);
+            friendInput.NewAddress.FriendsId = new List<Guid> { friendInput.FriendId ?? Guid.Empty };
+            friendInput.NewAddress.EnsureValidity();
+
+            if (!ModelState.IsValid)
+            {
+                ModelValidationResult validationResult;
+                ModelState.IsValidPartially(out validationResult);
+
+                var vm = new FriendEditViewModel
+                {
+                    PageHeader = "Edit Friend",
+                    FriendInput = friendInput,
+                    ValidationResult = validationResult
+                };
+                return View("Edit", vm);
+            }
+
+            _addressService.AddAddress(friendInput.NewAddress.ToDTO());
+            return RedirectToAction("Edit", new { id = friendInput.FriendId });
+        }
+
+        // ====================== EDIT ADDRESS ======================
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EditAddress(FriendIM friendInput)
+        {
+            if (friendInput.Address == null) return RedirectToAction("Edit", new { id = friendInput.FriendId });
+
+            friendInput.Address.EnsureValidity();
+
+            if (!ModelState.IsValid)
+            {
+                ModelValidationResult validationResult;
+                ModelState.IsValidPartially(out validationResult);
+
+                var vm = new FriendEditViewModel
+                {
+                    PageHeader = "Edit Friend",
+                    FriendInput = friendInput,
+                    ValidationResult = validationResult
+                };
+                return View("Edit", vm);
+            }
+
+            _addressService.UpdateAddress(friendInput.Address.ToDTO());
+            return RedirectToAction("Edit", new { id = friendInput.FriendId });
+        }
+
+        // ====================== DELETE ADDRESS ======================
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteAddress(FriendIM friendInput)
+        {
+            if (friendInput.Address == null) return RedirectToAction("Edit", new { id = friendInput.FriendId });
+
+            _addressService.DeleteAddress(friendInput.Address.AddressId);
+            return RedirectToAction("Edit", new { id = friendInput.FriendId });
         }
     }
 }

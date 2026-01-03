@@ -13,7 +13,7 @@
                 continue;
 
             <div class="input-group mb-2">
-                <input class="form-control" name="FriendInput.Quotes[@quote.QuoteId].Text" value="@quote.QuoteText" />
+                <input class="form-control" name="FriendInput.Quotes[@quote.QuoteId].QuoteText" value="@quote.QuoteText" />
 
                 <button class="btn btn-danger"
                     formaction="@Url.Action("DeleteQuote", "Friends", new { quoteId = quote.QuoteId })" formmethod="post">
@@ -23,7 +23,7 @@
         }
 
         <div class="input-group mt-3">
-            <input asp-for="FriendInput.NewQuote.Text" class="form-control" placeholder="New quote" />
+            <input asp-for="FriendInput.NewQuote.QuoteText" class="form-control" placeholder="New quote" />
 
             <button class="btn btn-success" formaction="@Url.Action("AddQuote", "Friends")" formmethod="post">
                 Add
