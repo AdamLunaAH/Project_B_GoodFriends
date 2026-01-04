@@ -93,6 +93,18 @@
                         Friends List
                     </a>
                 </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Data Lists
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="nav-item"><a asp-page="/Friends/FriendsList" class="nav-link">Friends List</a></li>
+                        <li class="nav-item"><a asp-page="/Friends/FriendsList" class="nav-link">Nr of Friends in Country List</a></li>
+                        <li class="nav-item"><a asp-page="/Friends/FriendsList" class="nav-link">Friends in Specific Country</a></li>
+                        <li class="nav-item"><a asp-page="/Friends/FriendsList" class="nav-link">Friends in Country/City List</a></li>
+                    </ul>
+                </li>
 
                 <li class="nav-item">
                     <a asp-page="/Members/SelectDataSource" class="nav-link">
