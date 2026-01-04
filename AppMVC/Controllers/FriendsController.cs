@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Models.DTO;
 using Models.Interfaces;
 using AppMVC.Models; // FriendIM, FriendEditViewModel
-using AppMVC.SeidoHelpers; // ModelValidationResult, SeidoExtension
+using AppMVC.SeidoHelpers; // ValidationResult, SeidoExtension
 using Services.Interfaces;
 using System;
 using System.Linq;
