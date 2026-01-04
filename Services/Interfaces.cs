@@ -12,6 +12,10 @@ public interface IAdminService
 
 public interface IFriendsService
 {
+    Task<ResponsePageDto<IFriend>> ReadFriendsWithCountryCityAsync(
+        bool seeded, bool flat, string filter, string countryFilter, string cityFilter, FriendSortOrder sortOrder, int pageNumber, int pageSize);
+    Task<ResponsePageDto<IFriend>> ReadFriendsPetsWithCountryCityAsync(
+bool seeded, bool flat, string filter, string countryFilter, string cityFilter, FriendSortOrder sortOrder, int pageNumber, int pageSize);
     public Task<ResponsePageDto<IFriend>> ReadFriendsAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize);
     public Task<ResponseItemDto<IFriend>> ReadFriendAsync(Guid id, bool flat);
     public Task<ResponseItemDto<IFriend>> DeleteFriendAsync(Guid id);
@@ -21,6 +25,7 @@ public interface IFriendsService
 
 public interface IAddressesService
 {
+    public Task<ResponsePageDto<FriendsByCountryDto>> ReadNrFriendsByCountryAsync(bool seeded, string filter);
     public Task<ResponsePageDto<IAddress>> ReadAddressesAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize);
     public Task<ResponseItemDto<IAddress>> ReadAddressAsync(Guid id, bool flat);
     public Task<ResponseItemDto<IAddress>> DeleteAddressAsync(Guid id);

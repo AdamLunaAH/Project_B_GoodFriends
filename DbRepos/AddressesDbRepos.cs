@@ -20,6 +20,59 @@ public class AddressesDbRepos
         _dbContext = context;
     }
 
+    public async Task<ResponsePageDto<FriendsByCountryDto>> ReadNrFriendsByCountryAsync(
+        bool seeded,
+        string filter)
+    {
+        filter ??= "";
+
+        // Friends WITH address
+        var withAddressQuery =
+            _dbContext.Friends
+                .AsNoTracking()
+                .Where(f =>
+                    f.Seeded == seeded &&
+                    f.AddressDbM != null &&
+                    f.AddressDbM.Country.ToLower().Contains(filter))
+                .GroupBy(f => f.AddressDbM.Country)
+                .Select(g => new FriendsByCountryDto
+                {
+                    Country = g.Key,
+                    FriendsCount = g.Count()
+                });
+
+        // Friends WITHOUT address
+        var withoutAddressQuery =
+            _dbContext.Friends
+                .AsNoTracking()
+                .Where(f =>
+                    f.Seeded == seeded &&
+                    f.AddressDbM == null &&
+                    "No Address".ToLower().Contains(filter))
+                .GroupBy(f => "No Address")
+                .Select(g => new FriendsByCountryDto
+                {
+                    Country = g.Key,
+                    FriendsCount = g.Count()
+                });
+
+        // Combine both
+        var resultQuery = withAddressQuery
+            .Concat(withoutAddressQuery);
+
+        var items = await resultQuery.ToListAsync();
+
+        return new ResponsePageDto<FriendsByCountryDto>
+        {
+#if DEBUG
+            ConnectionString = _dbContext.dbConnection,
+#endif
+            DbItemsCount = items.Count,
+            PageItems = items
+        };
+    }
+
+
     public async Task<ResponseItemDto<IAddress>> ReadAddressAsync(Guid id, bool flat)
     {
         IAddress item;

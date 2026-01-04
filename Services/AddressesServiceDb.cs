@@ -23,6 +23,7 @@ public class AddressesServiceDb : IAddressesService
     }
 
     //Simple 1:1 calls in this case, but as Services expands, this will no longer need to be the case
+    public Task<ResponsePageDto<FriendsByCountryDto>> ReadNrFriendsByCountryAsync(bool seeded, string filter) => _repo.ReadNrFriendsByCountryAsync(seeded, filter);
     public Task<ResponsePageDto<IAddress>> ReadAddressesAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize) => _repo.ReadAddressesAsync(seeded, flat, filter, pageNumber, pageSize);
     public Task<ResponseItemDto<IAddress>> ReadAddressAsync(Guid id, bool flat) => _repo.ReadAddressAsync(id, flat);
     public Task<ResponseItemDto<IAddress>> DeleteAddressAsync(Guid id) => _repo.DeleteAddressAsync(id);

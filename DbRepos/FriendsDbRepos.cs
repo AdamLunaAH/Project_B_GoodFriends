@@ -20,6 +20,194 @@ public class FriendsDbRepos
         _dbContext = context;
     }
 
+    public async Task<ResponsePageDto<IFriend>> ReadFriendsWithCountryCityAsync(
+    bool seeded,
+    bool flat,
+    string filter,
+    string countryFilter,
+    string cityFilter,
+    FriendSortOrder sortOrder,
+    int pageNumber,
+    int pageSize)
+    {
+        filter = filter?.ToLower();
+        countryFilter = countryFilter?.ToLower();
+        cityFilter = cityFilter?.ToLower();
+
+        IQueryable<FriendDbM> query = _dbContext.Friends.AsNoTracking();
+
+        if (!flat)
+        {
+            query = query
+                .Include(f => f.AddressDbM)
+                .Include(f => f.PetsDbM)
+                .Include(f => f.QuotesDbM);
+        }
+
+        // Always apply seeded filter
+        query = query.Where(f => f.Seeded == seeded);
+
+        // Name search
+        if (!string.IsNullOrWhiteSpace(filter))
+        {
+            query = query.Where(f =>
+                f.FirstName.ToLower().Contains(filter) ||
+                f.LastName.ToLower().Contains(filter));
+        }
+
+        // Country filter
+        if (!string.IsNullOrWhiteSpace(countryFilter))
+        {
+            query = query.Where(f =>
+                f.AddressDbM != null &&
+                f.AddressDbM.Country.ToLower().Contains(countryFilter));
+        }
+
+        // City filter
+        if (!string.IsNullOrWhiteSpace(cityFilter))
+        {
+            query = query.Where(f =>
+                f.AddressDbM != null &&
+                f.AddressDbM.City.ToLower().Contains(cityFilter));
+        }
+
+
+        // Sort order
+        query = sortOrder switch
+        {
+            FriendSortOrder.Country => query
+                .OrderBy(f => f.AddressDbM == null)
+                .ThenBy(f => f.AddressDbM.Country)
+                .ThenBy(f => f.AddressDbM.City)
+                .ThenBy(f => f.LastName)
+                .ThenBy(f => f.FirstName),
+
+            FriendSortOrder.City => query
+                .OrderBy(f => f.AddressDbM == null)
+                .ThenBy(f => f.AddressDbM.City)
+                .ThenBy(f => f.AddressDbM.Country)
+                .ThenBy(f => f.LastName)
+                .ThenBy(f => f.FirstName),
+
+            _ => query // Name (default)
+                .OrderBy(f => f.LastName)
+                .ThenBy(f => f.FirstName)
+        };
+
+
+        var count = await query.CountAsync();
+
+        var items = await query
+            .Skip(pageNumber * pageSize)
+            .Take(pageSize)
+            .ToListAsync<IFriend>();
+
+        return new ResponsePageDto<IFriend>
+        {
+#if DEBUG
+            ConnectionString = _dbContext.dbConnection,
+#endif
+            DbItemsCount = count,
+            PageItems = items,
+            PageNr = pageNumber,
+            PageSize = pageSize
+        };
+    }
+
+    public async Task<ResponsePageDto<IFriend>> ReadFriendsPetsWithCountryCityAsync(
+        bool seeded,
+        bool flat,
+        string filter,
+        string countryFilter,
+        string cityFilter,
+        FriendSortOrder sortOrder,
+        int pageNumber,
+        int pageSize)
+    {
+        filter = filter?.ToLower();
+        countryFilter = countryFilter?.ToLower();
+        cityFilter = cityFilter?.ToLower();
+
+        IQueryable<FriendDbM> query = _dbContext.Friends.AsNoTracking();
+
+        if (!flat)
+        {
+            query = query
+                .Include(f => f.AddressDbM)
+                .Include(f => f.PetsDbM)
+                .Include(f => f.QuotesDbM);
+        }
+
+        // Always apply seeded filter
+        query = query.Where(f => f.Seeded == seeded);
+
+        // Name search
+        if (!string.IsNullOrWhiteSpace(filter))
+        {
+            query = query.Where(f =>
+                f.FirstName.ToLower().Contains(filter) ||
+                f.LastName.ToLower().Contains(filter));
+        }
+
+        // Country filter
+        if (!string.IsNullOrWhiteSpace(countryFilter))
+        {
+            query = query.Where(f =>
+                f.AddressDbM != null &&
+                f.AddressDbM.Country.ToLower().Contains(countryFilter));
+        }
+
+        // City filter
+        if (!string.IsNullOrWhiteSpace(cityFilter))
+        {
+            query = query.Where(f =>
+                f.AddressDbM != null &&
+                f.AddressDbM.City.ToLower().Contains(cityFilter));
+        }
+
+
+        // Sort order
+        query = sortOrder switch
+        {
+            FriendSortOrder.Country => query
+                .OrderBy(f => f.AddressDbM == null)
+                .ThenBy(f => f.AddressDbM.Country)
+                .ThenBy(f => f.AddressDbM.City)
+                .ThenBy(f => f.LastName)
+                .ThenBy(f => f.FirstName),
+
+            FriendSortOrder.City => query
+                .OrderBy(f => f.AddressDbM == null)
+                .ThenBy(f => f.AddressDbM.City)
+                .ThenBy(f => f.AddressDbM.Country)
+                .ThenBy(f => f.LastName)
+                .ThenBy(f => f.FirstName),
+
+            _ => query // Name (default)
+                .OrderBy(f => f.LastName)
+                .ThenBy(f => f.FirstName)
+        };
+
+
+        var count = await query.CountAsync();
+
+        var items = await query
+            .Skip(pageNumber * pageSize)
+            .Take(pageSize)
+            .ToListAsync<IFriend>();
+
+        return new ResponsePageDto<IFriend>
+        {
+#if DEBUG
+            ConnectionString = _dbContext.dbConnection,
+#endif
+            DbItemsCount = count,
+            PageItems = items,
+            PageNr = pageNumber,
+            PageSize = pageSize
+        };
+    }
+
     public async Task<ResponseItemDto<IFriend>> ReadFriendAsync(Guid id, bool flat)
     {
         IFriend item;

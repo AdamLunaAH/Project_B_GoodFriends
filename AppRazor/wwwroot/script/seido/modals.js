@@ -1,5 +1,5 @@
 //Just to ensure we force js into strict mode in HTML scrips - we don't want any sloppy code
-'use strict';  
+'use strict';
 
 
 //Script to set title and body of modals
@@ -22,7 +22,7 @@ function launchModal (event)  {
     title.textContent = mod_title ?? title.textContent;
     body.textContent = mod_body ?? body.textContent;
     btn_cancel.textContent = mod_cancel ?? btn_cancel.textContent;
-    btn_ok.textContent = mod_ok ?? btn_ok.textContent;        
+    btn_ok.textContent = mod_ok ?? btn_ok.textContent;
   };
 
 
@@ -34,6 +34,45 @@ function launchModal (event)  {
 */
 
 let melems = document.querySelectorAll('.modal.fade');
-melems.forEach(elem => {
-  elem.addEventListener('show.bs.modal', launchModal);
-});
+// melems.forEach(elem => {
+//   elem.addEventListener('show.bs.modal', launchModal);
+// });
+
+// Changed to ignore softDeleteModal to keep all modal script in the same file
+document
+    .querySelectorAll(".modal.fade:not(#softDeleteModal)")
+    .forEach((elem) => {
+        elem.addEventListener("show.bs.modal", launchModal);
+    });
+
+
+
+
+function launchSoftDeleteModal(event) {
+    const btn = event.relatedTarget;
+    const modal = event.currentTarget;
+
+    // Read data from button
+    const handler = btn.dataset.seidoHandler;
+    const id = btn.dataset.seidoId;
+    const title = btn.dataset.seidoModalTitle;
+    const body = btn.dataset.seidoModalBody;
+
+    // Update modal text
+    modal.querySelector(".modal-title").textContent = title;
+    modal.querySelector(".modal-body").textContent = body;
+
+    // Update form action
+    const form = modal.closest("form");
+    form.setAttribute("action", `?handler=${handler}`);
+
+    // Set correct hidden ID
+    const idTarget = document.querySelector(
+        "[data-seido-selected-item-id-target]"
+    );
+    idTarget.value = id;
+}
+
+document
+    .getElementById("softDeleteModal")
+    .addEventListener("show.bs.modal", launchSoftDeleteModal);

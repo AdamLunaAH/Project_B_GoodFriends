@@ -5,6 +5,8 @@ using System.Text.RegularExpressions;
 
 namespace Models;
 
+
+
 public class csFriend : IFriend, ISeed<csFriend>
 {
     public virtual Guid FriendId { get; set; }
@@ -56,7 +58,7 @@ public class csFriend : IFriend, ISeed<csFriend>
         FirstName = sgen.FirstName;
         LastName = sgen.LastName;
         // Email = sgen.Email(FirstName, LastName);
-        Email = Regex.Replace(sgen.Email(FirstName, LastName),@"\s+","").ToLower();
+        Email = Regex.Replace(sgen.Email(FirstName, LastName), @"\s+", "").ToLower();
         Birthday = (sgen.Bool) ? sgen.DateAndTime(1970, 2000) : null;
 
         return this;

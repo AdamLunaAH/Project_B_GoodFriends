@@ -1,5 +1,12 @@
 namespace Models.Interfaces;
 
+public enum FriendSortOrder
+{
+    Name = 0,
+    Country = 1,
+    City = 2
+}
+
 public interface IFriend
 {
     public Guid FriendId { get; set; }

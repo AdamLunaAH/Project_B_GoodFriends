@@ -152,10 +152,15 @@
                                     </button>
 
                                     <!-- Button trigger post DeletePet -->
-                                    <button type="submit" asp-page-handler="DeletePet" class="btn btn-danger btn-sm m-1"
-                                        data-seido-selected-item-id="@Model.FriendInput.Pets[k].PetId">
+                                    <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                                        data-bs-target="#softDeleteModal" data-seido-handler="DeletePet"
+                                        data-seido-param="petId" data-seido-id="@Model.FriendInput.Pets[k].PetId"
+                                        data-seido-modal-title="Remove pet?"
+                                        data-seido-modal-body="The pet: @Model.FriendInput.Pets[k].Name will be removed when the changes are saved.">
                                         Del
                                     </button>
+
+
                                 </div>
                             </div>
 
@@ -202,7 +207,7 @@
                 <div class="row g-1">
                     <h3 class="pb-2">Quotes</h3>
                     <!-- This is the parameter to a Post-->
-                    <input type="hidden" name="quotesId" data-seido-selected-item-id-target />
+                    <input type="hidden" name="quoteId" data-seido-selected-item-id-target />
 
 
                     <div class="row mb-2 text-center">
@@ -262,10 +267,14 @@
                                         Edit
                                     </button>
                                     <!-- Button trigger post DeleteQuote -->
-                                    <button type="submit" asp-page-handler="DeleteQuote" class="btn btn-danger btn-sm m-1"
-                                        data-seido-selected-item-id="@Model.FriendInput.Quotes[k].QuoteId">
+                                    <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                                        data-bs-target="#softDeleteModal" data-seido-handler="DeleteQuote"
+                                        data-seido-param="quoteId" data-seido-id="@Model.FriendInput.Quotes[k].QuoteId"
+                                        data-seido-modal-title="Remove quote?"
+                                        data-seido-modal-body="The quote: @Model.FriendInput.Quotes[k].QuoteText will be removed when the changes are saved.">
                                         Del
                                     </button>
+
                                 </div>
                             </div>
 
@@ -370,10 +379,14 @@
                                     Edit
                                 </button>
                                 <!-- Button trigger post DeleteAddress -->
-                                <button type="submit" asp-page-handler="DeleteAddress" class="btn btn-danger btn-sm m-1"
-                                    data-seido-selected-item-id="@Model.FriendInput.Address.AddressId">
+                                <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                                    data-bs-target="#softDeleteModal" data-seido-handler="DeleteAddress"
+                                    data-seido-param="addressId" data-seido-id="@Model.FriendInput.Address.AddressId"
+                                    data-seido-modal-title="Remove address?"
+                                    data-seido-modal-body="The address: @Model.FriendInput.Address.editStreetAddress @Model.FriendInput.Address.City @Model.FriendInput.Address.ZipCode @Model.FriendInput.Address.Country will be removed when the changes are saved.">
                                     Del
                                 </button>
+
                             </div>
                         </div>
 
@@ -415,8 +428,45 @@
 
             </div>
         </div>
+
+        <!-- Soft delete modal (Pet / Quote / Address) -->
+        <input type="hidden" name="" id="softDeleteIdTarget" />
+
+        <div class="modal fade" id="softDeleteModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title text-warning">Confirm removal</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        This item will be removed when you save your changes.
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <!-- IMPORTANT -->
+                        <button type="submit" class="btn btn-danger">
+                            Remove
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
     </form>
 </div>
+
+
+
+
+
 
 @section script
 {

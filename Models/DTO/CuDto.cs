@@ -179,3 +179,10 @@ public class QuoteCUdto
     }
 }
 
+
+public class FriendsByCountryDto
+{
+    public string Country { get; set; }
+    public int FriendsCount { get; set; }
+}
+
