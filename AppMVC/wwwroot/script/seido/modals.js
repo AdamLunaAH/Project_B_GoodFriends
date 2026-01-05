@@ -70,21 +70,21 @@ delModal.addEventListener("show.bs.modal", (event) => {
 
     const FriendId = button.getAttribute("data-seido-selected-item-id");
     const bodyText = button.getAttribute("data-seido-modal-body");
-    const useSeeds = button.getAttribute("data-use-seeds");
-    const searchFilter = button.getAttribute("data-search-filter");
-    const countryFilter = button.getAttribute("data-country-filter");
-    const cityFilter = button.getAttribute("data-city-filter");
-    const sortOrder = button.getAttribute("data-sort-order");
-    const thisPageNr = button.getAttribute("data-this-page-nr");
+    const UseSeeds = button.getAttribute("data-use-seeds");
+    const SearchFilter = button.getAttribute("data-search-filter");
+    const CountryFilter = button.getAttribute("data-country-filter");
+    const CityFilter = button.getAttribute("data-city-filter");
+    const SortOrder = button.getAttribute("data-sort-order");
+    const ThisPageNr = button.getAttribute("data-this-page-nr");
 
     delModal.querySelector("#deleteFriendId").value = FriendId;
     delModal.querySelector(".modal-body").textContent = bodyText;
-    delModal.querySelector("#deleteUseSeeds").value = useSeeds;
-    delModal.querySelector("#deleteSearchFilter").value = searchFilter;
-    delModal.querySelector("#deleteCountryFilter").value = countryFilter;
-    delModal.querySelector("#deleteCityFilter").value = cityFilter;
-    delModal.querySelector("#deleteSortOrder").value = sortOrder;
-    delModal.querySelector("#deleteThisPageNr").value = thisPageNr;
+    delModal.querySelector("#deleteUseSeeds").value = UseSeeds;
+    delModal.querySelector("#deleteSearchFilter").value = SearchFilter;
+    delModal.querySelector("#deleteCountryFilter").value = CountryFilter;
+    delModal.querySelector("#deleteCityFilter").value = CityFilter;
+    delModal.querySelector("#deleteSortOrder").value = SortOrder;
+    delModal.querySelector("#deleteThisPageNr").value = ThisPageNr;
 });
 
 let melems = document.querySelectorAll(".modal.fade");

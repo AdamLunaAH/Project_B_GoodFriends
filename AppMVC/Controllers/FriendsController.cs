@@ -89,9 +89,9 @@ namespace AppMVC.Controllers
 
             return RedirectToAction(nameof(Index), new
             {
-                useSeeds = query.UseSeeds,
-                searchFilter = query.SearchFilter,
-                thisPageNr = query.ThisPageNr
+                UseSeeds = query.UseSeeds,
+                SearchFilter = query.SearchFilter,
+                ThisPageNr = query.ThisPageNr
             });
             // return Redirect("/Friends");
         }

@@ -75,12 +75,12 @@ namespace AppMVC.Controllers
 
             return RedirectToAction(nameof(FriendsListWithCountryCity), new
             {
-                useSeeds = UseSeeds,
-                searchFilter = SearchFilter,
-                countryFiler = CountryFilter,
-                cityFilter = CityFilter,
-                sortOrder = SortOrder,
-                thisPageNr = ThisPageNr
+                UseSeeds = UseSeeds,
+                SearchFilter = SearchFilter,
+                CountryFilter = CountryFilter,
+                CityFilter = CityFilter,
+                SortOrder = SortOrder,
+                ThisPageNr = ThisPageNr
 
             });
             // return Redirect("/Friends");
@@ -111,12 +111,12 @@ namespace AppMVC.Controllers
 
             return RedirectToAction(nameof(FriendsPetsListWithCountryCity), new
             {
-                useSeeds = UseSeeds,
-                searchFilter = SearchFilter,
-                countryFiler = CountryFilter,
-                cityFilter = CityFilter,
-                sortOrder = SortOrder,
-                thisPageNr = ThisPageNr
+                UseSeeds = UseSeeds,
+                SearchFilter = SearchFilter,
+                CountryFilter = CountryFilter,
+                CityFilter = CityFilter,
+                SortOrder = SortOrder,
+                ThisPageNr = ThisPageNr
 
             });
             // return Redirect("/Friends");

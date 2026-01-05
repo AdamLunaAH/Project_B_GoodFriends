@@ -13,7 +13,7 @@
     <p>The database contains @Model.NrOfFriends friends with the search criteria</p>
 
     <form method="get" class="needs-validation" novalidate>
-        <label class="form-check-label" for="useSeeds">Use seeded data</label>
+        <label class="form-check-label" for="UseSeeds">Use seeded data</label>
         <input asp-for="UseSeeds" class="form-check-input" type="checkbox" />
 
         <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
@@ -155,12 +155,12 @@
 
     <form method="post">
         <input type="hidden" name="FriendId" id="deleteFriendId" />
-        <input type="hidden" name="useSeeds" id="deleteUseSeeds" />
-        <input type="hidden" name="searchFilter" id="deleteSearchFilter" />
-        <input type="hidden" name="countryFilter" id="deleteCountryFilter" />
-        <input type="hidden" name="cityFilter" id="deleteCityFilter" />
-        <input type="hidden" name="sortOrder" id="deleteSortOrder" />
-        <input type="hidden" name="thisPageNr" id="deleteThisPageNr" />
+        <input type="hidden" name="UseSeeds" id="deleteUseSeeds" />
+        <input type="hidden" name="SearchFilter" id="deleteSearchFilter" />
+        <input type="hidden" name="CountryFilter" id="deleteCountryFilter" />
+        <input type="hidden" name="CityFilter" id="deleteCityFilter" />
+        <input type="hidden" name="SortOrder" id="deleteSortOrder" />
+        <input type="hidden" name="ThisPageNr" id="deleteThisPageNr" />
         <!-- Modal in the form tag -->
         <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="softModalLabel" aria-hidden="true">
             <div class="modal-dialog">

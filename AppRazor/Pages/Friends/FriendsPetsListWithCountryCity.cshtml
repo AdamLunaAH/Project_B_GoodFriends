@@ -13,7 +13,7 @@
     <p>The database contains @Model.NrOfFriends friends with the search criteria</p>
 
     <form method="get" class="needs-validation" novalidate>
-        <label class="form-check-label" for="useSeeds">Use seeded data</label>
+        <label class="form-check-label" for="UseSeeds">Use seeded data</label>
         <input asp-for="UseSeeds" class="form-check-input" type="checkbox" />
 
         <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
@@ -127,10 +127,10 @@
                                 <!-- PREVIOUS -->
                                 <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
                                     <a class="page-link" asp-page="/Friends/FriendsPetsListWithCountryCity"
-                                        asp-route-thisPageNr="@Model.PrevPageNr" asp-route-sortOrder="@Model.SortOrder"
-                                        asp-route-searchFilter="@Model.SearchFilter"
-                                        asp-route-countryFilter="@Model.CountryFilter"
-                                        asp-route-cityFilter="@Model.CityFilter" asp-route-useSeeds="@Model.UseSeeds"
+                                        asp-route-ThisPageNr="@Model.PrevPageNr" asp-route-SortOrder="@Model.SortOrder"
+                                        asp-route-SearchFilter="@Model.SearchFilter"
+                                        asp-route-CountryFilter="@Model.CountryFilter"
+                                        asp-route-CityFilter="@Model.CityFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                         tabindex="@(Model.ThisPageNr == 0 ? "-1" : "0")"
                                         aria-disabled="@(Model.ThisPageNr == 0)">
                                         &laquo;
@@ -144,10 +144,10 @@
 
                                     <li class="page-item @(isActive ? "active" : "")">
                                         <a class="page-link" asp-page="/Friends/FriendsPetsListWithCountryCity"
-                                            asp-route-thisPageNr="@i" asp-route-sortOrder="@Model.SortOrder"
-                                            asp-route-searchFilter="@Model.SearchFilter"
-                                            asp-route-countryFilter="@Model.CountryFilter"
-                                            asp-route-cityFilter="@Model.CityFilter" asp-route-useSeeds="@Model.UseSeeds"
+                                            asp-route-ThisPageNr="@i" asp-route-SortOrder="@Model.SortOrder"
+                                            asp-route-SearchFilter="@Model.SearchFilter"
+                                            asp-route-CountryFilter="@Model.CountryFilter"
+                                            asp-route-CityFilter="@Model.CityFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                             aria-current="@(isActive ? "page" : null)">
                                             @(i + 1)
                                         </a>
@@ -157,10 +157,10 @@
                                 <!-- NEXT -->
                                 <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
                                     <a class="page-link" asp-page="/Friends/FriendsPetsListWithCountryCity"
-                                        asp-route-thisPageNr="@Model.NextPageNr" asp-route-sortOrder="@Model.SortOrder"
-                                        asp-route-searchFilter="@Model.SearchFilter"
-                                        asp-route-countryFilter="@Model.CountryFilter"
-                                        asp-route-cityFilter="@Model.CityFilter" asp-route-useSeeds="@Model.UseSeeds"
+                                        asp-route-ThisPageNr="@Model.NextPageNr" asp-route-SortOrder="@Model.SortOrder"
+                                        asp-route-SearchFilter="@Model.SearchFilter"
+                                        asp-route-CountryFilter="@Model.CountryFilter"
+                                        asp-route-CityFilter="@Model.CityFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                         tabindex="@(Model.ThisPageNr >= Model.NrOfPages - 1 ? "-1" : "0")"
                                         aria-disabled="@(Model.ThisPageNr >= Model.NrOfPages - 1)">
                                         &raquo;
@@ -181,12 +181,12 @@
 
     <form method="post">
         <input type="hidden" name="FriendId" id="deleteFriendId" />
-        <input type="hidden" name="useSeeds" id="deleteUseSeeds" />
-        <input type="hidden" name="searchFilter" id="deleteSearchFilter" />
-        <input type="hidden" name="countryFilter" id="deleteCountryFilter" />
-        <input type="hidden" name="cityFilter" id="deleteCityFilter" />
-        <input type="hidden" name="sortOrder" id="deleteSortOrder" />
-        <input type="hidden" name="thisPageNr" id="deleteThisPageNr" />
+        <input type="hidden" name="UseSeeds" id="deleteUseSeeds" />
+        <input type="hidden" name="SearchFilter" id="deleteSearchFilter" />
+        <input type="hidden" name="CountryFilter" id="deleteCountryFilter" />
+        <input type="hidden" name="CityFilter" id="deleteCityFilter" />
+        <input type="hidden" name="SortOrder" id="deleteSortOrder" />
+        <input type="hidden" name="ThisPageNr" id="deleteThisPageNr" />
         <!-- Modal in the form tag -->
         <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="softModalLabel" aria-hidden="true">
             <div class="modal-dialog">
