@@ -80,12 +80,12 @@ namespace AppMVC.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteFriend(Guid friendId, FriendsQuery query)
+        public async Task<IActionResult> DeleteFriend(Guid FriendId, FriendsQuery query)
         {
-            if (friendId == Guid.Empty)
+            if (FriendId == Guid.Empty)
                 return RedirectToAction(nameof(Index));
 
-            await _friendService.DeleteFriendAsync(friendId);
+            await _friendService.DeleteFriendAsync(FriendId);
 
             return RedirectToAction(nameof(Index), new
             {

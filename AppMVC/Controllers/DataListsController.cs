@@ -66,12 +66,12 @@ namespace AppMVC.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteFriendWithoutPet(Guid friendId, bool UseSeeds, string SearchFilter, string CountryFilter, string CityFilter, FriendSortOrder SortOrder, int ThisPageNr)
+        public async Task<IActionResult> DeleteFriendWithoutPet(Guid FriendId, bool UseSeeds, string SearchFilter, string CountryFilter, string CityFilter, FriendSortOrder SortOrder, int ThisPageNr)
         {
-            if (friendId == Guid.Empty)
+            if (FriendId == Guid.Empty)
                 return RedirectToAction(nameof(FriendsListWithCountryCity));
 
-            await _friendService.DeleteFriendAsync(friendId);
+            await _friendService.DeleteFriendAsync(FriendId);
 
             return RedirectToAction(nameof(FriendsListWithCountryCity), new
             {
@@ -102,21 +102,21 @@ namespace AppMVC.Controllers
             return View(vm);
         }
 
-        public async Task<IActionResult> DeleteFriendWithPet(Guid friendId, bool useSeeds, string searchFilter, string countryFilter, string cityFilter, FriendSortOrder sortOrder, int thisPageNr)
+        public async Task<IActionResult> DeleteFriendWithPet(Guid FriendId, bool UseSeeds, string SearchFilter, string CountryFilter, string CityFilter, FriendSortOrder SortOrder, int ThisPageNr)
         {
-            if (friendId == Guid.Empty)
+            if (FriendId == Guid.Empty)
                 return RedirectToAction(nameof(FriendsPetsListWithCountryCity));
 
-            await _friendService.DeleteFriendAsync(friendId);
+            await _friendService.DeleteFriendAsync(FriendId);
 
             return RedirectToAction(nameof(FriendsPetsListWithCountryCity), new
             {
-                UseSeeds = useSeeds,
-                SearchFilter = searchFilter,
-                CountryFiler = countryFilter,
-                CityFilter = cityFilter,
-                SortOrder = sortOrder,
-                ThisPageNr = thisPageNr
+                useSeeds = UseSeeds,
+                searchFilter = SearchFilter,
+                countryFiler = CountryFilter,
+                cityFilter = CityFilter,
+                sortOrder = SortOrder,
+                thisPageNr = ThisPageNr
 
             });
             // return Redirect("/Friends");

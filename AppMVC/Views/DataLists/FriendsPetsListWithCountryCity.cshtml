@@ -50,7 +50,7 @@
                 </div>
                 <div class="row mb-2 text-center">
                     <!-- This is where selected item id will be stored -->
-                    <input type="hidden" name="friendId" data-seido-selected-item-id-target />
+                    <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
 
                     <div class="col-md-3 themed-grid-head-col">Friend</div>
                     <div class="col-md-2 themed-grid-head-col">Country</div>
@@ -200,7 +200,7 @@
                     <form method="post" asp-controller="DataLists" asp-action="DeleteFriendWithPet">
                         @Html.AntiForgeryToken()
 
-                        <input type="hidden" name="friendId" id="deleteFriendId" />
+                        <input type="hidden" name="FriendId" id="deleteFriendId" />
                         <input type="hidden" name="useSeeds" id="deleteUseSeeds" />
                         <input type="hidden" name="searchFilter" id="deleteSearchFilter" />
                         <input type="hidden" name="countryFilter" id="deleteCountryFilter" />

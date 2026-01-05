@@ -109,9 +109,9 @@ namespace AppRazor.Pages
         //     return Page();
         // }
 
-        public async Task<IActionResult> OnPostDeleteFriend(Guid friendId)
+        public async Task<IActionResult> OnPostDeleteFriend(Guid FriendId)
         {
-            await _service.DeleteFriendAsync(friendId);
+            await _service.DeleteFriendAsync(FriendId);
 
             //Use the Service
             var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);

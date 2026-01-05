@@ -68,7 +68,7 @@ const delModal = document.getElementById("delModal");
 delModal.addEventListener("show.bs.modal", (event) => {
     const button = event.relatedTarget;
 
-    const friendId = button.getAttribute("data-seido-selected-item-id");
+    const FriendId = button.getAttribute("data-seido-selected-item-id");
     const bodyText = button.getAttribute("data-seido-modal-body");
     const useSeeds = button.getAttribute("data-use-seeds");
     const searchFilter = button.getAttribute("data-search-filter");
@@ -77,7 +77,7 @@ delModal.addEventListener("show.bs.modal", (event) => {
     const sortOrder = button.getAttribute("data-sort-order");
     const thisPageNr = button.getAttribute("data-this-page-nr");
 
-    delModal.querySelector("#deleteFriendId").value = friendId;
+    delModal.querySelector("#deleteFriendId").value = FriendId;
     delModal.querySelector(".modal-body").textContent = bodyText;
     delModal.querySelector("#deleteUseSeeds").value = useSeeds;
     delModal.querySelector("#deleteSearchFilter").value = searchFilter;

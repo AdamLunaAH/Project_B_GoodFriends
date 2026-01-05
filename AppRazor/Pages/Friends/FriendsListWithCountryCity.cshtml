@@ -51,7 +51,7 @@
                 </div>
                 <div class="row mb-2 text-center">
                     <!-- This is where selected item id will be stored -->
-                    <input type="hidden" name="friendId" data-seido-selected-item-id-target />
+                    <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
 
                     <div class="col-md-4 themed-grid-head-col">Friend Name</div>
                     <div class="col-md-3 themed-grid-head-col">Country</div>
@@ -86,9 +86,11 @@
 
                                 <!-- Button to trigger modal confirmation with modal in the form tag -->
                                 <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
-                                    data-bs-target="#delModal"
+                                    data-bs-target="#delModal" data-seido-selected-item-id="@item.FriendId"
                                     data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted."
-                                    data-seido-selected-item-id="@item.FriendId">
+                                    data-use-seeds="@Model.UseSeeds" data-search-filter="@Model.SearchFilter"
+                                    data-country-filter="@Model.CountryFilter" data-city-filter="@Model.CityFilter"
+                                    data-sort-order="@Model.SortOrder" data-this-page-nr="@Model.ThisPageNr">
                                     Del
                                 </button>
                             </div>
@@ -152,7 +154,13 @@
     </form>
 
     <form method="post">
-        <input type="hidden" name="friendId" data-seido-selected-item-id-target />
+        <input type="hidden" name="FriendId" id="deleteFriendId" />
+        <input type="hidden" name="useSeeds" id="deleteUseSeeds" />
+        <input type="hidden" name="searchFilter" id="deleteSearchFilter" />
+        <input type="hidden" name="countryFilter" id="deleteCountryFilter" />
+        <input type="hidden" name="cityFilter" id="deleteCityFilter" />
+        <input type="hidden" name="sortOrder" id="deleteSortOrder" />
+        <input type="hidden" name="thisPageNr" id="deleteThisPageNr" />
         <!-- Modal in the form tag -->
         <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="softModalLabel" aria-hidden="true">
             <div class="modal-dialog">

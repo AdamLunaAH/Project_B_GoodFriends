@@ -35,7 +35,7 @@
                 </div>
                 <div class="row mb-2 text-center">
                     <!-- This is where selected item id will be stored -->
-                    <input type="hidden" name="friendId" data-seido-selected-item-id-target />
+                    <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
 
                     <div class="col-md-10 themed-grid-head-col">Friend Name</div>
                     <div class="col-md-2 themed-grid-head-col">
@@ -66,7 +66,9 @@
                                     data-bs-toggle="modal"
                                     data-bs-target="#delModal"
                                     data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted."
-                                    data-seido-selected-item-id="@item.FriendId">
+                                    data-seido-selected-item-id="@item.FriendId"
+                                    data-use-seeds="@Model.UseSeeds"
+                                    data-search-filter="@Model.SearchFilter">
                                     Del
                                 </button>
                             </div>
@@ -124,7 +126,9 @@
 
 
     <form method="post">
-        <input type="hidden" name="friendId" data-seido-selected-item-id-target />
+        <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
+        <input type="hidden" name="useSeeds" id="deleteUseSeeds" />
+        <input type="hidden" name="searchFilter" id="deleteSearchFilter" />
         <!-- Modal in the form tag -->
         <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="softModalLabel" aria-hidden="true">
             <div class="modal-dialog">

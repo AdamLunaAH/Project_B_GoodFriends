@@ -108,23 +108,11 @@ namespace AppRazor.Pages
         }
 
 
-        // public async Task<IActionResult> OnPostSearch()
-        // {
-        //     //Use the Service
-        //     var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-        //     Friends = resp.PageItems;
-        //     NrOfFriends = resp.DbItemsCount;
 
-        //     //Pagination
-        //     UpdatePagination(resp.DbItemsCount);
 
-        //     //Page is rendered as the postback is part of the form tag
-        //     return Page();
-        // }
-
-        public async Task<IActionResult> OnPostDeleteFriend(Guid friendId)
+        public async Task<IActionResult> OnPostDeleteFriend(Guid FriendId)
         {
-            await _service.DeleteFriendAsync(friendId);
+            await _service.DeleteFriendAsync(FriendId);
 
             //Use the Service
             var resp = await _service.ReadFriendsWithCountryCityAsync(UseSeeds,false, SearchFilter, CountryFilter, CityFilter, SortOrder, ThisPageNr, PageSize);
