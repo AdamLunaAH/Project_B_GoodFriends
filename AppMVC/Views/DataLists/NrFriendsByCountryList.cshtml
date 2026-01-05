@@ -1,0 +1,122 @@
+﻿@model AppMVC.Models.NrFriendsByCountryListViewModel
+@{
+    ViewData["Title"] = "List of number of friends by Country";
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!-- Page List of friends -->
+<div class="container px-4 py-4" id="list-of-friends">
+    <h2 class="pb-2 border-bottom">List of Friends</h2>
+
+    <p>Below are the friends in the database.</p>
+    <p>The database contains @Model.NrOfCountries countries with the search criteria</p>
+
+    <form method="get" asp-action="NrFriendsByCountryList" asp-controller="DataLists" class="needs-validation" novalidate>
+        <label class="form-check-label" for="useSeeds">Use seeded data</label>
+        <input asp-for="UseSeeds" class="form-check-input" type="checkbox" />
+
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+                <div class="row mb-2 text-center">
+                    <!-- Search filter-->
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-6 ">
+                            <input asp-for="SearchFilter" class="form-control" type="search" placeholder="Search country"
+                                aria-label="Search">
+                        </div>
+                        <div class="col-md-2 ">
+                            <button type="submit" class="btn btn-outline-success">
+                                Search
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-2 text-center">
+                    <!-- This is where selected item id will be stored -->
+                    <input type="hidden" name="addressId" data-seido-selected-item-id-target />
+
+                    <div class="col-md-6 themed-grid-head-col">Country</div>
+                    <div class="col-md-2 themed-grid-head-col">Friends</div>
+                    <div class="col-md-4 themed-grid-head-col">Navigate</div>
+
+                </div>
+
+                <div class="row mb-2 text-center">
+
+                    @if (Model.Countries != null)
+                    {
+                        @foreach (var item in Model.Countries)
+                        {
+                            <div class="col-md-6 themed-grid-col fw-semibold">
+                                @item.Country
+                            </div>
+
+                            <div class="col-md-2 themed-grid-col">
+                                @item.FriendsCount
+                            </div>
+
+                            <div class="col-md-4 themed-grid-col">
+                                <a asp-controller="DataLists" asp-action="FriendsListWithCountryCity"
+                                asp-route-CountryFilter="@item.Country"
+                                    asp-route-UseSeeds="@Model.UseSeeds" class="btn btn-outline-primary btn-sm me-2">
+                                    Friends
+                                </a>
+
+                                <a asp-page="/Friends/FriendsPetsListWithCountryCity" asp-route-CountryFilter="@item.Country"
+                                    asp-route-UseSeeds="@Model.UseSeeds" class="btn btn-outline-secondary btn-sm">
+                                    Friends + Pets
+                                </a>
+                            </div>
+
+                        }
+                        <nav aria-label="Friends pagination">
+                            <ul class="pagination">
+
+                                <!-- PREVIOUS -->
+                                <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
+                                    <a class="page-link" asp-controller="DataLists" asp-action="FriendsListWithCountryCity"
+                                        asp-route-ThisPageNr="@Model.PrevPageNr"
+                                        asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
+                                        tabindex="@(Model.ThisPageNr == 0 ? "-1" : "0")"
+                                        aria-disabled="@(Model.ThisPageNr == 0)">
+                                        &laquo;
+                                    </a>
+                                </li>
+
+                                <!-- PAGE WINDOW -->
+                                @for (int i = Model.StartPage; i <= Model.EndPage; i++)
+                                {
+                                    bool isActive = i == Model.ThisPageNr;
+
+                                    <li class="page-item @(isActive ? "active" : "")">
+                                        <a class="page-link" asp-controller="DataLists" asp-action="FriendsListWithCountryCity" asp-route-ThisPageNr="@i"
+                                            asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
+                                            aria-current="@(isActive ? "page" : null)">
+                                            @(i + 1)
+                                        </a>
+                                    </li>
+                                }
+
+                                <!-- NEXT -->
+                                <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
+                                    <a class="page-link" asp-controller="DataLists" asp-action="FriendsListWithCountryCity"
+                                        asp-route-ThisPageNr="@Model.NextPageNr"
+                                        asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
+                                        tabindex="@(Model.ThisPageNr >= Model.NrOfPages - 1 ? "-1" : "0")"
+                                        aria-disabled="@(Model.ThisPageNr >= Model.NrOfPages - 1)">
+                                        &raquo;
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </nav>
+
+
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

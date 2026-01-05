@@ -13,13 +13,13 @@ namespace AppMVC.Models
         // readonly IFriendsService _service = null;
         // readonly ILogger<FriendsListViewModel> _logger = null;
 
-        // [BindProperty(SupportsGet = true)]
+        [BindProperty(SupportsGet = true)]
         public bool UseSeeds { get; set; } = true;
 
-        // [BindProperty(SupportsGet = true)]
+        [BindProperty(SupportsGet = true)]
         public string SearchFilter { get; set; }
 
-        // [BindProperty(SupportsGet = true)]
+        [BindProperty(SupportsGet = true)]
         public int ThisPageNr { get; set; } = 0;
         public List<IFriend> Friends { get; set; }
         public int NrOfFriends { get; set; }
