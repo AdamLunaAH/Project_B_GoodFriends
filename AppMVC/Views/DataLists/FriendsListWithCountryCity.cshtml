@@ -21,20 +21,24 @@
                 <input asp-for="UseSeeds" id="UseSeeds" class="form-check-input" type="checkbox" />
                 <div class="row mb-2 text-center">
                     <!-- Search filter-->
-                    <div class="row mb-2 text-center">
+                    <div class="row mb-2 text-center align-items-end">
                         <div class="col-md-3 ">
+                            <label>Friend Name</label>
                             <input asp-for="SearchFilter" class="form-control" type="search" placeholder="Search"
                                 aria-label="Search">
                         </div>
                         <div class="col-md-3">
+                            <label>Country</label>
                             <input asp-for="CountryFilter" class="form-control" type="search" placeholder="Country"
                                 aria-label="Country">
                         </div>
                         <div class="col-md-2">
+                            <label>City</label>
                             <input asp-for="CityFilter" class="form-control" type="search" placeholder="City"
                                 aria-label="City">
                         </div>
                         <div class="col-md-2">
+                            <label>Sort by</label>
                             <select asp-for="SortOrder" class="form-select">
                                 <option value="Name">Friend name</option>
                                 <option value="Country">Country</option>

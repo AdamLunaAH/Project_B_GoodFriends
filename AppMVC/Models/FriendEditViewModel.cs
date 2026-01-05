@@ -28,7 +28,7 @@ namespace AppMVC.Models
         //EVERY property must be bound to an <input> tag in the <form>
         [BindProperty]
         public FriendIM FriendInput { get; set; }
-        
+
 
         //I also use BindProperty to keep between several posts, bound to hidden <input> field
         [BindProperty]
@@ -66,7 +66,7 @@ namespace AppMVC.Models
             [Required(ErrorMessage = "You must provide a quote text")]
             public string editQuoteText { get; set; }
 
-            [Required(ErrorMessage = "You must provide a author")]
+            // [Required(ErrorMessage = "You must provide a author")]
             public string editAuthor { get; set; }
 
             public QuoteIM() { }

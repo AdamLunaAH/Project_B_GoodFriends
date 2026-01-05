@@ -67,7 +67,7 @@
 
                     <div class="col-sm-6">
                         <label for="birthday" class="form-label">Birthday</label>
-                        <input type="text" class="form-control" id="birthday" asp-for="FriendInput.Birthday">
+                        <input type="date" class="form-control" id="birthday" asp-for="FriendInput.Birthday">
                         <span asp-validation-for="FriendInput.Birthday" class="invalid-feedback"></span>
                     </div>
                 </div>
@@ -76,7 +76,7 @@
                     <h3 class="pb-2">Pets</h3>
 
                     <!-- This is the parameter that will be sent to Post when item is clicked -->
-                    <input type="hidden" name="petId" data-seido-selected-item-id-target />
+                    <input type="hidden" id="petIdTarget" name="petId" data-seido-selected-item-id-target />
 
                     <div class="row mb-2 text-center">
                         <div class="col-md-3 themed-grid-head-col">Name</div>
@@ -114,7 +114,8 @@
                             <label for="mood">Animal Mood</label>
                         </div>
                         <div class="col-md-3 themed-grid-col">
-                            <button type="submit" asp-action="AddPet" asp-controller="Friends" class="btn btn-success btn-sm m-1">
+                            <button type="submit" asp-action="AddPet" asp-controller="Friends"
+                                class="btn btn-success btn-sm m-1">
                                 Ok
                             </button>
                         </div>
@@ -150,10 +151,14 @@
                                     </button>
 
                                     <!-- Button trigger post DeletePet -->
-                                    <button type="submit" asp-action="DeletePet" asp-controller="Friends" class="btn btn-danger btn-sm m-1"
-                                        data-seido-selected-item-id="@Model.FriendInput.Pets[k].PetId">
+                                    <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                                        data-bs-target="#softDeleteModal" data-seido-handler="DeletePet"
+                                        data-seido-param="petId" data-seido-id="@Model.FriendInput.Pets[k].PetId"
+                                        data-seido-modal-title="Remove pet?"
+                                        data-seido-modal-body="The pet: @Model.FriendInput.Pets[k].Name will be removed when the changes are saved.">
                                         Del
                                     </button>
+
                                 </div>
                             </div>
 
@@ -188,7 +193,8 @@
 
                                 </div>
                                 <div class="col-md-2 themed-grid-col">
-                                    <button type="submit" asp-action="EditPet" asp-controller="Friends" class="btn btn-success btn-sm m-1">
+                                    <button type="submit" asp-action="EditPet" asp-controller="Friends"
+                                        class="btn btn-success btn-sm m-1">
                                         Ok
                                     </button>
                                 </div>
@@ -200,7 +206,8 @@
                 <div class="row g-1">
                     <h3 class="pb-2">Quotes</h3>
                     <!-- This is the parameter to a Post-->
-                    <input type="hidden" name="quotesId" data-seido-selected-item-id-target />
+                    <input type="hidden" id="quoteIdTarget" name="quoteId" data-seido-selected-item-id-target />
+
 
 
                     <div class="row mb-2 text-center">
@@ -225,7 +232,8 @@
                         </div>
 
                         <div class="col-md-2 themed-grid-col">
-                            <button type="submit" asp-action="AddQuote" asp-controller="Friends" class="btn btn-success btn-sm m-1">
+                            <button type="submit" asp-action="AddQuote" asp-controller="Friends"
+                                class="btn btn-success btn-sm m-1">
                                 Ok
                             </button>
                         </div>
@@ -246,10 +254,6 @@
                                     class="form-control" type="hidden" />
                                 <input asp-for="FriendInput.Quotes[k].Author" value="@Model.FriendInput.Quotes[k].Author"
                                     class="form-control" type="hidden" />
-                                <input asp-for="FriendInput.Quotes[k].QuoteText" value="@Model.FriendInput.Quotes[k].QuoteText"
-                                    class="form-control" type="hidden" />
-                                <input asp-for="FriendInput.Quotes[k].Author" value="@Model.FriendInput.Quotes[k].Author"
-                                    class="form-control" type="hidden" />
 
                                 <div class="col-md-8 themed-grid-col">@Model.FriendInput.Quotes[k].QuoteText</div>
                                 <div class="col-md-2 themed-grid-col">@Model.FriendInput.Quotes[k].Author</div>
@@ -260,8 +264,11 @@
                                         Edit
                                     </button>
                                     <!-- Button trigger post DeleteQuote -->
-                                    <button type="submit" asp-action="DeleteQuote" asp-controller="Friends" class="btn btn-danger btn-sm m-1"
-                                        data-seido-selected-item-id="@Model.FriendInput.Quotes[k].QuoteId">
+                                    <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                                        data-bs-target="#softDeleteModal" data-seido-handler="DeleteQuote"
+                                        data-seido-param="quoteId" data-seido-id="@Model.FriendInput.Quotes[k].QuoteId"
+                                        data-seido-modal-title="Remove quote?"
+                                        data-seido-modal-body="The quote: @Model.FriendInput.Quotes[k].QuoteText @Model.FriendInput.Quotes[k].Author will be removed when the changes are saved.">
                                         Del
                                     </button>
                                 </div>
@@ -281,7 +288,8 @@
                                     <span asp-validation-for="FriendInput.Quotes[k].editAuthor" class="invalid-feedback"></span>
                                 </div>
                                 <div class="col-md-2 themed-grid-col">
-                                    <button type="submit" asp-action="EditQuote" asp-controller="Friends" class="btn btn-success btn-sm m-1">
+                                    <button type="submit" asp-action="EditQuote" asp-controller="Friends"
+                                        class="btn btn-success btn-sm m-1">
                                         Ok
                                     </button>
                                 </div>
@@ -295,7 +303,8 @@
 
                 <div class="row g-1">
                     <!-- This is the parameter to a Post-->
-                    <input type="hidden" name="addressId" data-seido-selected-item-id-target />
+                    <input type="hidden" id="addressIdTarget" name="addressId" data-seido-selected-item-id-target />
+
                     <h3 class="pb-2">Address</h3>
 
                     <div class="row mb-2 text-center">
@@ -330,7 +339,8 @@
                             <span asp-validation-for="FriendInput.NewAddress.Country" class="invalid-feedback"></span>
                         </div>
                         <div class="col-md-2 themed-grid-col">
-                            <button type="submit" asp-action="AddAddress" asp-controller="Friends" class="btn btn-success btn-sm m-1">
+                            <button type="submit" asp-action="AddAddress" asp-controller="Friends"
+                                class="btn btn-success btn-sm m-1">
                                 Ok
                             </button>
                         </div>
@@ -368,8 +378,11 @@
                                     Edit
                                 </button>
                                 <!-- Button trigger post DeleteAddress -->
-                                <button type="submit" asp-action="DeleteAddress" asp-controller="Friends" class="btn btn-danger btn-sm m-1"
-                                    data-seido-selected-item-id="@Model.FriendInput.Address.AddressId">
+                                <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                                    data-bs-target="#softDeleteModal" data-seido-handler="DeleteAddress"
+                                    data-seido-param="addressId" data-seido-id="@Model.FriendInput.Address.AddressId"
+                                    data-seido-modal-title="Remove address?"
+                                    data-seido-modal-body="The adress: @Model.FriendInput.Address.StreetAddress @Model.FriendInput.Address.City @Model.FriendInput.Address.ZipCode @Model.FriendInput.Address.Country will be removed when the changes are saved.">
                                     Del
                                 </button>
                             </div>
@@ -399,7 +412,8 @@
                                 <span asp-validation-for="FriendInput.Address.editCountry" class="invalid-feedback"></span>
                             </div>
                             <div class="col-md-2 themed-grid-col">
-                                <button type="submit" asp-action="EditAddress" asp-controller="Friends" class="btn btn-success btn-sm m-1">
+                                <button type="submit" asp-action="EditAddress" asp-controller="Friends"
+                                    class="btn btn-success btn-sm m-1">
                                     Ok
                                 </button>
                             </div>
@@ -413,6 +427,36 @@
 
             </div>
         </div>
+
+        <!-- Soft delete modal (Pet / Quote / Address) -->
+        <div class="modal fade" id="softDeleteModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title text-warning">Confirm removal</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        This item will be removed when you save your changes.
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <!-- IMPORTANT -->
+                        <button type="submit" class="btn btn-danger">
+                            Remove
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
     </form>
 </div>
 

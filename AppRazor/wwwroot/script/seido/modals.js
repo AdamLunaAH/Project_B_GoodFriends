@@ -40,10 +40,29 @@ let melems = document.querySelectorAll('.modal.fade');
 
 // Changed to ignore softDeleteModal to keep all modal script in the same file
 document
-    .querySelectorAll(".modal.fade:not(#softDeleteModal):not(#delModal)")
+    .querySelectorAll(
+        ".modal.fade:not(#softDeleteModal):not(#delModal):not(#delMainModal)"
+    )
     .forEach((elem) => {
         elem.addEventListener("show.bs.modal", launchModal);
     });
+
+function launchDeleteFriendModal(event) {
+    const button = event.relatedTarget;
+    const modal = event.currentTarget;
+
+    // Read values from the delete button
+    const friendId = button.dataset.seidoSelectedItemId;
+    const bodyText = button.dataset.seidoModalBody;
+    const useSeeds = button.dataset.useSeeds;
+    const searchFilter = button.dataset.searchFilter;
+
+    // Populate modal fields
+    modal.querySelector("#deleteFriendId").value = friendId;
+    modal.querySelector(".modal-body").textContent = bodyText;
+    modal.querySelector("#deleteUseSeeds").value = useSeeds ?? false;
+    modal.querySelector("#deleteSearchFilter").value = searchFilter ?? "";
+}
 
 
 
@@ -109,12 +128,23 @@ function deleteFriendSaveSearch(event) {
 }
 
 // Attach event
-document
-    .getElementById("delModal")
-    .addEventListener("show.bs.modal", deleteFriendSaveSearch);
 
-document
-    .getElementById("softDeleteModal")
-    .addEventListener("show.bs.modal", launchSoftDeleteModal);
+const delMainModal = document.getElementById("delMainModal");
+if (delMainModal) {
+    delMainModal.addEventListener("show.bs.modal", launchDeleteFriendModal);
+}
+
+
+const delModal = document.getElementById("delModal");
+if (delModal) {
+    delModal.addEventListener("show.bs.modal", deleteFriendSaveSearch);
+}
+
+
+const softDeleteModal = document.getElementById("softDeleteModal");
+if (softDeleteModal) {
+    softDeleteModal.addEventListener("show.bs.modal", launchSoftDeleteModal);
+}
+
 
 
