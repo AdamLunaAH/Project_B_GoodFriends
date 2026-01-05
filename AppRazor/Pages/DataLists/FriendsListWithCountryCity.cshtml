@@ -1,5 +1,5 @@
-﻿@page "/friendspetslistwithcountrycity"
-@model AppRazor.Pages.FriendsPetsListWithCountryCityModel
+﻿@page "/friendslistwithcountrycity"
+@model AppRazor.Pages.FriendsListWithCountryCityModel
 @{
     ViewData["Title"] = "List of friends with Country/City";
 }
@@ -53,10 +53,9 @@
                     <!-- This is where selected item id will be stored -->
                     <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
 
-                    <div class="col-md-3 themed-grid-head-col">Friend</div>
-                    <div class="col-md-2 themed-grid-head-col">Country</div>
-                    <div class="col-md-2 themed-grid-head-col">City</div>
-                    <div class="col-md-3 themed-grid-head-col">Pets</div>
+                    <div class="col-md-4 themed-grid-head-col">Friend Name</div>
+                    <div class="col-md-3 themed-grid-head-col">Country</div>
+                    <div class="col-md-3 themed-grid-head-col">City</div>
                     <div class="col-md-2 themed-grid-head-col">
                         <a asp-page="/Friends/EditFriend" asp-page-handler="new" class="btn btn-success btn-sm m-1"
                             type="button">New</a>
@@ -69,64 +68,45 @@
                     {
                         @foreach (var item in Model.Friends)
                         {
-                            <div class="col-md-3 themed-grid-col">
+                            <div class="col-md-4 themed-grid-col">
                                 <a asp-page="/Friends/FriendDetails" asp-route-id="@item.FriendId">
                                     @item.FirstName @item.LastName
                                 </a>
                             </div>
-
-                            <div class="col-md-2 themed-grid-col">
+                            <div class="col-md-3 themed-grid-col">
                                 @(item.Address?.Country ?? "—")
                             </div>
-
-                            <div class="col-md-2 themed-grid-col">
+                            <div class="col-md-3 themed-grid-col">
                                 @(item.Address?.City ?? "—")
                             </div>
-
-                            <div class="col-md-3 themed-grid-col text-start">
-                                @if (item.Pets != null && item.Pets.Any())
-                                {
-                                    <ul class="list-group list-group-flush">
-                                        @foreach (var pet in item.Pets)
-                                        {
-                                            <li class="list-group-item px-1 py-0">
-                                                <strong>@pet.Name</strong>
-                                                <small class="text-muted">
-                                                    (@pet.Kind, @pet.Mood)
-                                                </small>
-                                            </li>
-                                        }
-                                    </ul>
-                                }
-                                else
-                                {
-                                    <span class="text-muted fst-italic">No pets</span>
-                                }
-                            </div>
-
                             <div class="col-md-2 themed-grid-col">
+                                <!-- Short for link: asp-page="/friends/@item.FriendId/edit" -->
                                 <a asp-page="/Friends/EditFriend" asp-route-id="@item.FriendId" asp-page-handler="edit"
-                                    class="btn btn-secondary btn-sm m-1">
-                                    Edit
-                                </a>
+                                    class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
 
-                                <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
-                                    data-bs-target="#delModal" data-seido-selected-item-id="@item.FriendId"
+                                <!-- Button to trigger modal confirmation with modal in the form tag -->
+                                <button type="button"
+                                    class="btn btn-danger btn-sm m-1"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#delModal"
+                                    data-seido-selected-item-id="@item.FriendId"
                                     data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted."
-                                    data-use-seeds="@Model.UseSeeds" data-search-filter="@Model.SearchFilter"
-                                    data-country-filter="@Model.CountryFilter" data-city-filter="@Model.CityFilter"
-                                    data-sort-order="@Model.SortOrder" data-this-page-nr="@Model.ThisPageNr">
+                                    data-use-seeds="@Model.UseSeeds"
+                                    data-search-filter="@Model.SearchFilter"
+                                    data-country-filter="@Model.CountryFilter"
+                                    data-city-filter="@Model.CityFilter"
+                                    data-sort-order="@Model.SortOrder"
+                                    data-this-page-nr="@Model.ThisPageNr">
                                     Del
                                 </button>
                             </div>
                         }
-
                         <nav aria-label="Friends pagination">
                             <ul class="pagination">
 
                                 <!-- PREVIOUS -->
                                 <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
-                                    <a class="page-link" asp-page="/Friends/FriendsPetsListWithCountryCity"
+                                    <a class="page-link" asp-page="/DataLists/FriendsListWithCountryCity"
                                         asp-route-ThisPageNr="@Model.PrevPageNr" asp-route-SortOrder="@Model.SortOrder"
                                         asp-route-SearchFilter="@Model.SearchFilter"
                                         asp-route-CountryFilter="@Model.CountryFilter"
@@ -143,7 +123,7 @@
                                     bool isActive = i == Model.ThisPageNr;
 
                                     <li class="page-item @(isActive ? "active" : "")">
-                                        <a class="page-link" asp-page="/Friends/FriendsPetsListWithCountryCity"
+                                        <a class="page-link" asp-page="/DataLists/FriendsListWithCountryCity"
                                             asp-route-ThisPageNr="@i" asp-route-SortOrder="@Model.SortOrder"
                                             asp-route-SearchFilter="@Model.SearchFilter"
                                             asp-route-CountryFilter="@Model.CountryFilter"
@@ -156,7 +136,7 @@
 
                                 <!-- NEXT -->
                                 <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
-                                    <a class="page-link" asp-page="/Friends/FriendsPetsListWithCountryCity"
+                                    <a class="page-link" asp-page="/DataLists/FriendsListWithCountryCity"
                                         asp-route-ThisPageNr="@Model.NextPageNr" asp-route-SortOrder="@Model.SortOrder"
                                         asp-route-SearchFilter="@Model.SearchFilter"
                                         asp-route-CountryFilter="@Model.CountryFilter"
@@ -179,7 +159,7 @@
         </div>
     </form>
 
-    <form method="post">
+    <form method="post" asp-page-handler="DeleteFriend">
         <input type="hidden" name="FriendId" id="deleteFriendId" />
         <input type="hidden" name="UseSeeds" id="deleteUseSeeds" />
         <input type="hidden" name="SearchFilter" id="deleteSearchFilter" />
@@ -200,7 +180,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" asp-page-handler="DeleteFriend"
+                        <button type="submit"
                             class="btn btn-primary btn-danger">Ok</button>
                     </div>
                 </div>

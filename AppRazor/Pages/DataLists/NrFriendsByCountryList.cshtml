@@ -58,12 +58,12 @@
                             </div>
 
                             <div class="col-md-4 themed-grid-col">
-                                <a asp-page="/Friends/FriendsListWithCountryCity" asp-route-CountryFilter="@item.Country"
+                                <a asp-page="/DataLists/FriendsListWithCountryCity" asp-route-CountryFilter="@item.Country"
                                     asp-route-UseSeeds="@Model.UseSeeds" class="btn btn-outline-primary btn-sm me-2">
                                     Friends
                                 </a>
 
-                                <a asp-page="/Friends/FriendsPetsListWithCountryCity" asp-route-CountryFilter="@item.Country"
+                                <a asp-page="/DataLists/FriendsPetsListWithCountryCity" asp-route-CountryFilter="@item.Country"
                                     asp-route-UseSeeds="@Model.UseSeeds" class="btn btn-outline-secondary btn-sm">
                                     Friends + Pets
                                 </a>
@@ -75,7 +75,7 @@
 
                                 <!-- PREVIOUS -->
                                 <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
-                                    <a class="page-link" asp-page="/Friends/NrFriendsByCountryList"
+                                    <a class="page-link" asp-page="/DataLists/NrFriendsByCountryList"
                                         asp-route-ThisPageNr="@Model.PrevPageNr"
                                         asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                         tabindex="@(Model.ThisPageNr == 0 ? "-1" : "0")"
@@ -90,7 +90,7 @@
                                     bool isActive = i == Model.ThisPageNr;
 
                                     <li class="page-item @(isActive ? "active" : "")">
-                                        <a class="page-link" asp-page="/Friends/NrFriendsByCountryList" asp-route-ThisPageNr="@i"
+                                        <a class="page-link" asp-page="/DataLists/NrFriendsByCountryList" asp-route-ThisPageNr="@i"
                                             asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                             aria-current="@(isActive ? "page" : null)">
                                             @(i + 1)
@@ -100,7 +100,7 @@
 
                                 <!-- NEXT -->
                                 <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
-                                    <a class="page-link" asp-page="/Friends/NrFriendsByCountryList"
+                                    <a class="page-link" asp-page="/DataLists/NrFriendsByCountryList"
                                         asp-route-ThisPageNr="@Model.NextPageNr"
                                         asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
                                         tabindex="@(Model.ThisPageNr >= Model.NrOfPages - 1 ? "-1" : "0")"
