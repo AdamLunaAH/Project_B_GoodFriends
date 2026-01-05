@@ -110,6 +110,7 @@
                                     Edit
                                 </a>
 
+                                <!-- Button to trigger modal confirmation with modal -->
                                 <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
                                     data-bs-target="#delModal" data-seido-selected-item-id="@item.FriendId"
                                     data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted."
@@ -179,32 +180,31 @@
         </div>
     </form>
 
-    <form method="post">
-        <input type="hidden" name="FriendId" id="deleteFriendId" />
-        <input type="hidden" name="UseSeeds" id="deleteUseSeeds" />
-        <input type="hidden" name="SearchFilter" id="deleteSearchFilter" />
-        <input type="hidden" name="CountryFilter" id="deleteCountryFilter" />
-        <input type="hidden" name="CityFilter" id="deleteCityFilter" />
-        <input type="hidden" name="SortOrder" id="deleteSortOrder" />
-        <input type="hidden" name="ThisPageNr" id="deleteThisPageNr" />
-        <!-- Modal in the form tag -->
-        <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="softModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title text-danger" id="softModalLabel">Confirm deletion</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        Hello from modal
-                    </div>
-                    <div class="modal-footer">
+    <!-- Modal -->
+    <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="delModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger" id="delModalLabel">Confirm deletion</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Delete Friend
+                </div>
+                <div class="modal-footer">
+                    <form method="post" asp-page-handler="DeleteFriendWithPet">
+                        <input type="hidden" name="FriendId" id="deleteFriendId" />
+                        <input type="hidden" name="UseSeeds" id="deleteUseSeeds" />
+                        <input type="hidden" name="SearchFilter" id="deleteSearchFilter" />
+                        <input type="hidden" name="CountryFilter" id="deleteCountryFilter" />
+                        <input type="hidden" name="CityFilter" id="deleteCityFilter" />
+                        <input type="hidden" name="SortOrder" id="deleteSortOrder" />
+                        <input type="hidden" name="ThisPageNr" id="deleteThisPageNr" />
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" asp-page-handler="DeleteFriend"
-                            class="btn btn-primary btn-danger">Ok</button>
-                    </div>
+                        <button type="submit" class="btn btn-danger">Ok</button>
+                    </form>
                 </div>
             </div>
         </div>
-    </form>
+    </div>
 </div>

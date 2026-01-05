@@ -30,8 +30,6 @@ namespace AppRazor.Pages
         [BindProperty(SupportsGet = true)]
         public FriendSortOrder SortOrder { get; set; } = FriendSortOrder.Name;
 
-
-
         public List<IFriend> Friends { get; set; }
 
         public int NrOfFriends { get; set; }
@@ -110,12 +108,12 @@ namespace AppRazor.Pages
 
 
 
-        public async Task<IActionResult> OnPostDeleteFriend(Guid FriendId)
+        public async Task<IActionResult> OnPostDeleteFriendWithoutPet(Guid FriendId, bool UseSeeds, string SearchFilter, string CountryFilter, string CityFilter, FriendSortOrder SortOrder, int ThisPageNr)
         {
             await _service.DeleteFriendAsync(FriendId);
 
             //Use the Service
-            var resp = await _service.ReadFriendsWithCountryCityAsync(UseSeeds,false, SearchFilter, CountryFilter, CityFilter, SortOrder, ThisPageNr, PageSize);
+            var resp = await _service.ReadFriendsWithCountryCityAsync(UseSeeds, false, SearchFilter, CountryFilter, CityFilter, SortOrder, ThisPageNr, PageSize);
             Friends = resp.PageItems;
             NrOfFriends = resp.DbItemsCount;
 
