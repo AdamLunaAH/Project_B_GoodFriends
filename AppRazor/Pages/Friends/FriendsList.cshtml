@@ -66,9 +66,7 @@
                                     data-bs-toggle="modal"
                                     data-bs-target="#delModal"
                                     data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted."
-                                    data-seido-selected-item-id="@item.FriendId"
-                                    data-use-seeds="@Model.UseSeeds"
-                                    data-search-filter="@Model.SearchFilter">
+                                    data-seido-selected-item-id="@item.FriendId">
                                     Del
                                 </button>
                             </div>
@@ -127,8 +125,6 @@
 
     <form method="post">
         <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
-        <input type="hidden" name="UseSeeds" id="deleteUseSeeds" />
-        <input type="hidden" name="SearchFilter" id="deleteSearchFilter" />
         <!-- Modal in the form tag -->
         <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="softModalLabel" aria-hidden="true">
             <div class="modal-dialog">
