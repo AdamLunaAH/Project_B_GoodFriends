@@ -54,6 +54,13 @@ function launchSoftDeleteModal(event) {
 
     // Read data from button
     const handler = btn.dataset.seidoHandler;
+    let idTarget;
+    if (handler === "DeletePet")
+        idTarget = document.getElementById("petIdTarget");
+    else if (handler === "DeleteQuote")
+        idTarget = document.getElementById("quoteIdTarget");
+    else if (handler === "DeleteAddress")
+        idTarget = document.getElementById("addressIdTarget");
     const id = btn.dataset.seidoId;
     const title = btn.dataset.seidoModalTitle;
     const body = btn.dataset.seidoModalBody;
@@ -67,9 +74,9 @@ function launchSoftDeleteModal(event) {
     form.setAttribute("action", `?handler=${handler}`);
 
     // Set correct hidden ID
-    const idTarget = document.querySelector(
-        "[data-seido-selected-item-id-target]"
-    );
+    // const idTarget = document.querySelector(
+    //     "[data-seido-selected-item-id-target]"
+    // );
     idTarget.value = id;
 }
 

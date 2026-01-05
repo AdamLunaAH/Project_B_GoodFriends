@@ -78,7 +78,7 @@
                     <h3 class="pb-2">Pets</h3>
 
                     <!-- This is the parameter that will be sent to Post when item is clicked -->
-                    <input type="hidden" name="petId" data-seido-selected-item-id-target />
+                    <input type="hidden" id="petIdTarget" name="petId" data-seido-selected-item-id-target />
 
                     <div class="row mb-2 text-center">
                         <div class="col-md-3 themed-grid-head-col">Name</div>
@@ -130,16 +130,11 @@
                                 id="abc">
 
                                 <!-- Hidden fields so they are preserved by the Modelbinder -->
-                                <input asp-for="FriendInput.Pets[k].StatusIM" value="@Model.FriendInput.Pets[k].StatusIM"
-                                    class="form-control" type="hidden" />
-                                <input asp-for="FriendInput.Pets[k].PetId" value="@Model.FriendInput.Pets[k].PetId"
-                                    class="form-control" type="hidden" />
-                                <input asp-for="FriendInput.Pets[k].Name" value="@Model.FriendInput.Pets[k].Name"
-                                    class="form-control" type="hidden" />
-                                <input asp-for="FriendInput.Pets[k].Kind" value="@Model.FriendInput.Pets[k].Kind"
-                                    class="form-control" type="hidden" />
-                                <input asp-for="FriendInput.Pets[k].Mood" value="@Model.FriendInput.Pets[k].Mood"
-                                    class="form-control" type="hidden" />
+                                <input asp-for="FriendInput.Pets[k].StatusIM" value="@Model.FriendInput.Pets[k].StatusIM" class="form-control" type="hidden" />
+                                <input asp-for="FriendInput.Pets[k].PetId" value="@Model.FriendInput.Pets[k].PetId" class="form-control" type="hidden" />
+                                <input asp-for="FriendInput.Pets[k].Name" value="@Model.FriendInput.Pets[k].Name" class="form-control" type="hidden" />
+                                <input asp-for="FriendInput.Pets[k].Kind" value="@Model.FriendInput.Pets[k].Kind" class="form-control" type="hidden" />
+                                <input asp-for="FriendInput.Pets[k].Mood" value="@Model.FriendInput.Pets[k].Mood" class="form-control" type="hidden" />
 
                                 <div class="col-md-3 themed-grid-col">@Model.FriendInput.Pets[k].Name</div>
                                 <div class="col-md-3 themed-grid-col">@Model.FriendInput.Pets[k].Kind</div>
@@ -169,15 +164,12 @@
                                 <div class="form-floating col-md-4 themed-grid-col">
 
                                     <!--Fields to edit -->
-                                    <input asp-for="FriendInput.Pets[k].editPetName" class="form-control"
-                                        value="@Model.FriendInput.Pets[k].editPetName" />
+                                    <input asp-for="FriendInput.Pets[k].editPetName" class="form-control" value="@Model.FriendInput.Pets[k].editPetName" />
                                     <span asp-validation-for="FriendInput.Pets[k].editPetName" class="invalid-feedback"></span>
                                     <label for="FriendInput.Pets[@k].editPetName">Name</label>
-
                                 </div>
                                 <div class="form-floating col-md-3 themed-grid-col">
-                                    <select class="form-control" asp-for="FriendInput.Pets[k].editPetKind"
-                                        asp-items="@Model.PetKindItems">
+                                    <select class="form-control" asp-for="FriendInput.Pets[k].editPetKind" asp-items="@Model.PetKindItems">
                                         <option>Select Kind</option>
                                     </select>
                                     <span asp-validation-for="FriendInput.Pets[k].editPetKind" class="invalid-feedback"></span>
@@ -207,7 +199,7 @@
                 <div class="row g-1">
                     <h3 class="pb-2">Quotes</h3>
                     <!-- This is the parameter to a Post-->
-                    <input type="hidden" name="quoteId" data-seido-selected-item-id-target />
+                    <input type="hidden" id="quoteIdTarget" name="quoteId" data-seido-selected-item-id-target />
 
 
                     <div class="row mb-2 text-center">
@@ -248,10 +240,6 @@
                                 <input asp-for="FriendInput.Quotes[k].StatusIM" value="@Model.FriendInput.Quotes[k].StatusIM"
                                     class="form-control" type="hidden" />
                                 <input asp-for="FriendInput.Quotes[k].QuoteId" value="@Model.FriendInput.Quotes[k].QuoteId"
-                                    class="form-control" type="hidden" />
-                                <input asp-for="FriendInput.Quotes[k].QuoteText" value="@Model.FriendInput.Quotes[k].QuoteText"
-                                    class="form-control" type="hidden" />
-                                <input asp-for="FriendInput.Quotes[k].Author" value="@Model.FriendInput.Quotes[k].Author"
                                     class="form-control" type="hidden" />
                                 <input asp-for="FriendInput.Quotes[k].QuoteText" value="@Model.FriendInput.Quotes[k].QuoteText"
                                     class="form-control" type="hidden" />
@@ -306,7 +294,7 @@
 
                 <div class="row g-1">
                     <!-- This is the parameter to a Post-->
-                    <input type="hidden" name="addressId" data-seido-selected-item-id-target />
+                    <input type="hidden" id="addressIdTarget" name="addressId" data-seido-selected-item-id-target />
                     <h3 class="pb-2">Address</h3>
 
                     <div class="row mb-2 text-center">

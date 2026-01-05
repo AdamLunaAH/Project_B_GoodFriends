@@ -559,7 +559,7 @@ namespace AppRazor.Pages
             [Required(ErrorMessage = "You must provide a quote text")]
             public string editQuoteText { get; set; }
 
-            [Required(ErrorMessage = "You must provide a author")]
+            // [Required(ErrorMessage = "You must provide a author")]
             public string editAuthor { get; set; }
 
             public QuoteIM() { }
