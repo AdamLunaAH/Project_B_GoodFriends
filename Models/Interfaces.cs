@@ -1,5 +1,6 @@
 namespace Models.Interfaces;
 
+// Sorting order options for friends
 public enum FriendSortOrder
 {
     Name = 0,

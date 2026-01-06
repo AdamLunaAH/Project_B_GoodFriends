@@ -20,6 +20,7 @@ public class FriendsDbRepos
         _dbContext = context;
     }
 
+    // Read friends with country and city filters
     public async Task<ResponsePageDto<IFriend>> ReadFriendsWithCountryCityAsync(
     bool seeded,
     bool flat,
@@ -114,6 +115,7 @@ public class FriendsDbRepos
         };
     }
 
+    // Read friends and pets with country and city filters
     public async Task<ResponsePageDto<IFriend>> ReadFriendsPetsWithCountryCityAsync(
         bool seeded,
         bool flat,
