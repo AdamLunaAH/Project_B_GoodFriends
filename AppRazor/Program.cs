@@ -6,6 +6,7 @@ using Encryption.Extensions;
 using Services.Interfaces;
 using Models.Interfaces;
 using Models.Authorization;
+using Microsoft.AspNetCore.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -60,6 +61,9 @@ builder.Services.AddHttpClient(name: "FriendsWebApi", configureClient: options =
             mediaType: "application/json",
             quality: 1.0));
 });
+
+// Model Authorization
+builder.Services.AddSingleton<IAuthorizationHandler, FriendsAuthorizationHandler>();
 
 //Used for Identity email verification
 builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, EmailService>();

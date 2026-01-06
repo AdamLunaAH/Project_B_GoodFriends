@@ -1,7 +1,13 @@
 ﻿@page "/friend/{id:guid}"
+@using Microsoft.AspNetCore.Authorization;
+@using Microsoft.AspNetCore.Identity;
+@using Models.Authorization;
+
+@inject IAuthorizationService _authService;
 @model AppRazor.Pages.FriendDetailsModel
 @{
     ViewData["Title"] = "View friend";
+    var authResult = await _authService.AuthorizeAsync(User, Model.Friend, CrudOperations.Delete);
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @attribute [IgnoreAntiforgeryToken]
@@ -9,7 +15,7 @@
 <div class="container px-4 py-4" id="view-friend">
     <h2 class="pb-2 border-bottom">
         View details of a friend
-        <a asp-page="/Friends/EditFriend" asp-route-id="@Model.Friend.FriendId">
+        <a asp-page="/Members/EditFriend" asp-route-id="@Model.Friend.FriendId">
             <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
                 <use xlink:href="#edit" />
             </svg>
