@@ -1,0 +1,9 @@
+From: test@test.com
+Date: Tue, 06 Jan 2026 16:25:58 +0100
+Subject: Confirm your email
+Message-Id: <UEJ4A7TB6SU4.1411538NQ7EQ1@luna-pc>
+To: adam.a-h@hotmail.com
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+Please confirm your account by <a href='https://localhost:5101/Account/ConfirmEmail?userId=c2b672cc-539b-490d-60a3-08de4d37e49f&code=Q2ZESjhONjVzV29qNGRKRnBGSEhHd3hTV0pKNGp1TDFaa1NzclU2OFJJWUZmbDl4a2NrQkVvQitwU1k3UWRGYTAxdjVFOHVyQVBTV3hFNEhja2pDYzJsS2RRdUt2MU9WK3B0MXFYRXB3MmU4eVZGTTdCWWlwam1mSnhuOUFNTGxmbklkdjByRUJZeXNQd0hvSnZIa2J1VW1NVEZRNk42dlhHREIxTkFadXcySXhVMDcwY1R6WXR1OGRRVjRKck9ISDZTalAyd2VMcEoyL2VGbkJWTTRKMFZGQzJHM1dNQ0V1d1VjY3BPLy8wQmRsNE03d3c0ZVFaV0U5V2RvL1pMdVBDdWlzZz09&returnUrl=%2F'>clicking here</a>.
