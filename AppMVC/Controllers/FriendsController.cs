@@ -58,7 +58,7 @@ namespace AppMVC.Controllers
             };
 
             await LoadFriends(vm);
-            return View(vm);
+            return View("Friends", vm);
         }
 
 
