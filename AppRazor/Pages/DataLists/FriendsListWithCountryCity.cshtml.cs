@@ -1,15 +1,18 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 using Models.Interfaces;
 using Services;
 using Services.Interfaces;
+using Models.Authorization;
 
 namespace AppRazor.Pages
 {
     // PageModel for Friends list with Country and City filters
     public class FriendsListWithCountryCityModel : PageModel
     {
+        private readonly IAuthorizationService _authorizationService;
         readonly IFriendsService _service = null;
         readonly ILogger<FriendsListWithCountryCityModel> _logger = null;
 
@@ -71,7 +74,7 @@ namespace AppRazor.Pages
             return Page();
         }
 
-        // Pagination 
+        // Pagination
         private void UpdatePagination(int nrOfItems)
         {
             NrOfPages = (int)Math.Ceiling((double)nrOfItems / PageSize);
@@ -111,7 +114,13 @@ namespace AppRazor.Pages
         // Delete Friend on page FriendsListWithCountryCity
         public async Task<IActionResult> OnPostDeleteFriendWithoutPet(Guid FriendId, bool UseSeeds, string SearchFilter, string CountryFilter, string CityFilter, FriendSortOrder SortOrder, int ThisPageNr)
         {
-            await _service.DeleteFriendAsync(FriendId);
+            var fr = (await _service.DeleteFriendAsync(FriendId)).Item;
+            var result = await _authorizationService.AuthorizeAsync(User, fr, CrudOperations.Delete);
+
+            if (!result.Succeeded)
+            {
+                return Forbid();
+            }
 
             //Use the Service
             var resp = await _service.ReadFriendsWithCountryCityAsync(UseSeeds, false, SearchFilter, CountryFilter, CityFilter, SortOrder, ThisPageNr, PageSize);
@@ -125,10 +134,11 @@ namespace AppRazor.Pages
         }
 
         //Inject services just like in WebApi
-        public FriendsListWithCountryCityModel(IFriendsService service, ILogger<FriendsListWithCountryCityModel> logger)
+        public FriendsListWithCountryCityModel(IFriendsService service, ILogger<FriendsListWithCountryCityModel> logger, IAuthorizationService authorizationService)
         {
             _service = service;
             _logger = logger;
+            _authorizationService = authorizationService;
         }
     }
 }
