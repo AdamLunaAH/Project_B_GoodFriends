@@ -5,6 +5,7 @@ using DbRepos;
 using Encryption.Extensions;
 using Services.Interfaces;
 using Models.Interfaces;
+using Models.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +25,17 @@ builder.Services.AddUserBasedDbContext();
 builder.Services.AddVersionInfo();
 builder.Services.AddEnvironmentInfo();
 
-#region Injecting a dependency service to read MusicWebApi
+// Add IdentityServices to DbContext.MainDbContext
+builder.Services.AddDefaultIdentity<User>(options =>
+{
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.SignIn.RequireConfirmedAccount = false;
+}).AddEntityFrameworkStores<DbContext.MainDbContext>();
+
+#region Injecting a dependency service to read FriendsWebApi
 builder.Services.AddHttpClient(name: "FriendsWebApi", configureClient: options =>
 {
     options.BaseAddress = new Uri(builder.Configuration["DataService:WebApiBaseUri"]);
@@ -33,6 +44,9 @@ builder.Services.AddHttpClient(name: "FriendsWebApi", configureClient: options =
             mediaType: "application/json",
             quality: 1.0));
 });
+
+//Used for Identity email verification
+builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, EmailService>();
 
 //Inject DbRepos and Services
 builder.Services.AddScoped<AdminDbRepos>();

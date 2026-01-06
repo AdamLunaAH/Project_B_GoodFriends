@@ -5,6 +5,7 @@ using DbRepos;
 using Encryption.Extensions;
 using Services.Interfaces;
 using Models.Interfaces;
+using Models.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +26,16 @@ builder.Services.AddUserBasedDbContext();
 builder.Services.AddVersionInfo();
 builder.Services.AddEnvironmentInfo();
 
+// Add IdentityServices to DbContext.MainDbContext
+builder.Services.AddDefaultIdentity<User>(options =>
+{
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.SignIn.RequireConfirmedAccount = false;
+}).AddEntityFrameworkStores<DbContext.MainDbContext>();
+
 #region HttpClient
 builder.Services.AddHttpClient("FriendsWebApi", options =>
 {
@@ -33,6 +44,9 @@ builder.Services.AddHttpClient("FriendsWebApi", options =>
         new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json", 1.0));
 });
 #endregion
+
+//Used for Identity email verification
+builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, EmailService>();
 
 #region Repositories
 builder.Services.AddScoped<AdminDbRepos>();

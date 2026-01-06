@@ -122,6 +122,21 @@
                         Seed
                     </a>
                 </li>
+                <li class="nav-item"><a href="~/Account/Register" class="nav-link">Register</a></li>
+                @* @if (!User.Identity.IsAuthenticated)
+                {
+                    <li class="nav-item"><a href="~/Account/Login" class="nav-link">Login</a></li>
+                    <li class="nav-item"><a href="~/Account/Register" class="nav-link">Register</a></li>
+                }
+                else
+                {
+                    <li class="nav-item"><a href="~/Members/SelectDataSource" class="nav-link">Select datasource</a></li>
+                    <li class="nav-item"><a href="~/Members/Seed" class="nav-link">Seed</a></li>
+
+                    var usr = await userManager.GetUserAsync(User);
+                    <li class="nav-item"><a href="~/Account/Logout" class="nav-link">@usr.FirstName Logout</a></li>
+                } *@
+
             </ul>
         </header>
     </div>
