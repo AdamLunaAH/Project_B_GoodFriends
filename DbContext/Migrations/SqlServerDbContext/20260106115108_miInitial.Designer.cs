@@ -12,7 +12,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DbContext.Migrations.SqlServerDbContext
 {
     [DbContext(typeof(MainDbContext.SqlServerDbContext))]
+<<<<<<<< HEAD:DbContext/Migrations/SqlServerDbContext/20260106115108_miInitial.Designer.cs
     [Migration("20260106115108_miInitial")]
+========
+    [Migration("20260106151636_miInitial")]
+>>>>>>>> main-last-func:DbContext/Migrations/SqlServerDbContext/20260106151636_miInitial.Designer.cs
     partial class miInitial
     {
         /// <inheritdoc />

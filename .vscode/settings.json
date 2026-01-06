@@ -1,4 +1,4 @@
 {
     "appService.defaultWebAppToDeploy": "",
-    "appService.deploySubpath": "AppWebApi/publish"
+    "appService.deploySubpath": "AppRazor/publish"
 }
