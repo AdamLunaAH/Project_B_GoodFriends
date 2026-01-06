@@ -24,7 +24,7 @@ builder.Services.AddUserBasedDbContext();
 builder.Services.AddVersionInfo();
 builder.Services.AddEnvironmentInfo();
 
-#region Injecting a dependency service to read MusicWebApi
+#region Injecting a dependency service to read FriendWebApi
 builder.Services.AddHttpClient(name: "FriendsWebApi", configureClient: options =>
 {
     options.BaseAddress = new Uri(builder.Configuration["DataService:WebApiBaseUri"]);
