@@ -3,7 +3,7 @@ using Models.Interfaces;
 
 namespace Models.Authorization;
 
-public class User : IdentityUser<Guid>, IUser
+public class User : IdentityUser<Guid>
 // ,IUser
 {
     // public Guid UserId { get; set; }
