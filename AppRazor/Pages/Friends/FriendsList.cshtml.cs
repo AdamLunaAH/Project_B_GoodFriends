@@ -7,6 +7,7 @@ using Services.Interfaces;
 
 namespace AppRazor.Pages
 {
+    // Friends list page model
     public class FriendsListModel : PageModel
     {
         readonly IFriendsService _service = null;
@@ -59,7 +60,7 @@ namespace AppRazor.Pages
             return Page();
         }
 
-
+        // Pagination
         private void UpdatePagination(int nrOfItems)
         {
             NrOfPages = (int)Math.Ceiling((double)nrOfItems / PageSize);
@@ -95,20 +96,7 @@ namespace AppRazor.Pages
         }
 
 
-        // public async Task<IActionResult> OnPostSearch()
-        // {
-        //     //Use the Service
-        //     var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-        //     Friends = resp.PageItems;
-        //     NrOfFriends = resp.DbItemsCount;
-
-        //     //Pagination
-        //     UpdatePagination(resp.DbItemsCount);
-
-        //     //Page is rendered as the postback is part of the form tag
-        //     return Page();
-        // }
-
+        // Delete Friend
         public async Task<IActionResult> OnPostDeleteFriend(Guid FriendId)
         {
             await _service.DeleteFriendAsync(FriendId);

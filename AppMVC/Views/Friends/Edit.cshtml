@@ -3,18 +3,20 @@
     ViewData["Title"] = (Model.IsHandler == "edit" ? "Edit friend" : "Create new friend");
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-<!-- Page edit-friend -->
+<!-- Page edit friend -->
 <div class="container px-4 py-4" id="edit-friend">
     <form class="needs-validation" method="post" novalidate>
         @Html.AntiForgeryToken()
         <h2 class="pb-2 border-bottom">
-            @* @(Model.IsNew ? "Create new friend" : "Edit friend") *@
+            <!-- Title, changes on new friend or change friend -->
             @Model.PageHeader
+            <!-- Save changes button -->
             <button class="btn btn-primary-outline" type="submit" asp-action="Save" asp-controller="Friends">
                 <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
                     <use xlink:href="#save" />
                 </svg>
             </button>
+            <!-- Undo changes button -->
             <button class="btn btn-primary-outline" type="submit" asp-action="Undo" asp-controller="Friends">
                 <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
                     <use xlink:href="#undo" />
@@ -150,7 +152,7 @@
                                         Edit
                                     </button>
 
-                                    <!-- Button trigger post DeletePet -->
+                                    <!-- Button trigger modal for confirmation but doesnt deletes until saved -->
                                     <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
                                         data-bs-target="#softDeleteModal" data-seido-handler="DeletePet"
                                         data-seido-param="petId" data-seido-id="@Model.FriendInput.Pets[k].PetId"
@@ -166,7 +168,7 @@
 
                                 <div class="form-floating col-md-4 themed-grid-col">
 
-                                    <!--Fields to edit -->
+                                    <!-- Fields to edit -->
                                     <input asp-for="FriendInput.Pets[k].editPetName" class="form-control"
                                         value="@Model.FriendInput.Pets[k].editPetName" />
                                     <span asp-validation-for="FriendInput.Pets[k].editPetName" class="invalid-feedback"></span>
@@ -263,7 +265,7 @@
                                         data-seido-selected-item-id="@Model.FriendInput.Quotes[k].QuoteId">
                                         Edit
                                     </button>
-                                    <!-- Button trigger post DeleteQuote -->
+                                    <!-- Button trigger modal for confirmation but doesnt deletes until saved -->
                                     <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
                                         data-bs-target="#softDeleteModal" data-seido-handler="DeleteQuote"
                                         data-seido-param="quoteId" data-seido-id="@Model.FriendInput.Quotes[k].QuoteId"
@@ -346,7 +348,7 @@
                         </div>
                     </div>
 
-                    @* @for (int k = 0; k < Model.FriendInput.Address.Count; k++) *@
+
                     @if (Model.FriendInput?.Address != null)
                     {
 
@@ -377,7 +379,7 @@
                                     data-seido-selected-item-id="@Model.FriendInput.Address.AddressId">
                                     Edit
                                 </button>
-                                <!-- Button trigger post DeleteAddress -->
+                                <!-- Button trigger modal for confirmation but doesnt deletes until saved -->
                                 <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
                                     data-bs-target="#softDeleteModal" data-seido-handler="DeleteAddress"
                                     data-seido-param="addressId" data-seido-id="@Model.FriendInput.Address.AddressId"
@@ -428,7 +430,7 @@
             </div>
         </div>
 
-        <!-- Soft delete modal (Pet / Quote / Address) -->
+        <!-- Soft delete modal (Pet / Quote / Address), data in the modal is overriten with data from the "Del"-button with script from Modal.js  -->
         <div class="modal fade" id="softDeleteModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -447,7 +449,7 @@
                             Cancel
                         </button>
 
-                        <!-- IMPORTANT -->
+
                         <button type="submit" class="btn btn-danger">
                             Remove
                         </button>

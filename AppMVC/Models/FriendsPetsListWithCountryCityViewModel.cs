@@ -7,6 +7,7 @@ using Services.Interfaces;
 
 namespace AppMVC.Models
 {
+    // ViewModel for Friends and Pets list view with Country and City filters
     public class FriendsPetsListWithCountryCityViewModel
     {
 
@@ -44,9 +45,7 @@ namespace AppMVC.Models
 
         public int MaxVisiblePages { get; } = 10;
 
-
-        //ModelBinding for the form
-
+        // Pagination
         public void UpdatePagination(int nrOfItems)
         {
             NrOfPages = (int)Math.Ceiling((double)nrOfItems / PageSize);
@@ -81,7 +80,6 @@ namespace AppMVC.Models
             }
         }
 
-        //Inject services just like in WebApi
         public FriendsPetsListWithCountryCityViewModel()
         { }
     }

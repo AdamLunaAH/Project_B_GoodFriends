@@ -5,13 +5,13 @@
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @attribute [IgnoreAntiforgeryToken]
-<!-- Page List of friends -->
+<!-- Page List of friends and pets with Country/City -->
 <div class="container px-4 py-4" id="list-of-friends">
-    <h2 class="pb-2 border-bottom">List of Friends</h2>
+    <h2 class="pb-2 border-bottom">List of Friends and Pets with Country</h2>
 
     <p>Below are the friends in the database.</p>
     <p>The database contains @Model.NrOfFriends friends with the search criteria</p>
-
+    <!-- Form for filters and list -->
     <form method="get" class="needs-validation" novalidate>
         <label class="form-check-label" for="UseSeeds">Use seeded data</label>
         <input asp-for="UseSeeds" class="form-check-input" type="checkbox" />
@@ -54,14 +54,14 @@
                     </div>
                 </div>
                 <div class="row mb-2 text-center">
-                    <!-- This is where selected item id will be stored -->
-                    <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
 
+                    <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
                     <div class="col-md-3 themed-grid-head-col">Friend</div>
                     <div class="col-md-2 themed-grid-head-col">Country</div>
                     <div class="col-md-2 themed-grid-head-col">City</div>
                     <div class="col-md-3 themed-grid-head-col">Pets</div>
                     <div class="col-md-2 themed-grid-head-col">
+                        <!-- New Friend button -->
                         <a asp-page="/Friends/EditFriend" asp-page-handler="new" class="btn btn-success btn-sm m-1"
                             type="button">New</a>
                     </div>
@@ -71,6 +71,7 @@
 
                     @if (Model.Friends != null)
                     {
+                        <!-- List of Friends -->
                         @foreach (var item in Model.Friends)
                         {
                             <div class="col-md-3 themed-grid-col">
@@ -129,7 +130,7 @@
                         <nav aria-label="Friends pagination">
                             <ul class="pagination">
 
-                                <!-- PREVIOUS -->
+                                <!-- Previous page -->
                                 <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
                                     <a class="page-link" asp-page="/DataLists/FriendsPetsListWithCountryCity"
                                         asp-route-ThisPageNr="@Model.PrevPageNr" asp-route-SortOrder="@Model.SortOrder"
@@ -142,7 +143,7 @@
                                     </a>
                                 </li>
 
-                                <!-- PAGE WINDOW -->
+                                <!-- Page numbers -->
                                 @for (int i = Model.StartPage; i <= Model.EndPage; i++)
                                 {
                                     bool isActive = i == Model.ThisPageNr;
@@ -159,7 +160,7 @@
                                     </li>
                                 }
 
-                                <!-- NEXT -->
+                                <!-- Next page -->
                                 <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
                                     <a class="page-link" asp-page="/DataLists/FriendsPetsListWithCountryCity"
                                         asp-route-ThisPageNr="@Model.NextPageNr" asp-route-SortOrder="@Model.SortOrder"
@@ -184,7 +185,7 @@
         </div>
     </form>
 
-    <!-- Modal -->
+    <!-- Modal in the form tag, deletes the friend after confirmation, but saves the search filters -->
     <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="delModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -196,6 +197,7 @@
                     Delete Friend
                 </div>
                 <div class="modal-footer">
+                    <!-- Form for deletion -->
                     <form method="post" asp-page-handler="DeleteFriendWithPet">
                         <input type="hidden" name="FriendId" id="deleteFriendId" />
                         <input type="hidden" name="UseSeeds" id="deleteUseSeeds" />

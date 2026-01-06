@@ -13,22 +13,18 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AppMVC.Models
 {
+    // ViewModel for Friend edit view
     public class FriendEditViewModel
     {
-
-
         [BindProperty(SupportsGet = true)]
         public Guid? Id { get; set; }
         public string IsHandler => Id.HasValue ? "edit" : "new";
-        // public bool IsNew => !Id.HasValue;
-        // public bool IsEdit => Id.HasValue;
 
         //InputModel (IM) is locally declared classes that contains ONLY the properties of the Model
         //that are bound to the <form> tag
         //EVERY property must be bound to an <input> tag in the <form>
         [BindProperty]
         public FriendIM FriendInput { get; set; }
-
 
         //I also use BindProperty to keep between several posts, bound to hidden <input> field
         [BindProperty]
@@ -38,7 +34,6 @@ namespace AppMVC.Models
         //Notice how it will be populate every time the class is instansiated, i.e. before every get and post
 
         public List<SelectListItem> PetMoodItems { set; get; } = new List<SelectListItem>().PopulateSelectList<AnimalMood>();
-
         public List<SelectListItem> PetKindItems { set; get; } = new List<SelectListItem>().PopulateSelectList<AnimalKind>();
 
         //For Validation
@@ -128,9 +123,6 @@ namespace AppMVC.Models
             public AnimalKind editPetKind { get; set; }
             [Required(ErrorMessage = "You must enter an animal mood")]
             public AnimalMood editPetMood { get; set; }
-
-            // [Range(1900, 2024, ErrorMessage = "You must provide a year between 1900 and 2024")]
-            // public int editReleaseYear { get; set; }
 
             public PetIM() { }
             public PetIM(PetIM original)
@@ -270,20 +262,17 @@ namespace AppMVC.Models
             [DataType(DataType.Date)]
             public DateTime? Birthday { get; set; }
 
-            // Collections are NEVER null
             public List<PetIM> Pets { get; private set; }
             public List<QuoteIM> Quotes { get; private set; }
 
             // Single navigation
             public AddressIM Address { get; set; }
 
-            // Always available for binding
             public PetIM NewPet { get; set; }
             public QuoteIM NewQuote { get; set; }
             public AddressIM NewAddress { get; set; }
 
             #region Constructors
-
 
             // Used for "New Friend"
             public FriendIM()
@@ -309,7 +298,6 @@ namespace AppMVC.Models
                 Email = model.Email ?? string.Empty;
                 Birthday = model.Birthday;
 
-                // EF nav props MAY be null → safe projections
                 Pets.AddRange(model.Pets?.Select(p => new PetIM(p)) ?? Enumerable.Empty<PetIM>());
                 Quotes.AddRange(model.Quotes?.Select(q => new QuoteIM(q)) ?? Enumerable.Empty<QuoteIM>());
                 Address = model.Address != null ? new AddressIM(model.Address) : null;

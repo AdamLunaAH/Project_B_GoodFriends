@@ -7,6 +7,7 @@ using Services.Interfaces;
 
 namespace AppRazor.Pages
 {
+    // Friend details page model
     public class FriendDetailsModel : PageModel
     {
         //Just like for WebApi
@@ -62,7 +63,7 @@ namespace AppRazor.Pages
 
             Pets = model.Pets?.ToList() ?? new List<IPet>();
             Quotes = model.Quotes?.ToList() ?? new List<IQuote>();
-            Address = model.Address; //can be null
+            Address = model.Address; 
         }
     }
 

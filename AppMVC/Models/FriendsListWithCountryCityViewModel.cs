@@ -7,6 +7,7 @@ using Services.Interfaces;
 
 namespace AppMVC.Models
 {
+    // ViewModel for Friends list view with Country and City filters
     public class FriendsListWithCountryCityViewModel
     {
         [BindProperty(SupportsGet = true)]
@@ -26,13 +27,8 @@ namespace AppMVC.Models
 
         [BindProperty(SupportsGet = true)]
         public FriendSortOrder SortOrder { get; set; } = FriendSortOrder.Name;
-
-
-
         public List<IFriend> Friends { get; set; }
-
         public int NrOfFriends { get; set; }
-
         //Pagination
         public int NrOfPages { get; set; }
         public int PageSize { get; } = 10;
@@ -42,7 +38,6 @@ namespace AppMVC.Models
         public int NrVisiblePages { get; set; } = 0;
         public int StartPage { get; set; }
         public int EndPage { get; set; }
-
         public int MaxVisiblePages { get; } = 10;
 
 

@@ -7,6 +7,7 @@ using Services.Interfaces;
 
 namespace AppRazor.Pages
 {
+    // PageModel for Friends and Pets list with Country and City filters
     public class FriendsPetsListWithCountryCityModel : PageModel
     {
         readonly IFriendsService _service = null;
@@ -70,7 +71,7 @@ namespace AppRazor.Pages
             return Page();
         }
 
-
+        // Pagination
         private void UpdatePagination(int nrOfItems)
         {
             NrOfPages = (int)Math.Ceiling((double)nrOfItems / PageSize);
@@ -105,21 +106,7 @@ namespace AppRazor.Pages
             }
         }
 
-
-        // public async Task<IActionResult> OnPostSearch()
-        // {
-        //     //Use the Service
-        //     var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-        //     Friends = resp.PageItems;
-        //     NrOfFriends = resp.DbItemsCount;
-
-        //     //Pagination
-        //     UpdatePagination(resp.DbItemsCount);
-
-        //     //Page is rendered as the postback is part of the form tag
-        //     return Page();
-        // }
-
+    
         public async Task<IActionResult> OnPostDeleteFriendWithPet(Guid FriendId, bool UseSeeds, string SearchFilter, string CountryFilter, string CityFilter, FriendSortOrder SortOrder, int ThisPageNr)
         {
             await _service.DeleteFriendAsync(FriendId);

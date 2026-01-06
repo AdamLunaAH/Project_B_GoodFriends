@@ -6,6 +6,7 @@ using Services.Interfaces;
 
 namespace AppRazor.Pages
 {
+    // Seeder page model
     public class SeedModel : PageModel
     {
         //Just like for WebApi
@@ -13,6 +14,7 @@ namespace AppRazor.Pages
         readonly ILogger<SeedModel> _logger = null;
 
         public int NrOfFriends => nrOfFriends().Result;
+        // Get total number of friends
         private async Task<int> nrOfFriends()
         {
             var info = await _admin_service.GuestInfoAsync();
@@ -30,6 +32,8 @@ namespace AppRazor.Pages
         {
             return Page();
         }
+
+        // Seed friends
         public async Task<IActionResult> OnPost()
         {
             if (ModelState.IsValid)

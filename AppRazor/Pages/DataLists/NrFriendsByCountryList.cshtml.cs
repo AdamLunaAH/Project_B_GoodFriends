@@ -5,6 +5,7 @@ using Services.Interfaces;
 
 namespace AppRazor.Pages
 {
+    // PageModel for Number of Friends by Country list
     public class NrFriendsByCountryListModel : PageModel
     {
         private readonly IAddressesService _service;
@@ -48,6 +49,7 @@ namespace AppRazor.Pages
             return Page();
         }
 
+        // Pagination 
         private void UpdatePagination(int nrOfItems)
         {
             NrOfPages = (int)Math.Ceiling((double)nrOfItems / PageSize);

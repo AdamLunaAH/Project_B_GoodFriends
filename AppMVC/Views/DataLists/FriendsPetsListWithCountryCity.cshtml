@@ -3,16 +3,15 @@
     ViewData["Title"] = "List of friends with Country/City";
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-<!-- Page List of friends -->
+<!-- Page List of friends and pets with Country/City -->
 <div class="container px-4 py-4" id="list-of-friends">
-    <h2 class="pb-2 border-bottom">List of Friends</h2>
-
+    <h2 class="pb-2 border-bottom">List of Friends and Pets with Country/City</h2>
     <p>Below are the friends in the database.</p>
     <p>The database contains @Model.NrOfFriends friends with the search criteria</p>
 
-
     <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
         <div class="col-md-7 col-lg-10">
+            <!-- Form for filters and list -->
             <form method="get" asp-action="FriendsPetsListWithCountryCity" asp-controller="DataLists"
                 class="needs-validation" novalidate>
                 <label class="form-check-label" for="UseSeeds">Use seeded data</label>
@@ -53,7 +52,6 @@
                     </div>
                 </div>
                 <div class="row mb-2 text-center">
-                    <!-- This is where selected item id will be stored -->
                     <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
 
                     <div class="col-md-3 themed-grid-head-col">Friend</div>
@@ -61,6 +59,7 @@
                     <div class="col-md-2 themed-grid-head-col">City</div>
                     <div class="col-md-3 themed-grid-head-col">Pets</div>
                     <div class="col-md-2 themed-grid-head-col">
+                        <!-- New Friend button -->
                         <a asp-page="/Friends/EditFriend" asp-page-handler="new" class="btn btn-success btn-sm m-1"
                             type="button">New</a>
                     </div>
@@ -70,6 +69,7 @@
 
                     @if (Model.Friends != null)
                     {
+                        <!-- List of Friends -->
                         @foreach (var item in Model.Friends)
                         {
                             <div class="col-md-3 themed-grid-col">
@@ -112,7 +112,7 @@
                                     class="btn btn-secondary btn-sm m-1">
                                     Edit
                                 </a>
-
+                                <!-- Button to trigger modal confirmation with modal in the form tag -->
                                 <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
                                     data-bs-target="#delModal"
                                     data-seido-selected-item-id="@item.FriendId"
@@ -132,7 +132,7 @@
                         <nav aria-label="Friends pagination">
                             <ul class="pagination">
 
-                                <!-- PREVIOUS -->
+                                <!-- Previous page -->
                                 <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
                                     <a class="page-link" asp-controller="DataLists"
                                         asp-action="FriendsPetsListWithCountryCity" asp-route-ThisPageNr="@Model.PrevPageNr" asp-route-SortOrder="@Model.SortOrder"
@@ -145,7 +145,7 @@
                                     </a>
                                 </li>
 
-                                <!-- PAGE WINDOW -->
+                                <!-- Page numbers -->
                                 @for (int i = Model.StartPage; i <= Model.EndPage; i++)
                                 {
                                     bool isActive = i == Model.ThisPageNr;
@@ -163,7 +163,7 @@
                                     </li>
                                 }
 
-                                <!-- NEXT -->
+                                <!-- Next page -->
                                 <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
                                     <a class="page-link" asp-controller="DataLists"
                                         asp-action="FriendsPetsListWithCountryCity"               asp-route-ThisPageNr="@Model.NextPageNr" asp-route-SortOrder="@Model.SortOrder"
@@ -189,7 +189,7 @@
     </div>
 
 
-    <!-- Modal in the form tag -->
+    <!-- Modal in the form tag, deletes the friend after confirmation, but saves the search filters -->
     <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="softModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -201,6 +201,7 @@
                     Delete Friend
                 </div>
                 <div class="modal-footer">
+                    <!-- Form for deletion -->
                     <form method="post" asp-controller="DataLists" asp-action="DeleteFriendWithPet">
                         @Html.AntiForgeryToken()
 

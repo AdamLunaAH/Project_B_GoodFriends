@@ -7,12 +7,9 @@ using Services.Interfaces;
 
 namespace AppMVC.Models
 {
+    // ViewModel for Friends list view
     public class FriendsListViewModel
-    // : PageModel
     {
-        // readonly IFriendsService _service = null;
-        // readonly ILogger<FriendsListViewModel> _logger = null;
-
         [BindProperty(SupportsGet = true)]
         public bool UseSeeds { get; set; } = true;
 
@@ -69,15 +66,13 @@ namespace AppMVC.Models
 
 
         //Inject services just like in WebApi
-        public FriendsListViewModel(
-
-        )
-        {
-
-        }
+        public FriendsListViewModel()
+        { }
 
 
     }
+
+    // Query parameters for Friends list
     public class FriendsQuery
     {
         public bool UseSeeds { get; set; } = true;

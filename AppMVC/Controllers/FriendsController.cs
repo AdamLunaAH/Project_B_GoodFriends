@@ -5,12 +5,9 @@ using Models.Interfaces;
 using AppMVC.Models; // FriendIM, FriendEditViewModel
 using AppMVC.SeidoHelpers; // ValidationResult, SeidoExtension
 using Services.Interfaces;
-using System;
-using System.Linq;
-
 using System.Diagnostics;
 
-
+// Controllers for Friends functions, list, details, edit
 namespace AppMVC.Controllers
 {
     public class FriendsController : Controller
@@ -51,7 +48,6 @@ namespace AppMVC.Controllers
 
         [HttpGet]
         [Route("/Friends")]
-        // [Route("/{search?}")]
         public async Task<IActionResult> Index(FriendsQuery query)
         {
             var vm = new FriendsListViewModel()
@@ -65,18 +61,6 @@ namespace AppMVC.Controllers
             return View(vm);
         }
 
-        // public async Task<IActionResult> Search(FriendsQuery query)
-        // {
-        //     var vm = new FriendsListViewModel()
-        //     {
-        //         UseSeeds = query.UseSeeds,
-        //         SearchFilter = query.SearchFilter,
-        //         ThisPageNr = query.ThisPageNr
-        //     };
-
-        //     await LoadFriends(vm);
-        //     return View("Index", vm);
-        // }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -93,7 +77,6 @@ namespace AppMVC.Controllers
                 SearchFilter = query.SearchFilter,
                 ThisPageNr = query.ThisPageNr
             });
-            // return Redirect("/Friends");
         }
 
 
@@ -103,7 +86,6 @@ namespace AppMVC.Controllers
         #region Friend details and its controller actions
         [HttpGet]
         [Route("/Friends/Details/{id:guid}")]
-        // [Route("/{search?}")]
         public async Task<IActionResult> Details(Guid id)
         {
 
@@ -191,6 +173,19 @@ namespace AppMVC.Controllers
                 return View("Edit", vm);
             }
 
+            // Validate the pet using DTO validation
+            try
+            {
+                var petDto = vm.FriendInput.NewPet.CreateCUdto();
+                petDto.FriendId = vm.FriendInput.FriendId;
+                petDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                vm.ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
+                return View("Edit", vm);
+            }
+
             //Set the pet as Inserted, it will later be inserted in the database
             vm.FriendInput.NewPet.StatusIM = FriendEditViewModel.StatusIM.Inserted;
             //Need to add a temp Guid so it can be deleted and editited in the form
@@ -220,6 +215,18 @@ namespace AppMVC.Controllers
                 return View("Edit", vm);
             }
 
+            // Validate the quote using DTO validation
+            try
+            {
+                var quoteDto = vm.FriendInput.NewQuote.CreateCUdto();
+                quoteDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                vm.ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
+                return View("Edit", vm);
+            }
+
             //Set the quote as Inserted, it will later be inserted in the database
             vm.FriendInput.NewQuote.StatusIM = FriendEditViewModel.StatusIM.Inserted;
             //Need to add a temp Guid so it can be deleted and editited in the form
@@ -246,6 +253,18 @@ namespace AppMVC.Controllers
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
                 vm.ValidationResult = validationResult;
+                return View("Edit", vm);
+            }
+
+            // Validate the address using DTO validation
+            try
+            {
+                var addressDto = vm.FriendInput.NewAddress.CreateCUdto();
+                addressDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                vm.ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
                 return View("Edit", vm);
             }
 
@@ -287,6 +306,26 @@ namespace AppMVC.Controllers
             {
                 return View("Edit", vm);
             }
+
+            // Validate the pet using DTO validation
+            try
+            {
+                var petDto = new PetCUdto
+                {
+                    PetId = a.PetId,
+                    FriendId = vm.FriendInput.FriendId,
+                    Name = a.editPetName,
+                    Kind = a.editPetKind,
+                    Mood = a.editPetMood
+                };
+                petDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                vm.ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
+                return View("Edit", vm);
+            }
+
             if (a.StatusIM != FriendEditViewModel.StatusIM.Inserted)
             {
                 a.StatusIM = FriendEditViewModel.StatusIM.Modified;
@@ -322,6 +361,24 @@ namespace AppMVC.Controllers
             {
                 return View("Edit", vm);
             }
+
+            // Validate the quote using DTO validation
+            try
+            {
+                var quoteDto = new QuoteCUdto
+                {
+                    QuoteId = a.QuoteId,
+                    Quote = a.editQuoteText,
+                    Author = a.editAuthor
+                };
+                quoteDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                vm.ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
+                return View("Edit", vm);
+            }
+
             if (a.StatusIM != FriendEditViewModel.StatusIM.Inserted)
             {
                 a.StatusIM = FriendEditViewModel.StatusIM.Modified;
@@ -351,6 +408,25 @@ namespace AppMVC.Controllers
                 return View("Edit", vm);
             }
 
+            // Validate the address using DTO validation
+            try
+            {
+                var addressDto = new AddressCUdto
+                {
+                    AddressId = vm.FriendInput.Address.AddressId,
+                    StreetAddress = vm.FriendInput.Address.editStreetAddress,
+                    City = vm.FriendInput.Address.editCity,
+                    ZipCode = vm.FriendInput.Address.editZipCode,
+                    Country = vm.FriendInput.Address.editCountry
+                };
+                addressDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                vm.ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
+                return View("Edit", vm);
+            }
+
             //Set the Address as Modified, it will later be updated in the database
             if (vm.FriendInput.Address.StatusIM != FriendEditViewModel.StatusIM.Inserted)
             {
@@ -370,7 +446,7 @@ namespace AppMVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Undo(FriendEditViewModel vm)
         {
-            //Reload Music group from Database
+            //Reload friend from Database
             var mg = await _friendService.ReadFriendAsync(vm.FriendInput.FriendId, false);
 
             //Repopulate the InputModel
@@ -397,7 +473,19 @@ namespace AppMVC.Controllers
                 return View("Edit", vm);
             }
 
-            // Are we creating a new Friend or editing a friend
+            // Validate the friend using DTO validation
+            try
+            {
+                var friendDto = vm.FriendInput.CreateCUdto();
+                friendDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                vm.ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
+                return View("Edit", vm);
+            }
+
+            // Create new Friend if needed
             if (vm.FriendInput.StatusIM == FriendEditViewModel.StatusIM.Inserted)
             {
                 var newFr = await _friendService.CreateFriendAsync(vm.FriendInput.CreateCUdto());
@@ -434,11 +522,12 @@ namespace AppMVC.Controllers
                 // After creating a new friend go back to the list
                 return RedirectToAction(nameof(Index), "Friends");
             }
-
+            // After updating an existing friend go to details
             return RedirectToAction(nameof(Details), "Friends", new { id = vm.FriendInput.FriendId });
         }
         #endregion
 
+        // Error handling
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

@@ -7,6 +7,7 @@ using Services.Interfaces;
 
 namespace AppMVC.Models
 {
+    // ViewModel for Seed data operations
     public class SeedViewModel
     {
 

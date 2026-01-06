@@ -35,7 +35,7 @@ let melems = document.querySelectorAll(".modal.fade");
 //   elem.addEventListener('show.bs.modal', launchModal);
 // });
 
-// Changed to ignore softDeleteModal to keep all modal script in the same file
+// Changed to ignore modal Id:s to keep all modal script in the same file
 document
     .querySelectorAll(
         ".modal.fade:not(#softDeleteModal):not(#delModal):not(#delMainModal)"
@@ -44,6 +44,7 @@ document
         elem.addEventListener("show.bs.modal", launchModal);
     });
 
+// Delete friend but save search filters modal
     function launchDeleteFriendModal(event) {
         const button = event.relatedTarget;
         const modal = event.currentTarget;
@@ -61,7 +62,7 @@ document
         modal.querySelector("#deleteSearchFilter").value = searchFilter ?? "";
     }
 
-
+// Soft delete modal PetId/QuoteId/AddressId transfer from result list to soft delete modal.
 function launchSoftDeleteModal(event) {
     const btn = event.relatedTarget;
     const modal = event.currentTarget;
@@ -94,10 +95,7 @@ function launchSoftDeleteModal(event) {
     idTarget.value = id;
 }
 
-// Delete modal FriendId transfer from result list to delete modal.
-// const delModal = document.getElementById("delModal");
-
-// delModal.addEventListener("show.bs.modal", (event) => {
+// Delete friend but save search filters modal
 function deleteFriendSaveSearch(event) {
     debugger;
     const button = event.relatedTarget;

@@ -10,7 +10,7 @@ using System.Linq;
 
 using System.Diagnostics;
 
-
+// Controllers for data lists
 namespace AppMVC.Controllers
 {
     public class DataListsController : Controller
@@ -33,10 +33,9 @@ namespace AppMVC.Controllers
             _addressService = addressService;
         }
 
-
+        // Number of Friends by Country list
         [HttpGet]
         [Route("/NrFriendsByCountryList")]
-        // [Route("/{search?}")]
         public async Task<IActionResult> NrFriendsByCountryList(NrFriendsByCountryListViewModel vm)
         {
             var resp = await _addressService.ReadNrFriendsByCountryAsync(vm.UseSeeds, vm.SearchFilter);
@@ -49,9 +48,10 @@ namespace AppMVC.Controllers
             return View(vm);
         }
 
+        #region Friends with and without Pets by Country and City
+        // Friends without Pets with Country and City list
         [HttpGet]
         [Route("/FriendsListWithCountryCity")]
-        // [Route("/{search?}")]
         public async Task<IActionResult> FriendsListWithCountryCity(FriendsListWithCountryCityViewModel vm)
         {
             var resp = await _friendService.ReadFriendsWithCountryCityAsync(vm.UseSeeds, false, vm.SearchFilter, vm.CountryFilter, vm.CityFilter, vm.SortOrder, vm.ThisPageNr, vm.PageSize);
@@ -64,6 +64,7 @@ namespace AppMVC.Controllers
             return View(vm);
         }
 
+        // Delete Friend on page FriendsListWithCountryCity
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteFriendWithoutPet(Guid FriendId, bool UseSeeds, string SearchFilter, string CountryFilter, string CityFilter, FriendSortOrder SortOrder, int ThisPageNr)
@@ -83,13 +84,13 @@ namespace AppMVC.Controllers
                 ThisPageNr = ThisPageNr
 
             });
-            // return Redirect("/Friends");
         }
+        #endregion
 
-
+        #region Friends with Pets by Country and City
+        // Friends with Pets with Country and City list
         [HttpGet]
         [Route("/FriendsPetsListWithCountryCity")]
-        // [Route("/{search?}")]
         public async Task<IActionResult> FriendsPetsListWithCountryCity(FriendsPetsListWithCountryCityViewModel vm)
         {
             var resp = await _friendService.ReadFriendsPetsWithCountryCityAsync(vm.UseSeeds, false, vm.SearchFilter, vm.CountryFilter, vm.CityFilter, vm.SortOrder, vm.ThisPageNr, vm.PageSize);
@@ -102,6 +103,9 @@ namespace AppMVC.Controllers
             return View(vm);
         }
 
+        // Delete Friend on page FriendsPetsListWithCountryCity
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteFriendWithPet(Guid FriendId, bool UseSeeds, string SearchFilter, string CountryFilter, string CityFilter, FriendSortOrder SortOrder, int ThisPageNr)
         {
             if (FriendId == Guid.Empty)
@@ -119,8 +123,8 @@ namespace AppMVC.Controllers
                 ThisPageNr = ThisPageNr
 
             });
-            // return Redirect("/Friends");
         }
+        #endregion
 
 
     }

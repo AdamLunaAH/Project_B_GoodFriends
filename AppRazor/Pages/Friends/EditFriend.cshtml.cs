@@ -15,6 +15,7 @@ using Models;
 
 namespace AppRazor.Pages
 {
+    // EditFriendModel handles both creating a new friend and editing an existing friend
     public class EditFriendModel : PageModel
     {
         //Just like for WebApi
@@ -28,8 +29,6 @@ namespace AppRazor.Pages
         [BindProperty(SupportsGet = true)]
         public Guid? Id { get; set; }
         public string IsHandler => Id.HasValue ? "edit" : "new";
-        // public bool IsNew => !Id.HasValue;
-        // public bool IsEdit => Id.HasValue;
 
         //InputModel (IM) is locally declared classes that contains ONLY the properties of the Model
         //that are bound to the <form> tag
@@ -71,14 +70,6 @@ namespace AppRazor.Pages
             }
             else
             {
-                //Create an empty friend
-                // FriendInput = new FriendIM();
-                // FriendInput.StatusIM = StatusIM.Inserted;
-                // FriendInput.FirstName = null;
-                // FriendInput.LastName = null;
-                // FriendInput.Email = null;
-                // FriendInput.Birthday = null;
-
                 FriendInput = new FriendIM();
 
                 PageHeader = "Create a new a friend";
@@ -109,6 +100,18 @@ namespace AppRazor.Pages
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
                 ValidationResult = validationResult;
+                return Page();
+            }
+
+            // Validate the quote using DTO validation
+            try
+            {
+                var quoteDto = FriendInput.NewQuote.CreateCUdto();
+                quoteDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
                 return Page();
             }
 
@@ -152,6 +155,24 @@ namespace AppRazor.Pages
             {
                 return Page();
             }
+
+            // Validate the quote using DTO validation
+            try
+            {
+                var quoteDto = new QuoteCUdto
+                {
+                    QuoteId = a.QuoteId,
+                    Quote = a.editQuoteText,
+                    Author = a.editAuthor
+                };
+                quoteDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
+                return Page();
+            }
+
             if (a.StatusIM != StatusIM.Inserted)
             {
                 a.StatusIM = StatusIM.Modified;
@@ -188,6 +209,19 @@ namespace AppRazor.Pages
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
                 ValidationResult = validationResult;
+                return Page();
+            }
+
+            // Validate the pet using DTO validation
+            try
+            {
+                var petDto = FriendInput.NewPet.CreateCUdto();
+                petDto.FriendId = FriendInput.FriendId;
+                petDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
                 return Page();
             }
 
@@ -228,6 +262,26 @@ namespace AppRazor.Pages
             {
                 return Page();
             }
+
+            // Validate the pet using DTO validation
+            try
+            {
+                var petDto = new PetCUdto
+                {
+                    PetId = a.PetId,
+                    FriendId = FriendInput.FriendId,
+                    Name = a.editPetName,
+                    Kind = a.editPetKind,
+                    Mood = a.editPetMood
+                };
+                petDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
+                return Page();
+            }
+
             if (a.StatusIM != StatusIM.Inserted)
             {
                 a.StatusIM = StatusIM.Modified;
@@ -267,6 +321,18 @@ namespace AppRazor.Pages
                 return Page();
             }
 
+            // Validate the address using DTO validation
+            try
+            {
+                var addressDto = FriendInput.NewAddress.CreateCUdto();
+                addressDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
+                return Page();
+            }
+
             //Set the Address as Inserted, it will later be inserted in the database
             FriendInput.NewAddress.StatusIM = StatusIM.Inserted;
 
@@ -295,6 +361,25 @@ namespace AppRazor.Pages
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
                 ValidationResult = validationResult;
+                return Page();
+            }
+
+            // Validate the address using DTO validation
+            try
+            {
+                var addressDto = new AddressCUdto
+                {
+                    AddressId = FriendInput.Address.AddressId,
+                    StreetAddress = FriendInput.Address.editStreetAddress,
+                    City = FriendInput.Address.editCity,
+                    ZipCode = FriendInput.Address.editZipCode,
+                    Country = FriendInput.Address.editCountry
+                };
+                addressDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
                 return Page();
             }
 
@@ -335,6 +420,18 @@ namespace AppRazor.Pages
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
             {
                 ValidationResult = validationResult;
+                return Page();
+            }
+
+            // Validate the friend using DTO validation
+            try
+            {
+                var friendDto = FriendInput.CreateCUdto();
+                friendDto.EnsureValidity();
+            }
+            catch (ArgumentException ex)
+            {
+                ValidationResult = new ModelValidationResult(true, new List<string> { ex.Message }, null);
                 return Page();
             }
 
@@ -552,7 +649,7 @@ namespace AppRazor.Pages
             [Required(ErrorMessage = "You must provide a quote text")]
             public string QuoteText { get; set; }
 
-            [Required(ErrorMessage = "You must provide a author")]
+            // [Required(ErrorMessage = "You must provide a author")]
             public string Author { get; set; }
 
             //This is because I want to confirm modifications in PostEditQuote
@@ -590,7 +687,7 @@ namespace AppRazor.Pages
                 return model;
             }
 
-            //to create new artist in the database
+            //to create new quote in the database
             public QuoteCUdto CreateCUdto() => new QuoteCUdto()
             {
                 QuoteId = null,
@@ -607,8 +704,6 @@ namespace AppRazor.Pages
             [Required(ErrorMessage = "You must enter a pet name")]
             public string Name { get; set; }
 
-            // [Range(1900, 2024, ErrorMessage = "You must provide a year between 1900 and 2024")]
-            // public int ReleaseYear { get; set; }
             [Required(ErrorMessage = "You must enter an animal kind")]
             public AnimalKind Kind { get; set; }
             [Required(ErrorMessage = "You must enter an animal mood")]
@@ -622,8 +717,6 @@ namespace AppRazor.Pages
             [Required(ErrorMessage = "You must enter an animal mood")]
             public AnimalMood editPetMood { get; set; }
 
-            // [Range(1900, 2024, ErrorMessage = "You must provide a year between 1900 and 2024")]
-            // public int editReleaseYear { get; set; }
 
             public PetIM() { }
             public PetIM(PetIM original)
@@ -763,7 +856,6 @@ namespace AppRazor.Pages
             [DataType(DataType.Date)]
             public DateTime? Birthday { get; set; }
 
-            // Collections are NEVER null
             public List<PetIM> Pets { get; private set; }
             public List<QuoteIM> Quotes { get; private set; }
 
@@ -802,7 +894,6 @@ namespace AppRazor.Pages
                 Email = model.Email ?? string.Empty;
                 Birthday = model.Birthday;
 
-                // EF nav props MAY be null → safe projections
                 Pets.AddRange(model.Pets?.Select(p => new PetIM(p)) ?? Enumerable.Empty<PetIM>());
                 Quotes.AddRange(model.Quotes?.Select(q => new QuoteIM(q)) ?? Enumerable.Empty<QuoteIM>());
                 Address = model.Address != null ? new AddressIM(model.Address) : null;

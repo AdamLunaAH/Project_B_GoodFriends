@@ -5,19 +5,18 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!-- Page List of friends -->
 <div class="container px-4 py-4" id="list-of-friends">
-    <h2 class="pb-2 border-bottom">List of Music bands</h2>
+    <h2 class="pb-2 border-bottom">List of Friends</h2>
 
-    <p>Below are some of the worlds most famous Music bands.</p>
+    <p>Below are the friends in the database.</p>
     <p>The database contains @Model.NrOfFriends friends with the search criteria</p>
 
 
     <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
         <div class="col-md-7 col-lg-10">
+            <!-- Form for filters and list -->
             <form method="get" asp-action="Index" asp-controller="Friends" class="needs-validation" novalidate>
                 <label class="form-check-label" for="UseSeeds">Use seeded data</label>
-                <input asp-for="UseSeeds" id="UseSeeds" class="form-check-input" type="checkbox" /><br />
-
-
+                <input asp-for="UseSeeds" id="UseSeeds" class="form-check-input" type="checkbox" />
                 <div class="row mb-2 text-center">
                     <!-- Search filter-->
                     <div class="row mb-2 text-center align-items-end">
@@ -35,11 +34,10 @@
                     </div>
                 </div>
                 <div class="row mb-2 text-center">
-                    <!-- This is where selected item id will be stored -->
                     <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
-
                     <div class="col-md-10 themed-grid-head-col">Friend Name</div>
                     <div class="col-md-2 themed-grid-head-col">
+                        <!-- New Friend button -->
                         <a asp-controller="Friends" asp-action="Edit" class="btn btn-success btn-sm m-1"
                             type="button">New</a>
                     </div>
@@ -52,6 +50,7 @@
 
                 @if (Model.Friends != null)
                 {
+                    <!-- List of Friends -->
                     @foreach (var item in Model.Friends)
                     {
                         <div class="col-md-10 themed-grid-col">
@@ -60,7 +59,7 @@
                             </a>
                         </div>
                         <div class="col-md-2 themed-grid-col">
-                            <!-- Short for link: asp-controller="Friends" asp-action="Edit" asp-route-id="@item.FriendId" -->
+
                             <a asp-controller="Friends" asp-action="Edit" asp-route-id="@item.FriendId"
                                 class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
 
@@ -77,7 +76,7 @@
                     <nav aria-label="Friends pagination">
                         <ul class="pagination">
 
-                            <!-- PREVIOUS -->
+                            <!-- Previous page -->
                             <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
                                 <a class="page-link" asp-action="Index" asp-route-ThisPageNr="@Model.PrevPageNr"
                                     asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
@@ -87,7 +86,7 @@
                                 </a>
                             </li>
 
-                            <!-- PAGE WINDOW -->
+                            <!-- Page numbers -->
                             @for (int i = Model.StartPage; i <= Model.EndPage; i++)
                             {
                                 bool isActive = i == Model.ThisPageNr;
@@ -101,7 +100,7 @@
                                 </li>
                             }
 
-                            <!-- NEXT -->
+                            <!-- Next page -->
                             <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
                                 <a class="page-link" asp-action="Index" asp-route-ThisPageNr="@Model.NextPageNr"
                                     asp-route-SearchFilter="@Model.SearchFilter" asp-route-UseSeeds="@Model.UseSeeds"
@@ -124,7 +123,7 @@
 
 
 
-    <!-- Modal in the form tag -->
+    <!-- Modal in the form tag, deletes the friend after confirmation, but saves the search filters -->
     <div class="modal fade" id="delMainModal" tabindex="-1" aria-labelledby="softModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">

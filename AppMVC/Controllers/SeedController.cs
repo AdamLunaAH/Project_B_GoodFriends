@@ -13,6 +13,7 @@ using System.Diagnostics;
 
 namespace AppMVC.Controllers
 {
+    // Seeder controller
     public class SeedController : Controller
     {
         readonly ILogger<SeedController> _logger;
@@ -26,6 +27,7 @@ namespace AppMVC.Controllers
             _logger = logger;
         }
 
+        // Seeder controller actions
         [HttpGet]
         public async Task<IActionResult> Seed()
         {
@@ -40,6 +42,7 @@ namespace AppMVC.Controllers
         }
 
 
+        // Seed friends
         [HttpPost]
         public async Task<IActionResult> Seed(SeedViewModel vm)
         {

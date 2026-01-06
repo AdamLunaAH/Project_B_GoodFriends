@@ -5,9 +5,9 @@ using Services.Interfaces;
 
 namespace AppMVC.Models
 {
+    // ViewModel for Number of Friends by Country list view
     public class NrFriendsByCountryListViewModel
     {
-
         [BindProperty(SupportsGet = true)]
         public bool UseSeeds { get; set; } = true;
 
@@ -32,19 +32,6 @@ namespace AppMVC.Models
 
         public int MaxVisiblePages { get; } = 10;
 
-        // public async Task<IActionResult> OnGet()
-        // {
-        //     var resp = await _service.ReadNrFriendsByCountryAsync(
-        //         UseSeeds,
-        //         SearchFilter);
-
-        //     Countries = resp.PageItems;
-        //     NrOfCountries = resp.DbItemsCount;
-
-        //     UpdatePagination(resp.DbItemsCount);
-
-        //     return Page();
-        // }
 
         public void UpdatePagination(int nrOfItems)
         {

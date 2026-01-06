@@ -7,14 +7,11 @@ using Services.Interfaces;
 
 namespace AppMVC.Models
 {
+    // ViewModel for Friend details view
     public class FriendDetailsViewModel
     {
-
         public Guid Id { get; set; }
-
         public FriendVM Friend { get; set; }
-
-
         public FriendDetailsViewModel()
         { }
     }

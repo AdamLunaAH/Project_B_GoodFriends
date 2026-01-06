@@ -5,13 +5,15 @@
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @attribute [IgnoreAntiforgeryToken]
-<!-- Page List of friends -->
+<!-- Page List of number of friends by Country -->
 <div class="container px-4 py-4" id="list-of-friends">
-    <h2 class="pb-2 border-bottom">List of Friends</h2>
+    <h2 class="pb-2 border-bottom">List of Countries</h2>
 
     <p>Below are the friends in the database.</p>
     <p>The database contains @Model.NrOfCountries countries with the search criteria</p>
+    <p>Press the Friends or Friends + Pets buttons to navigate to the respective lists of the selected country.</p>
 
+    <!-- Form for filters and list -->
     <form method="get" class="needs-validation" novalidate>
         <label class="form-check-label" for="UseSeeds">Use seeded data</label>
         <input asp-for="UseSeeds" class="form-check-input" type="checkbox" />
@@ -35,7 +37,6 @@
                     </div>
                 </div>
                 <div class="row mb-2 text-center">
-                    <!-- This is where selected item id will be stored -->
                     <input type="hidden" name="addressId" data-seido-selected-item-id-target />
 
                     <div class="col-md-6 themed-grid-head-col">Country</div>
@@ -48,6 +49,7 @@
 
                     @if (Model.Countries != null)
                     {
+                        <!-- List of Countries with number of friends -->
                         @foreach (var item in Model.Countries)
                         {
                             <div class="col-md-6 themed-grid-col fw-semibold">
@@ -58,6 +60,7 @@
                                 @item.FriendsCount
                             </div>
 
+                            <!-- Buttons to navigate to Friends list or Friends + Pets list filtered by country -->
                             <div class="col-md-4 themed-grid-col">
                                 <a asp-page="/DataLists/FriendsListWithCountryCity" asp-route-CountryFilter="@item.Country"
                                     asp-route-UseSeeds="@Model.UseSeeds" class="btn btn-outline-primary btn-sm me-2">
@@ -74,7 +77,7 @@
                         <nav aria-label="Friends pagination">
                             <ul class="pagination">
 
-                                <!-- PREVIOUS -->
+                                <!-- Previous page -->
                                 <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")">
                                     <a class="page-link" asp-page="/DataLists/NrFriendsByCountryList"
                                         asp-route-ThisPageNr="@Model.PrevPageNr"
@@ -85,7 +88,7 @@
                                     </a>
                                 </li>
 
-                                <!-- PAGE WINDOW -->
+                                <!-- Page numbers -->
                                 @for (int i = Model.StartPage; i <= Model.EndPage; i++)
                                 {
                                     bool isActive = i == Model.ThisPageNr;
@@ -99,7 +102,7 @@
                                     </li>
                                 }
 
-                                <!-- NEXT -->
+                                <!-- Next page -->
                                 <li class="page-item @(Model.ThisPageNr >= Model.NrOfPages - 1 ? "disabled" : "")">
                                     <a class="page-link" asp-page="/DataLists/NrFriendsByCountryList"
                                         asp-route-ThisPageNr="@Model.NextPageNr"
