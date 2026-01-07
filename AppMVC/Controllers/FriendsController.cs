@@ -6,10 +6,12 @@ using AppMVC.Models; // FriendIM, FriendEditViewModel
 using AppMVC.SeidoHelpers; // ValidationResult, SeidoExtension
 using Services.Interfaces;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 
 // Controllers for Friends functions, list, details, edit
 namespace AppMVC.Controllers
 {
+    [Authorize]
     public class FriendsController : Controller
     {
         readonly IFriendsService _friendService;
@@ -31,6 +33,7 @@ namespace AppMVC.Controllers
         }
 
         #region Friends list and its controller actions
+        [AllowAnonymous]
         private async Task LoadFriends(FriendsListViewModel vm)
         {
             var resp = await _friendService.ReadFriendsAsync(
@@ -48,6 +51,7 @@ namespace AppMVC.Controllers
 
         [HttpGet]
         [Route("/Friends")]
+        [AllowAnonymous]
         public async Task<IActionResult> Index(FriendsQuery query)
         {
             var vm = new FriendsListViewModel()
@@ -86,6 +90,7 @@ namespace AppMVC.Controllers
         #region Friend details and its controller actions
         [HttpGet]
         [Route("/Friends/Details/{id:guid}")]
+        [AllowAnonymous]
         public async Task<IActionResult> Details(Guid id)
         {
 

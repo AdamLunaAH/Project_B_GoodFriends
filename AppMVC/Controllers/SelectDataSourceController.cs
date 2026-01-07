@@ -9,9 +9,11 @@ using System;
 using System.Linq;
 
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AppMVC.Controllers
 {
+    [Authorize]
     public class SelectDataSourceController : Controller
     {
         readonly ILogger<SeedController> _logger;

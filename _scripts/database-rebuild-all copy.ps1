@@ -10,7 +10,7 @@
 # example:
 # .\database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppWebApi
 # .\database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppRazor
-# .\database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppMvc
+# .\database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppMVC
 
 # Exit immediately if any command fails
 
@@ -85,7 +85,7 @@ if (Test-Path $InitScriptPath) {
     # If not found in appsettings.json, try to read from user secrets
     if ($null -eq $ConnectionString) {
         Write-Host "Connection string not found in appsettings.json, checking user secrets..."
-        
+
         # Extract UserSecretsId from Configuration.csproj
         $ConfigCsprojPath = Resolve-Path "../Configuration/Configuration.csproj"
         if (Test-Path $ConfigCsprojPath) {
@@ -93,11 +93,11 @@ if (Test-Path $InitScriptPath) {
             if ($ConfigContent -match '<UserSecretsId>([^<]+)</UserSecretsId>') {
                 $UserSecretsId = $matches[1]
                 $SecretsPath = Join-Path $env:APPDATA "Microsoft\UserSecrets\$UserSecretsId\secrets.json"
-                
+
                 if (Test-Path $SecretsPath) {
                     $Secrets = Get-Content $SecretsPath | ConvertFrom-Json
                     $ConnectionString = $Secrets.ConnectionStrings.$ConnectionStringKey
-                    
+
                     if ($null -ne $ConnectionString) {
                         Write-Host "Found connection string in user secrets."
                     }

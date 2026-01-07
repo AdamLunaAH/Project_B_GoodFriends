@@ -2,9 +2,14 @@
 @using Configuration.Options
 @using Microsoft.Extensions.Options
 @using Services.Interfaces
+@using Microsoft.AspNetCore.Identity
+@using Configuration;
+@using Models.Authorization
 @inject IFriendsServiceActive friendsServiceActive
 @inject IConfiguration configuration
 @inject IOptions<EnvironmentOptions> envOptions
+@inject UserManager<User> userManager;
+@{}
 
 <html lang="en" data-bs-theme="auto">
 
@@ -85,9 +90,7 @@
                     </a>
                     <ul class="dropdown-menu">
                         <li class="nav-item">
-                            <a asp-controller="Friends"
-                            asp-action="Index"
-                            class="nav-link">Friends List</a>
+                            <a asp-controller="Friends" asp-action="Index" class="nav-link">Friends List</a>
                         </li>
                         <li class="nav-item">
                             <a asp-controller="DataLists" asp-action="NrFriendsByCountryList" class="nav-link">Nr of
@@ -95,26 +98,41 @@
                         </li>
                         <li class="nav-item">
                             <a asp-controller="DataLists" asp-action="FriendsListWithCountryCity"
-                            class="nav-link">Friends in Country/City List</a></li>
+                                class="nav-link">Friends in Country/City List</a>
+                        </li>
                         <li class="nav-item">
                             <a asp-controller="DataLists" asp-action="FriendsPetsListWithCountryCity"
-                            class="nav-link">Friends and Pets in Country/City List</a></li>
+                                class="nav-link">Friends and Pets in Country/City List</a>
+                        </li>
 
                     </ul>
                 </li>
 
-                <!-- Note: SelectDataSource are not implemented -->
-                <li class="nav-item">
-                    <a asp-controller="SelectDataSource" asp-action="SelectDataSource" class="nav-link">
-                        Select datasource
-                    </a>
-                </li>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <!-- Note: SelectDataSource are not implemented -->
+                    <li class="nav-item">
+                        <a asp-controller="SelectDataSource" asp-action="SelectDataSource" class="nav-link">
+                            Select datasource
+                        </a>
+                    </li>
 
-                <li class="nav-item">
-                    <a asp-controller="Seed" asp-action="Seed" class="nav-link">
-                        Seed
-                    </a>
-                </li>
+                    <li class="nav-item">
+                        <a asp-controller="Seed" asp-action="Seed" class="nav-link">
+                            Seed
+                        </a>
+                    </li>
+                    var usr = await userManager.GetUserAsync(User);
+                    <li class="nav-item"><a asp-area="" asp-controller="Account" asp-action="Logout"
+                            class="nav-link">@usr.FirstName Logout</a></li>
+                }
+                else
+                {
+                    <li class="nav-item"><a asp-area="" asp-controller="Account" asp-action="Login"
+                            class="nav-link">Login</a></li>
+                    <li class="nav-item"><a asp-area="" asp-controller="Account" asp-action="Register" class="nav-link"
+                            aria-current="register">Register</a></li>
+                }
             </ul>
         </header>
     </div>

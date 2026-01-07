@@ -80,13 +80,6 @@ builder.Services.AddScoped<QuotesDbRepos>();
 
 builder.Services.AddSingleton<IFriendsServiceActive, FriendsServiceActive>();
 
-// builder.Services.AddScoped<IAdminService, AdminServiceDb>();
-// builder.Services.AddScoped<IFriendsService, FriendsServiceDb>();
-// builder.Services.AddScoped<IAddressesService, AddressesServiceDb>();
-// builder.Services.AddScoped<IPetsService, PetsServiceDb>();
-// builder.Services.AddScoped<IQuotesService, QuotesServiceDb>();
-// // builder.Services.AddScoped<ILoginService, LoginServiceDb>();
-
 
 //Inject a Service based on active data source,
 //E.g. DI will resolve either AdminServiceWapi or AdminServiceDb based on the active data source

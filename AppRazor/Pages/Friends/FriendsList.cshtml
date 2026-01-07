@@ -64,7 +64,7 @@
                         @foreach (var item in Model.Friends)
                         {
 
-                            <div class="@(authResult.Succeeded ? "col-md-10" : "col-md-12") col-md-10 themed-grid-col">
+                            <div class="@(authResult.Succeeded ? "col-md-10" : "col-md-12") themed-grid-col">
                                 <a asp-page="/Friends/FriendDetails" asp-route-id="@item.FriendId">
                                     @item.FirstName @item.LastName
                                 </a>
