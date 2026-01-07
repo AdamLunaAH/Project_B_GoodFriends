@@ -20,13 +20,14 @@ public class AddressesDbRepos
         _dbContext = context;
     }
 
+    // Read number of friends by country
     public async Task<ResponsePageDto<FriendsByCountryDto>> ReadNrFriendsByCountryAsync(
         bool seeded,
         string filter)
     {
         filter ??= "";
 
-        // Friends WITH address
+        // Friends with address
         var withAddressQuery =
             _dbContext.Friends
                 .AsNoTracking()
@@ -41,7 +42,7 @@ public class AddressesDbRepos
                     FriendsCount = g.Count()
                 });
 
-        // Friends WITHOUT address
+        // Friends without address
         var withoutAddressQuery =
             _dbContext.Friends
                 .AsNoTracking()

@@ -1,6 +1,12 @@
 @model AppMVC.Models.FriendDetailsViewModel
+@using Microsoft.AspNetCore.Authorization;
+@using Microsoft.AspNetCore.Identity;
+@using Models.Authorization;
+
+@inject IAuthorizationService _authService
 @{
     ViewData["Title"] = "View friend";
+    var authResult = await _authService.AuthorizeAsync(User, Model.Friend, CrudOperations.Delete);
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @attribute [IgnoreAntiforgeryToken]

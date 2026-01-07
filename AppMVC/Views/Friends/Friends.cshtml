@@ -1,6 +1,12 @@
 @model AppMVC.Models.FriendsListViewModel
+@using Microsoft.AspNetCore.Authorization;
+@using Microsoft.AspNetCore.Identity;
+
+@using Models.Authorization;
+@inject IAuthorizationService _authService;
 @{
     ViewData["Title"] = "List of friends";
+    var authResult = await _authService.AuthorizeAsync(User, Model.Friends.FirstOrDefault(), CrudOperations.Delete);
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!-- Page List of friends -->
@@ -35,12 +41,17 @@
                 </div>
                 <div class="row mb-2 text-center">
                     <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
-                    <div class="col-md-10 themed-grid-head-col">Friend Name</div>
-                    <div class="col-md-2 themed-grid-head-col">
-                        <!-- New Friend button -->
-                        <a asp-controller="Friends" asp-action="Edit" class="btn btn-success btn-sm m-1"
-                            type="button">New</a>
+                    <div class="@(authResult.Succeeded ? "col-md-10" : "col-md-12") themed-grid-head-col">Friend Name
                     </div>
+
+                    @if (authResult.Succeeded)
+                    {
+                        <div class="col-md-2 themed-grid-head-col">
+                            <!-- New Friend button -->
+                            <a asp-controller="Friends" asp-action="Edit" class="btn btn-success btn-sm m-1"
+                                type="button">New</a>
+                        </div>
+                    }
                 </div>
 
 
@@ -53,25 +64,28 @@
                     <!-- List of Friends -->
                     @foreach (var item in Model.Friends)
                     {
-                        <div class="col-md-10 themed-grid-col">
+                        <div class="@(authResult.Succeeded ? "col-md-10" : "col-md-12") col-md-10 themed-grid-col">
                             <a asp-controller="Friends" asp-action="Details" asp-route-id="@item.FriendId">
                                 @item.FirstName @item.LastName
                             </a>
                         </div>
-                        <div class="col-md-2 themed-grid-col">
+                        @if (authResult.Succeeded)
+                        {
+                            <div class="col-md-2 themed-grid-col">
 
-                            <a asp-controller="Friends" asp-action="Edit" asp-route-id="@item.FriendId"
-                                class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
+                                <a asp-controller="Friends" asp-action="Edit" asp-route-id="@item.FriendId"
+                                    class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
 
-                            <!-- Button to trigger modal confirmation with modal in the form tag -->
-                            <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
-                                data-bs-target="#delMainModal"
-                                data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted."
-                                data-seido-selected-item-id="@item.FriendId" data-use-seeds="@Model.UseSeeds"
-                                data-search-filter="@Model.SearchFilter">
-                                Del
-                            </button>
-                        </div>
+                                <!-- Button to trigger modal confirmation with modal in the form tag -->
+                                <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                                    data-bs-target="#delMainModal"
+                                    data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted."
+                                    data-seido-selected-item-id="@item.FriendId" data-use-seeds="@Model.UseSeeds"
+                                    data-search-filter="@Model.SearchFilter">
+                                    Del
+                                </button>
+                            </div>
+                        }
                     }
                     <nav aria-label="Friends pagination">
                         <ul class="pagination">

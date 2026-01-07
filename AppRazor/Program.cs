@@ -5,11 +5,16 @@ using DbRepos;
 using Encryption.Extensions;
 using Services.Interfaces;
 using Models.Interfaces;
+using Models.Authorization;
+using Microsoft.AspNetCore.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorPages().AddRazorRuntimeCompilation();
+builder.Services.AddRazorPages(option =>
+{
+    option.Conventions.AuthorizeFolder("/Members");
+}).AddRazorRuntimeCompilation();
 
 //adding support for several secret sources and database sources
 //to use either user secrets or azure key vault depending on UseAzureKeyVault tag in appsettings.json
@@ -24,7 +29,30 @@ builder.Services.AddUserBasedDbContext();
 builder.Services.AddVersionInfo();
 builder.Services.AddEnvironmentInfo();
 
-#region Injecting a dependency service to read FriendWebApi
+// Add IdentityServices to DbContext.MainDbContext
+builder.Services.AddDefaultIdentity<User>(options =>
+{
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.SignIn.RequireConfirmedAccount = true;
+}).AddEntityFrameworkStores<DbContext.MainDbContext>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/Login";
+    options.LogoutPath = "/Account/Logout";
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+    options.SlidingExpiration = true;
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; // Allow both HTTP and HTTPS in development
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.Name = "FriendAuth";
+});
+
+#region Injecting a dependency service to read FriendsWebApi
 builder.Services.AddHttpClient(name: "FriendsWebApi", configureClient: options =>
 {
     options.BaseAddress = new Uri(builder.Configuration["DataService:WebApiBaseUri"]);
@@ -33,6 +61,12 @@ builder.Services.AddHttpClient(name: "FriendsWebApi", configureClient: options =
             mediaType: "application/json",
             quality: 1.0));
 });
+
+// Model Authorization
+builder.Services.AddSingleton<IAuthorizationHandler, FriendsAuthorizationHandler>();
+
+//Used for Identity email verification
+builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, EmailService>();
 
 //Inject DbRepos and Services
 builder.Services.AddScoped<AdminDbRepos>();
@@ -45,13 +79,6 @@ builder.Services.AddScoped<QuotesDbRepos>();
 
 
 builder.Services.AddSingleton<IFriendsServiceActive, FriendsServiceActive>();
-
-// builder.Services.AddScoped<IAdminService, AdminServiceDb>();
-// builder.Services.AddScoped<IFriendsService, FriendsServiceDb>();
-// builder.Services.AddScoped<IAddressesService, AddressesServiceDb>();
-// builder.Services.AddScoped<IPetsService, PetsServiceDb>();
-// builder.Services.AddScoped<IQuotesService, QuotesServiceDb>();
-// // builder.Services.AddScoped<ILoginService, LoginServiceDb>();
 
 
 //Inject a Service based on active data source,

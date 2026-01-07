@@ -1,0 +1,31 @@
+@model AppMVC.Models.SelectDataSourceViewModel
+@using Configuration;
+@using Services;
+@using AppMVC.Models;
+@using Services.Interfaces
+
+@{
+    ViewData["Title"] = "Home";
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!-- Page Select data source -->
+<div class="container px-4 py-4" id="list-of-quotes">
+    <h2 class="pb-2 border-bottom">Select source data (Not implemented)</h2>
+    <p>Selectable data source has not been implemented yet.</p>
+    <p>You can select to read the data directly from a database or from a WebApi. At the page footer you see the
+        currently active datasource</p>
+    <form class="needs-validation" method="post" novalidate>
+        @Html.AntiForgeryToken()
+        <div class="row mb-2 text-center">
+            <div class="col-md-10 themed-grid-col">
+                <label for="datasource" class="form-label">Select datasource</label>
+                <select asp-for="SelectedDataSource" asp-items="Html.GetEnumSelectList<FriendsDataSource>()"
+                    class="form-control" id="datasource">
+                </select>
+            </div>
+            <div class="col-md-2 themed-grid-col">
+                <button class="btn btn-success btn-sm" type="submit">Change</button>
+            </div>
+        </div>
+    </form>
+</div>

@@ -11,7 +11,7 @@
 # example:
 # ./database-rebuild-all.sh sql-friends sqlserver docker dbo ../AppWebApi
 # ./database-rebuild-all.sh sql-friends sqlserver docker dbo ../AppRazor
-# ./database-rebuild-all.sh sql-friends sqlserver docker dbo ../AppMvc
+# ./database-rebuild-all.sh sql-friends sqlserver docker dbo ../AppMVC
 
 # Exit immediately if any command fails
 set -e

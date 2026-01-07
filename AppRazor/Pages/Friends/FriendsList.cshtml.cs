@@ -1,15 +1,19 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 using Models.Interfaces;
 using Services;
 using Services.Interfaces;
+using Models.Authorization;
+
 
 namespace AppRazor.Pages
 {
     // Friends list page model
     public class FriendsListModel : PageModel
     {
+        private readonly IAuthorizationService _authorizationService;
         readonly IFriendsService _service = null;
         readonly ILogger<FriendsListModel> _logger = null;
 
@@ -99,7 +103,13 @@ namespace AppRazor.Pages
         // Delete Friend
         public async Task<IActionResult> OnPostDeleteFriend(Guid FriendId)
         {
-            await _service.DeleteFriendAsync(FriendId);
+            var fr = (await _service.DeleteFriendAsync(FriendId)).Item;
+            var result = await _authorizationService.AuthorizeAsync(User, fr, CrudOperations.Delete);
+
+            if (!result.Succeeded)
+            {
+                return Forbid();
+            }
 
             //Use the Service
             var resp = await _service.ReadFriendsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
@@ -113,10 +123,11 @@ namespace AppRazor.Pages
         }
 
         //Inject services just like in WebApi
-        public FriendsListModel(IFriendsService service, ILogger<FriendsListModel> logger)
+        public FriendsListModel(IFriendsService service, ILogger<FriendsListModel> logger, IAuthorizationService authorizationService)
         {
             _service = service;
             _logger = logger;
+            _authorizationService = authorizationService;
         }
     }
 }

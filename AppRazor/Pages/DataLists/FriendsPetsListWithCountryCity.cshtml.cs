@@ -4,12 +4,16 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Models.Interfaces;
 using Services;
 using Services.Interfaces;
+using Models.Authorization;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace AppRazor.Pages
 {
     // PageModel for Friends and Pets list with Country and City filters
     public class FriendsPetsListWithCountryCityModel : PageModel
     {
+        private readonly IAuthorizationService _authorizationService;
         readonly IFriendsService _service = null;
         readonly ILogger<FriendsPetsListWithCountryCityModel> _logger = null;
 
@@ -106,10 +110,16 @@ namespace AppRazor.Pages
             }
         }
 
-    
+
         public async Task<IActionResult> OnPostDeleteFriendWithPet(Guid FriendId, bool UseSeeds, string SearchFilter, string CountryFilter, string CityFilter, FriendSortOrder SortOrder, int ThisPageNr)
         {
-            await _service.DeleteFriendAsync(FriendId);
+            var fr = (await _service.DeleteFriendAsync(FriendId)).Item;
+            var result = await _authorizationService.AuthorizeAsync(User, fr, CrudOperations.Delete);
+
+            if (!result.Succeeded)
+            {
+                return Forbid();
+            }
 
             //Use the Service
             var resp = await _service.ReadFriendsPetsWithCountryCityAsync(UseSeeds, false, SearchFilter, CountryFilter, CityFilter, SortOrder, ThisPageNr, PageSize);
@@ -123,12 +133,12 @@ namespace AppRazor.Pages
         }
 
         //Inject services just like in WebApi
-        public FriendsPetsListWithCountryCityModel(IFriendsService service, ILogger<FriendsPetsListWithCountryCityModel> logger)
+        public FriendsPetsListWithCountryCityModel(IFriendsService service, ILogger<FriendsPetsListWithCountryCityModel> logger, IAuthorizationService authorizationService)
         {
             _service = service;
             _logger = logger;
+            _authorizationService = authorizationService;
         }
     }
-
 
 }

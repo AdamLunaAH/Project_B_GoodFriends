@@ -1,7 +1,13 @@
 ﻿@page "/friendslistwithcountrycity"
+@using Microsoft.AspNetCore.Authorization;
+@using Microsoft.AspNetCore.Identity;
+@using Models.Authorization;
+
+@inject IAuthorizationService _authService;
 @model AppRazor.Pages.FriendsListWithCountryCityModel
 @{
     ViewData["Title"] = "List of friends with Country/City";
+    var authResult = await _authService.AuthorizeAsync(User, Model.Friends.First(), CrudOperations.Delete);
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @attribute [IgnoreAntiforgeryToken]
@@ -57,14 +63,19 @@
                 <div class="row mb-2 text-center">
                     <input type="hidden" name="FriendId" data-seido-selected-item-id-target />
 
-                    <div class="col-md-4 themed-grid-head-col">Friend Name</div>
+                    <div class="@(authResult.Succeeded ? "col-md-4" : "col-md-6") themed-grid-head-col">Friend Name
+                    </div>
                     <div class="col-md-3 themed-grid-head-col">Country</div>
                     <div class="col-md-3 themed-grid-head-col">City</div>
-                    <div class="col-md-2 themed-grid-head-col">
-                        <!-- New Friend button -->
-                        <a asp-page="/Friends/EditFriend" asp-page-handler="new" class="btn btn-success btn-sm m-1"
-                            type="button">New</a>
-                    </div>
+
+                    @if (authResult.Succeeded)
+                    {
+                        <div class="col-md-2 themed-grid-head-col">
+                            <!-- New Friend button -->
+                            <a asp-page="/Members/EditFriend" asp-page-handler="new" class="btn btn-success btn-sm m-1"
+                                type="button">New</a>
+                        </div>
+                    }
                 </div>
 
                 <!-- List of Friends -->
@@ -74,7 +85,7 @@
                     {
                         @foreach (var item in Model.Friends)
                         {
-                            <div class="col-md-4 themed-grid-col">
+                            <div class="@(authResult.Succeeded ? "col-md-4" : "col-md-6") themed-grid-col">
                                 <a asp-page="/Friends/FriendDetails" asp-route-id="@item.FriendId">
                                     @item.FirstName @item.LastName
                                 </a>
@@ -85,21 +96,24 @@
                             <div class="col-md-3 themed-grid-col">
                                 @(item.Address?.City ?? "—")
                             </div>
-                            <div class="col-md-2 themed-grid-col">
-                                <a asp-page="/Friends/EditFriend" asp-route-id="@item.FriendId" asp-page-handler="edit"
-                                    class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
+                            @if (authResult.Succeeded)
+                            {
+                                <div class="col-md-2 themed-grid-col">
+                                    <a asp-page="/Members/EditFriend" asp-route-id="@item.FriendId" asp-page-handler="edit"
+                                        class="btn btn-secondary btn-sm m-1" type="button">Edit</a>
 
-                                <!-- Button to trigger modal confirmation with modal -->
-                                <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
-                                    data-bs-target="#delModal" data-seido-selected-item-id="@item.FriendId"
-                                    data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted."
-                                    data-use-seeds="@Model.UseSeeds" data-search-filter="@Model.SearchFilter"
-                                    data-country-filter="@Model.CountryFilter" data-city-filter="@Model.CityFilter"
-                                    data-sort-order="@Model.SortOrder" data-this-page-nr="@Model.ThisPageNr">
-                                    Del
-                                </button>
+                                    <!-- Button to trigger modal confirmation with modal -->
+                                    <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                                        data-bs-target="#delModal" data-seido-selected-item-id="@item.FriendId"
+                                        data-seido-modal-body="@item.FirstName @item.LastName is about to be deleted."
+                                        data-use-seeds="@Model.UseSeeds" data-search-filter="@Model.SearchFilter"
+                                        data-country-filter="@Model.CountryFilter" data-city-filter="@Model.CityFilter"
+                                        data-sort-order="@Model.SortOrder" data-this-page-nr="@Model.ThisPageNr">
+                                        Del
+                                    </button>
 
-                            </div>
+                                </div>
+                            }
                         }
                     }
                     <nav aria-label="Friends pagination">
@@ -186,4 +200,3 @@
         </div>
     </div>
 </div>
-

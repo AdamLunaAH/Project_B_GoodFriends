@@ -54,7 +54,7 @@ namespace AppMVC.Models
             [Required(ErrorMessage = "You must provide a quote text")]
             public string QuoteText { get; set; }
 
-            [Required(ErrorMessage = "You must provide a author")]
+            // [Required(ErrorMessage = "You must provide a author")]
             public string Author { get; set; }
 
             //This is because I want to confirm modifications in PostEditQuote

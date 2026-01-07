@@ -180,6 +180,7 @@ public class QuoteCUdto
 }
 
 
+// DTO for number of friends by country
 public class FriendsByCountryDto
 {
     public string Country { get; set; }
