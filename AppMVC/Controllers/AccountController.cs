@@ -203,6 +203,8 @@ namespace AppMVC.Controllers
             await _signInManager.SignOutAsync();
             return LocalRedirect(returnUrl);
         }
+
+        
     }
 }
 

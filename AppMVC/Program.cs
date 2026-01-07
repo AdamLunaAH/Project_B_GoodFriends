@@ -117,6 +117,40 @@ builder.Services.AddScoped<IQuotesService>(sp =>
 
 var app = builder.Build();
 
+// Error handling
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next.Invoke();
+
+        // Handle 404 status
+        if (context.Response.StatusCode == 404)
+        {
+            context.Request.Path = "/Home/Error";
+            await next.Invoke();
+        }
+    }
+    catch (Exception ex)
+    {
+        var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An unhandled exception occurred.");
+
+        context.Response.StatusCode = 500;
+        context.Request.Path = "/Home/Error";
+
+        try
+        {
+            await next.Invoke();
+        }
+        catch
+        {
+            // If error page fails, return plain text
+            context.Response.ContentType = "text/plain";
+            await context.Response.WriteAsync("An error occurred while processing your request. Please try again later.");
+        }
+    }
+});
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

@@ -86,30 +86,26 @@ builder.Services.AddSingleton<IFriendsServiceActive, FriendsServiceActive>();
 //and inject it wherever IAdminService is required
 builder.Services.AddScoped<IAdminService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
     {
-        // FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<AdminServiceWapi>(sp),
-        // _ => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
+
         FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
         _ => ActivatorUtilities.CreateInstance<AdminServiceDb>(sp),
 
     });
 builder.Services.AddScoped<IFriendsService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
     {
-        // FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<FriendsServiceWapi>(sp),
-        // _ => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
+
         FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
         _ => ActivatorUtilities.CreateInstance<FriendsServiceDb>(sp),
     });
 builder.Services.AddScoped<IAddressesService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
     {
-        // FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<AddressesServiceWapi>(sp),
-        // _ => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
+
         FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
         _ => ActivatorUtilities.CreateInstance<AddressesServiceDb>(sp),
     });
 builder.Services.AddScoped<IPetsService>(sp => sp.GetService<IFriendsServiceActive>().ActiveDataSource switch
     {
-        // FriendsDataSource.WebApi => ActivatorUtilities.CreateInstance<PetsServiceWapi>(sp),
-        // _ => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
+        
         FriendsDataSource.SQLDatabase => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
         _ => ActivatorUtilities.CreateInstance<PetsServiceDb>(sp),
 
@@ -125,13 +121,53 @@ builder.Services.AddScoped<IQuotesService>(sp => sp.GetService<IFriendsServiceAc
 #endregion
 
 var app = builder.Build();
+// Error handling
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next();
+
+        // Handle non-success status codes (404)
+        if (context.Response.StatusCode == 404)
+        {
+            context.Request.Path = "/Error";
+            context.Request.QueryString = new QueryString("?statusCode=404");
+            await next();
+        }
+    }
+    catch (Exception ex)
+    {
+        var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An unhandled exception occurred.");
+
+        context.Response.StatusCode = 500;
+        context.Request.Path = "/Error";
+
+        try
+        {
+            await next();
+        }
+        catch
+        {
+            context.Response.ContentType = "text/plain";
+            await context.Response.WriteAsync(
+                "An error occurred while processing your request. Please try again later."
+            );
+        }
+    }
+});
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    // app.UseExceptionHandler("/Error");
+    app.UseExceptionHandler("/Error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
+
+}
+else
+{
     app.UseDeveloperExceptionPage();
 }
 
